@@ -170,7 +170,7 @@ export default function WorksPageClient() {
     <>
       <section
         id="works-hero"
-        className="flex items-center justify-between gap-4 mb-8 max-[766px]:flex-col max-[766px]:items-start pt-32 pb-32 md:pt-52 md:pb-52"
+        className="flex items-center justify-between gap-4 mb-8 max-[47.875rem]:flex-col max-[47.875rem]:items-start py-15 md:py-40"
       >
         <p className="text-[#0c0c0c] text-[1.25rem] leading-[1.1] tracking-[-0.1px] max-w-[38.3rem]">
           From strategy to execution, we design thoughtful identities and
@@ -181,7 +181,7 @@ export default function WorksPageClient() {
           ref={tabsRef}
           role="group"
           aria-label="Work filters"
-          className="flex w-max items-center gap-2 shrink-0 px-7 py-2"
+          className="flex w-max items-center gap-2 shrink-0 py-2"
         >
           {TABS.map(({ id, label, domId }) => (
             <button

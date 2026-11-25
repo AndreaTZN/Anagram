@@ -45,6 +45,18 @@ type Work = {
 
 const works: Work[] = [
   {
+    name: "Rayon",
+    tag: "Coming project",
+    description:
+      "Rethinking how spaces are designed. A platform bringing drawing, visualization, and collaboration together, giving architects and designers more freedom to create.",
+    media: {
+      type: "video",
+      src: "/thumb-work/rayon.mp4",
+      poster: "/thumb-work/rayon-home-poster.webp",
+      aspect: "aspect-[300/336]",
+    },
+  },
+  {
     name: "Summer Offsite",
     headline: "SUMMER OFFSITE:\nA week with Anagram.",
     tag: "News",
@@ -265,8 +277,7 @@ function WorkCard({
   const opensArticle = isNews && Boolean(work.sections?.length);
 
   // Linked-out news only: modal articles are marked by the icon next to the title.
-  const isArticle =
-    isNews && !opensArticle && Boolean(work.externalLink);
+  const isArticle = isNews && !opensArticle && Boolean(work.externalLink);
   const badgeLabel =
     work.badge ??
     (work.tag === "Coming project"

@@ -21,6 +21,8 @@ export type Work = {
   badge?: string;
   type?: "image" | "video";
   image?: string;
+  // Local clip path; takes precedence over the Vimeo embed (dataSrc).
+  video?: string;
   poster?: string;
   dataSrc?: string;
   dataRatio?: string;
@@ -28,6 +30,16 @@ export type Work = {
 };
 
 export const allWorks: Work[] = [
+  {
+    name: "Rayon",
+    badge: "Coming soon",
+    description:
+      "Rethinking how spaces are designed. A platform bringing drawing, visualization, and collaboration together, giving architects and designers more freedom to create.",
+    type: "video",
+    video: "/thumb-work/rayon.mp4",
+    poster: "/thumb-work/rayon-home-poster.webp",
+    aspect: "aspect-[300/336]",
+  },
   {
     name: "Incard",
     description:
@@ -301,7 +313,18 @@ function WorkCard({ work, priority }: { work: Work; priority: boolean }) {
 
   const media = (
     <div className={`relative ${work.aspect} w-full overflow-hidden`}>
-      {work.type === "video" ? (
+      {work.type === "video" && work.video ? (
+        <video
+          src={work.video}
+          poster={work.poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          className="absolute inset-0 size-full object-cover"
+        />
+      ) : work.type === "video" ? (
         <div
           ref={embedRef}
           className="absolute inset-0 w-full h-full overflow-hidden"
