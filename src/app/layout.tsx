@@ -9,6 +9,8 @@ import CaseOriginTracker from "@/components/CaseOriginTracker";
 import type { Metadata } from "next";
 import FadeIn from "@/components/FadeIn";
 import PageTransition from "@/components/PageTransition";
+import IntroLoader from "@/components/IntroLoader";
+import { INTRO_SEEN_SCRIPT } from "@/lib/intro";
 import {
   GoogleTagManager,
   GoogleTagManagerNoScript,
@@ -161,8 +163,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the intro script below sets data-intro on
+    // <html> before React hydrates.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SEEN_SCRIPT }} />
+        {/* Without JS the intro could never leave, so it must not show. */}
+        <noscript>
+          <style>{"#site-intro{display:none}"}</style>
+        </noscript>
         {/* Stays in <head> and stays a plain inline script: it must land on the
             dataLayer before gtm.js, and it reads headers()/cookies() server-side. */}
         <ConsentModeDefaults />
@@ -177,6 +186,7 @@ export default function RootLayout({
         <GoogleTagManager />
       </head>
       <body className="antialiased overflow-hidden">
+        <IntroLoader />
         <CookieConsentProvider privacyPolicyUrl="/privacy">
           <CookieServices />
           <GtmPageView />

@@ -170,7 +170,7 @@ export default function WorksPageClient() {
     <>
       <section
         id="works-hero"
-        className="flex items-center justify-between gap-4 mb-8 max-[766px]:flex-col max-[766px]:items-start pt-32 pb-32 md:pt-52 md:pb-52"
+        className="flex items-center justify-between gap-4 mb-8 max-[766px]:flex-col max-[766px]:items-start pt-32 pb-32 md:py-25"
       >
         <p className="text-[#0c0c0c] text-[1.25rem] leading-[1.1] tracking-[-0.1px] max-w-[38.3rem]">
           From strategy to execution, we design thoughtful identities and
