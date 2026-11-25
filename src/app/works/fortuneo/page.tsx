@@ -6,6 +6,7 @@ import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import Vimeo169 from "@/components/cases-frame/Vimeo169";
 import VimeoTwoCards from "@/components/cases-frame/VimeoTwoCards";
+import Carousel169 from "@/components/cases-frame/Carousel169";
 import ThreePhones from "@/components/cases-frame/ThreePhones";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import Frame02 from "@/components/cases-frame/Frame02";
@@ -96,6 +97,12 @@ const projectDescription = (
   </Fragment>
 );
 
+// Slides 1 to 10 are pages 10 to 19 of the brandbook.
+const brandbookSlides = Array.from({ length: 10 }, (_, i) => ({
+  src: `/works/Fortuneo/release/carrousel/${i + 1}.webp`,
+  alt: `Fortuneo brand guidelines, page ${i + 10}`,
+}));
+
 const faqItems = [
   {
     question: 'What does the "0" represent in the Fortuneo brand identity?',
@@ -130,7 +137,8 @@ export default function FortuneoCasePage() {
       />
       <CaseNavSetter data={navData} />
       <h1 id="case-fortuneo-seo-title" className="sr-only">
-        Fortuneo Rebranding: brand strategy and visual identity for France&apos;s most competitive online bank
+        Fortuneo Rebranding: brand strategy and visual identity for
+        France&apos;s most competitive online bank
       </h1>
       <div id="case-page" className="flex flex-col gap-10">
         <CaseTabContent
@@ -147,10 +155,15 @@ export default function FortuneoCasePage() {
                 dataSrc="1164024409"
                 dataRatio="1920/1080"
               />
+              <Carousel169
+                id="case-fortuneo-brandbook-carousel"
+                slides={brandbookSlides}
+              />
               <Frame01
                 src="/works/Fortuneo/release/3.avif"
                 alt="Fortuneo release 2"
               />
+
               <Frame01
                 src="/works/Fortuneo/release/4.webp"
                 alt="Fortuneo release 4"
