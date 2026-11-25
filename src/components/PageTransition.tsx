@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { pageTransitionRef } from "@/lib/page-transition";
@@ -30,10 +31,12 @@ export default function PageTransition({
 
     // `top` instead of `y`: a transform on this wrapper would turn it into the
     // containing block of the fixed widget layer living inside <main>.
-    gsap.fromTo(
-      el,
-      { top: OFFSET, opacity: 0 },
-      {
+    gsap.set(el, { top: OFFSET, opacity: 0, overwrite: true });
+
+    // Starting on the next tick keeps the new page's mount (this commit) out of
+    // the tween's clock; otherwise its first frame skips ahead and pops in.
+    const start = gsap.delayedCall(0, () => {
+      gsap.to(el, {
         top: 0,
         opacity: 1,
         duration: 0.45,
@@ -45,8 +48,12 @@ export default function PageTransition({
           // Triggers were measured while the page was offset by OFFSET.
           ScrollTrigger.refresh();
         },
-      },
-    );
+      });
+    });
+
+    return () => {
+      start.kill();
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -54,6 +61,11 @@ export default function PageTransition({
       const el = ref.current;
       if (!el || transitioning.current) return;
       transitioning.current = true;
+
+      // Fetch now so the request overlaps the exit instead of following it.
+      // FULL because AUTO only covers the static shell, already prefetched by
+      // <Link>, and every route is currently dynamic.
+      router.prefetch(href, { kind: PrefetchKind.FULL });
 
       // The sidebar exits before the route commits and replaces its content.
       document.dispatchEvent(
