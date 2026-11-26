@@ -1,7 +1,13 @@
 "use client";
 
-import Image from "next/image";
-import { useRef, useState, type PointerEvent } from "react";
+import {
+  createContext,
+  useContext,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import gsap from "gsap";
 import { Observer } from "gsap/Observer";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,11 +17,12 @@ import SlidingDots from "@/components/SlidingDots";
 
 gsap.registerPlugin(useGSAP, Observer, ScrollTrigger);
 
-const FADE_DURATION = 0.7;
-const SETTLE_DURATION = 1.2;
-// The 2% drift stays below the 3% overflow of the 1.06 scale, so no edge is ever uncovered.
-const START_SCALE = 1.06;
-const START_DRIFT = 2;
+const LEAVE_DURATION = 0.45;
+// The new content waits for the old one to be mostly gone, so two slides' texts never overlap.
+const ENTER_DELAY = 0.25;
+const ENTER_DURATION = 1;
+// In % of the carousel width.
+const DRIFT = 3;
 // Pointer coordinates are in px: a shorter drag is treated as a click.
 const SWIPE_THRESHOLD = 40;
 const AUTOPLAY_DELAY = 4;
@@ -23,20 +30,26 @@ const AUTOPLAY_DELAY = 4;
 const AUTOPLAY_QUERY =
   "(width < 47.875rem) and (prefers-reduced-motion: no-preference)";
 
-type Direction = 1 | -1;
+export type Direction = 1 | -1;
 
-type Slide = {
-  src: string;
-  alt?: string;
-};
+const CarouselContext = createContext<{ active: number; direction: Direction }>({
+  active: 0,
+  direction: 1,
+});
+
+export const useCarousel = () => useContext(CarouselContext);
 
 type Props = {
   id: string;
-  slides: Slide[];
+  slides: ReactNode[];
+  // Backdrop shared by every slide (background, header, footer…). It stays still under the
+  // slides and can read the active slide with useCarousel.
+  children?: ReactNode;
 };
 
-export default function Carousel169({ id, slides }: Props) {
+export default function Carousel169({ id, slides, children }: Props) {
   const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState<Direction>(1);
   const activeRef = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -76,30 +89,31 @@ export default function Carousel169({ id, slides }: Props) {
     const outgoing = slideRefs.current[from];
     if (index === from || !incoming || !outgoing) return;
 
-    // Finishing the running fade first leaves a single fully visible slide under the new one.
+    // Finishing the running transition first leaves a single visible slide to leave from.
     transitionRef.current?.progress(1);
     activeRef.current = index;
     setActive(index);
+    setDirection(direction);
 
-    gsap.set(slideRefs.current, { zIndex: 0 });
-    gsap.set(outgoing, { zIndex: 1 });
-    gsap.set(incoming, { zIndex: 2 });
-
+    // Slides are transparent over the backdrop: the old content drifts out, the new one drifts in.
     transitionRef.current = gsap
-      .timeline({ onComplete: () => gsap.set(outgoing, { scale: 1 }) })
-      .fromTo(
-        incoming,
-        { autoAlpha: 0 },
-        { autoAlpha: 1, duration: FADE_DURATION, ease: "power2.inOut" },
+      .timeline()
+      .to(
+        outgoing,
+        {
+          autoAlpha: 0,
+          xPercent: -DRIFT * direction,
+          duration: LEAVE_DURATION,
+          ease: "power2.in",
+        },
         0,
       )
       .fromTo(
         incoming,
-        { scale: START_SCALE, xPercent: START_DRIFT * direction },
-        { scale: 1, xPercent: 0, duration: SETTLE_DURATION, ease: "expo.out" },
-        0,
-      )
-      .to(outgoing, { scale: 1.03, duration: FADE_DURATION, ease: "power2.in" }, 0);
+        { autoAlpha: 0, xPercent: DRIFT * direction },
+        { autoAlpha: 1, xPercent: 0, duration: ENTER_DURATION, ease: "expo.out" },
+        ENTER_DELAY,
+      );
 
     // Any slide change, manual or automatic, gives the new slide a full delay before autoplay moves on.
     const autoplay = autoplayRef.current;
@@ -255,24 +269,18 @@ export default function Carousel169({ id, slides }: Props) {
         // The native cursor is only hidden where the custom one can show, so a narrow mouse window keeps a cursor.
         className="absolute inset-0 cursor-pointer min-[47.875rem]:pointer-fine:cursor-none select-none touch-pan-y"
       >
+        <CarouselContext value={{ active, direction }}>{children}</CarouselContext>
         {slides.map((slide, i) => (
           <div
-            key={slide.src}
+            key={i}
             ref={(el) => {
               slideRefs.current[i] = el;
             }}
             aria-hidden={i !== active}
-            // Slides are stacked: the first one sits on top until GSAP takes over the z-index.
-            className={`absolute inset-0 ${i === 0 ? "z-1" : ""}`}
+            // Only the first slide shows until GSAP takes over the visibility with autoAlpha.
+            className={`absolute inset-0 ${i === 0 ? "" : "invisible"}`}
           >
-            <Image
-              src={slide.src}
-              alt={slide.alt ?? ""}
-              fill
-              sizes="100vw"
-              draggable={false}
-              className="object-cover"
-            />
+            {slide}
           </div>
         ))}
       </div>
