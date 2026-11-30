@@ -21,6 +21,7 @@ import {
 } from "@/components/cmp";
 import { CookieServices } from "@/components/CookieServices";
 import { GtmPageView } from "@/components/GtmPageView";
+import { GtmLinkClicks } from "@/components/GtmLinkClicks";
 import {
   ORGANIZATION_ID,
   SITE_URL,
@@ -180,6 +181,7 @@ export default function RootLayout({
         <CookieConsentProvider privacyPolicyUrl="/privacy">
           <CookieServices />
           <GtmPageView />
+          <GtmLinkClicks />
           <MusicProvider>
             <CaseNavProvider>
               <CaseOriginTracker />

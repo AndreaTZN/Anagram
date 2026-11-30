@@ -143,6 +143,7 @@ export default function NextCase({ projectName, href, media }: Props) {
   return (
     <div
       ref={containerRef}
+      id="case-next"
       className="nextcase_component flex flex-col gap-6 w-full"
     >
       <div className="h-[0.5px] w-full bg-[#0c0c0c26]" />
