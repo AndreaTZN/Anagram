@@ -6,7 +6,7 @@ import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import NextCase from "@/components/cases-frame/NextCase";
-import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
+import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
@@ -105,7 +105,25 @@ export default function AlloCasePage() {
               <Frame01 src="/works/Allo/11.webp" alt="Allo 11" />
               <Frame01 src="/works/Allo/12.webp" alt="Allo 12" />
               <Frame01 src="/works/Allo/13.webp" alt="Allo 13" />
-              <ProjectInfoFaq
+              <TeamCredits
+                rows={[
+                  { role: "Global direction", names: "Valentin Salmon" },
+                  { role: "Project management", names: "Valentin Salmon" },
+                  { role: "Strategy", names: "Valentin Salmon" },
+                  {
+                    role: "Creative direction",
+                    names: "Valentin Salmon, François-Xavier Manceau",
+                  },
+                  { role: "3D Design", names: "François-Xavier Manceau" },
+                  { role: "Motion Design", names: "François-Xavier Manceau" },
+                  { role: "Interactive Design", names: "Valentin Salmon" },
+                  { role: "UX/UI", names: "Valentin Salmon" },
+                  {
+                    role: "Integration",
+                    names: "Andrea Tuysuzian, Alexandre Tuysuzian",
+                  },
+                  { role: "Client", names: "Jérémy Goillot" },
+                ]}
                 projectDescription={projectDescription}
                 faq={<Faq key="allo-faq" items={faqItems} />}
               />

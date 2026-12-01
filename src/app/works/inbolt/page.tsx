@@ -9,7 +9,6 @@ import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
-import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
@@ -146,7 +145,24 @@ export default function InboltPage() {
               <Frame01 src="/works/Inbolt/15.avif" alt="Inbolt 15" />
               <Frame01 src="/works/Inbolt/16.avif" alt="Inbolt 16" />
               <Frame01 src="/works/Inbolt/17.avif" alt="Inbolt 17" />
-              <ProjectInfoFaq
+              <TeamCredits
+                rows={[
+                  {
+                    role: "Global direction",
+                    names: "Valentin Salmon, Emmanuel Julliot",
+                  },
+                  { role: "Project management", names: "Valentin Salmon" },
+                  { role: "Strategy", names: "Valentin Salmon" },
+                  { role: "Creative direction", names: "Valentin Salmon" },
+                  { role: "3D Design", names: "Matthew Hall" },
+                  { role: "Motion Design", names: "Matthew Hall" },
+                  { role: "Interactive Design", names: "Valentin Salmon" },
+                  { role: "UX/UI", names: "Valentin Salmon" },
+                  { role: "Illustration", names: "Paola Cifuentes" },
+                  { role: "Copywriting", names: "Julie Barthélemy" },
+                  { role: "Integration", names: "Andrea Tuysuzian" },
+                  { role: "Client", names: "Rudy Cohen" },
+                ]}
                 projectDescription={projectDescription}
                 faq={<Faq key="inbolt-faq" items={faqItems} />}
               />

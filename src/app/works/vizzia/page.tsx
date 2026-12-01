@@ -9,7 +9,6 @@ import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
-import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
@@ -152,7 +151,31 @@ export default function VizziaPage() {
               <Frame01 src="/works/Vizzia/16.jpg" alt="Vizzia 16" />
               <Frame01 src="/works/Vizzia/17.jpg" alt="Vizzia 17" />
               <Frame01 src="/works/Vizzia/18.jpg" alt="Vizzia 18" />
-              <ProjectInfoFaq
+              <TeamCredits
+                rows={[
+                  { role: "Global direction", names: "Emmanuel Julliot" },
+                  { role: "Project management", names: "Emmanuel Julliot" },
+                  { role: "Strategy", names: "Lou Bontemps, Diana Ipate" },
+                  {
+                    role: "Creative direction",
+                    names: "Rémy Godet, Emmanuel Julliot",
+                  },
+                  { role: "3D Design", names: "Rémy Godet" },
+                  { role: "Motion Design", names: "Rémy Godet, Kévin Robin" },
+                  { role: "Interactive Design", names: "Emmanuel Julliot" },
+                  { role: "UX/UI", names: "Emmanuel Julliot" },
+                  { role: "Illustration", names: "Lou Bontemps" },
+                  { role: "Copywriting", names: "Diana Ipate" },
+                  {
+                    role: "Integration",
+                    names: "Andrea Tuysuzian, Alexandre Tuysuzian",
+                  },
+                  {
+                    role: "Clients",
+                    names:
+                      "Katrin de Proyart, Léa Hennequart, Chloë Barre, Alexandre Leboucher, Benoît Renard",
+                  },
+                ]}
                 projectDescription={projectDescription}
                 faq={<Faq key="vizzia-faq" items={faqItems} />}
               />

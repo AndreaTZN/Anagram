@@ -9,7 +9,7 @@ import DarkTextCard from "@/components/cases-frame/DarkTextCard";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import Frame02 from "@/components/cases-frame/Frame02";
-import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
+import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
@@ -176,7 +176,31 @@ export default function PennylaneCasePage() {
               {/* <DarkTextCard
                 text={`A huge thanks to the Pennylane team for this collaboration.\nMaxime Baumard, François Desazars, Jean de Colombel, Audrey Fournié`}
               /> */}
-              <ProjectInfoFaq
+              <TeamCredits
+                rows={[
+                  { role: "Global direction", names: "Valentin Salmon" },
+                  { role: "Project management", names: "Emmanuel Julliot" },
+                  {
+                    role: "Strategy",
+                    names: "Valentin Salmon, Emmanuel Julliot",
+                  },
+                  {
+                    role: "Creative direction",
+                    names: "Valentin Salmon, Emmanuel Julliot",
+                  },
+                  { role: "3D Design", names: "Emmanuel Julliot" },
+                  { role: "Motion Design", names: "Valentin Salmon" },
+                  { role: "Interactive Design", names: "Valentin Salmon" },
+                  {
+                    role: "UX/UI",
+                    names: "Valentin Salmon, Emmanuel Julliot",
+                  },
+                  {
+                    role: "Clients",
+                    names:
+                      "Maxime Baumard, Arthur Waller, François de Froment, Tristan Lenoir, Alexandre Lagauche, Maria-Zampia Baxevani, Corentin Mary, Benjamin Riveline, Julie Isnard, Benjamin Ordonez",
+                  },
+                ]}
                 projectDescription={projectDescription}
                 faq={<Faq key="pennylane-faq" items={faqItems} />}
               />

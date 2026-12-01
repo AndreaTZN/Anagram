@@ -8,7 +8,7 @@ import type { CaseNavData } from "@/contexts/CaseNavContext";
 import NextCase from "@/components/cases-frame/NextCase";
 import VimeoSound from "@/components/cases-frame/VimeoSound";
 import Vimeo169 from "@/components/cases-frame/Vimeo169";
-import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
+import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
@@ -129,7 +129,22 @@ export default function SempliceCasePage() {
                 alt="Semplice 4"
                 priority
               />
-              <ProjectInfoFaq
+              <TeamCredits
+                rows={[
+                  { role: "Global direction", names: "Valentin Salmon" },
+                  { role: "Project management", names: "Valentin Salmon" },
+                  {
+                    role: "Strategy",
+                    names: "Valentin Salmon, Tobias van Schneider",
+                  },
+                  {
+                    role: "Creative direction",
+                    names: "Valentin Salmon, Tobias van Schneider",
+                  },
+                  { role: "Motion Design", names: "Valentin Salmon" },
+                  { role: "Sound Design", names: "Tanguy Drobniewski" },
+                  { role: "Client", names: "Tobias van Schneider" },
+                ]}
                 projectDescription={projectDescription}
                 faq={<Faq key="semplice-faq" items={faqItems} />}
               />

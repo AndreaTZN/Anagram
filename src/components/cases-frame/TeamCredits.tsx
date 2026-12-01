@@ -27,6 +27,7 @@ export default function TeamCredits({
 }: Props) {
   const { activeTab } = useCaseNav();
   const containerRef = useRef<HTMLDivElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
   const isFirst = useRef(true);
 
   useLayoutEffect(() => {
@@ -47,6 +48,13 @@ export default function TeamCredits({
       duration,
       ease: "power2.inOut",
     });
+    if (lineRef.current) {
+      gsap.to(lineRef.current, {
+        backgroundColor: dark ? "#ffffff26" : "#0c0c0c26",
+        duration,
+        ease: "power2.inOut",
+      });
+    }
   }, [activeTab]);
 
   return (
@@ -82,7 +90,10 @@ export default function TeamCredits({
           </div>
         )}
         {faq && (
-          <div className="h-[0.5px] w-full bg-[#0c0c0c26] md:mt-6 max-[992px]:mt-4 max-[992px]:mb-4" />
+          <div
+            ref={lineRef}
+            className="h-[0.5px] w-full bg-[#0c0c0c26] md:mt-6 max-[992px]:mt-4 max-[992px]:mb-4"
+          />
         )}
         {faq && <div className="teamcredits_faq md:pt-8">{faq}</div>}
       </div>

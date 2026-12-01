@@ -11,7 +11,6 @@ import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import SplitTextImage from "@/components/cases-frame/SplitTextImage";
 import VimeoTwoCards from "@/components/cases-frame/VimeoTwoCards";
-import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
@@ -153,7 +152,21 @@ export default function PermaCasePage() {
               <Frame01 src="/works/Perma/15.avif" alt="Perma 15" />
               <Frame01 src="/works/Perma/16.avif" alt="Perma 16" />
               <Frame01 src="/works/Perma/17.avif" alt="Perma 17" />
-              <ProjectInfoFaq
+              <TeamCredits
+                rows={[
+                  {
+                    role: "Global direction",
+                    names: "Valentin Salmon, Guillaume Berthonneau",
+                  },
+                  { role: "Project management", names: "Valentin Salmon" },
+                  { role: "Strategy", names: "Valentin Salmon" },
+                  { role: "Creative direction", names: "Guillaume Berthonneau" },
+                  { role: "3D Design", names: "Guillaume Berthonneau" },
+                  { role: "Motion Design", names: "Guillaume Berthonneau" },
+                  { role: "Interactive Design", names: "Valentin Salmon" },
+                  { role: "UX/UI", names: "Valentin Salmon" },
+                  { role: "Client", names: "Benny Giang" },
+                ]}
                 projectDescription={projectDescription}
                 faq={<Faq key="perma-faq" items={faqItems} />}
               />

@@ -38,8 +38,8 @@ export default function ProjectInfoFaq({
       duration,
       ease: "power2.inOut",
     });
-    gsap.to(el.querySelectorAll(".tc-dot"), {
-      backgroundColor: dark ? "#ffffff" : "#0c0c0c",
+    gsap.to(el.querySelectorAll(".tc-line"), {
+      backgroundColor: dark ? "#ffffff26" : "#0c0c0c26",
       duration,
       ease: "power2.inOut",
     });
@@ -59,23 +59,9 @@ export default function ProjectInfoFaq({
         </div>
       </div>
 
-      <div className="projectinfofaq_divider-vertical flex flex-col items-center justify-between self-stretch shrink-0 max-[992px]:hidden">
-        {Array.from({ length: 40 }).map((_, i) => (
-          <div
-            key={i}
-            className="tc-dot bg-[#0c0c0c] opacity-30 rounded-full shrink-0 size-[1.5px]"
-          />
-        ))}
-      </div>
+      <div className="projectinfofaq_divider-vertical tc-line w-[0.03125rem] self-stretch shrink-0 bg-[#0c0c0c26] max-[992px]:hidden" />
 
-      <div className="projectinfofaq_divider-horizontal hidden max-[992px]:flex items-center justify-between w-full">
-        {Array.from({ length: 60 }).map((_, i) => (
-          <div
-            key={i}
-            className="tc-dot bg-[#0c0c0c] opacity-30 rounded-full shrink-0 size-[1.5px]"
-          />
-        ))}
-      </div>
+      <div className="projectinfofaq_divider-horizontal tc-line hidden max-[992px]:block h-[0.03125rem] w-full bg-[#0c0c0c26]" />
 
       <div className="projectinfofaq_faq flex flex-1 flex-col px-4 py-6 min-w-0 max-[992px]:p-0">
         {faq}

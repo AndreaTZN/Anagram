@@ -15,6 +15,10 @@ const TABS: { id: Tab; label: string; domId: string }[] = [
   { id: "archives", label: "Archives", domId: "works-hero-tab-archives" },
 ];
 
+// Same breakpoint as the hero's `max-[47.875rem]` classes (Tailwind v4 emits `width <`).
+const MOBILE_QUERY = "(width < 47.875rem)";
+const SELECTED_SCALE = 1.1;
+
 export default function WorksPageClient() {
   const [activeTab, setActiveTab] = useState<Tab>("all");
   // Keep the displayed content until the outgoing grid has finished fading.
@@ -44,10 +48,20 @@ export default function WorksPageClient() {
     const inFlight = tabTimelineRef.current?.isActive();
     tabTimelineRef.current?.kill();
 
+    const mobile = window.matchMedia(MOBILE_QUERY).matches;
     // Reserve room for the same chip swell used by the home filters.
+    const room = `${Math.max(...widths) * 0.13 + 0.5}rem`;
     gsap.set(group, {
-      paddingInline: `${Math.max(...widths) * 0.13 + 0.5}rem`,
+      paddingInlineStart: mobile ? 0 : room,
+      paddingInlineEnd: room,
     });
+    // On mobile the chips sit flush under the text: shift the whole wave right
+    // by however far the first chip would stick out (its swell, or the push).
+    const anchor = !mobile
+      ? 0
+      : selected === 0
+        ? (widths[0] * (SELECTED_SCALE - 1)) / 2
+        : push;
 
     const timeline = gsap.timeline();
     tabTimelineRef.current = timeline;
@@ -58,8 +72,8 @@ export default function WorksPageClient() {
 
       const isSelected = index === selected;
       const distance = Math.abs(index - selected);
-      const scale = isSelected ? 1.1 : 1;
-      const x = `${Math.sign(index - selected) * push}rem`;
+      const scale = isSelected ? SELECTED_SCALE : 1;
+      const x = `${Math.sign(index - selected) * push + anchor}rem`;
       const colors = {
         backgroundColor: isSelected ? "#0c0c0c" : "#f5f5f5",
         color: isSelected ? "#ffffff" : "#7c7c7c",
@@ -113,10 +127,13 @@ export default function WorksPageClient() {
         .forEach((button) => observer.observe(button));
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
       motion.addEventListener("change", settle);
+      const mobile = window.matchMedia(MOBILE_QUERY);
+      mobile.addEventListener("change", settle);
 
       return () => {
         observer.disconnect();
         motion.removeEventListener("change", settle);
+        mobile.removeEventListener("change", settle);
       };
     },
     { scope: tabsRef },
@@ -170,7 +187,7 @@ export default function WorksPageClient() {
     <>
       <section
         id="works-hero"
-        className="flex items-center justify-between gap-4 mb-8 max-[47.875rem]:flex-col max-[47.875rem]:items-start py-15 md:py-40"
+        className="flex items-center justify-between gap-4 mb-8 max-[47.875rem]:flex-col max-[47.875rem]:items-start max-[47.875rem]:gap-8 py-15 max-[47.875rem]:pb-4 md:py-40"
       >
         <p className="text-[#0c0c0c] text-[1.25rem] leading-[1.1] tracking-[-0.1px] max-w-[38.3rem]">
           From strategy to execution, we design thoughtful identities and
@@ -181,7 +198,7 @@ export default function WorksPageClient() {
           ref={tabsRef}
           role="group"
           aria-label="Work filters"
-          className="flex w-max items-center gap-2 shrink-0 py-2"
+          className="flex w-max items-center gap-2 shrink-0 py-2 max-[47.875rem]:self-left"
         >
           {TABS.map(({ id, label, domId }) => (
             <button

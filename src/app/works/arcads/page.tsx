@@ -10,7 +10,7 @@ import NextCase from "@/components/cases-frame/NextCase";
 import DarkTextCard from "@/components/cases-frame/DarkTextCard";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
-import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
+import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
@@ -205,7 +205,30 @@ export default function ArcadsCasePage() {
                   alt: "Arcads 20",
                 }}
               />
-              <ProjectInfoFaq
+              <TeamCredits
+                rows={[
+                  {
+                    role: "Global direction",
+                    names: "Valentin Salmon, Guillaume Berthonneau",
+                  },
+                  { role: "Project management", names: "Valentin Salmon" },
+                  {
+                    role: "Strategy",
+                    names: "Valentin Salmon, Guillaume Berthonneau",
+                  },
+                  { role: "Creative direction", names: "Guillaume Berthonneau" },
+                  { role: "3D Design", names: "Guillaume Berthonneau" },
+                  {
+                    role: "Motion Design",
+                    names: "Guillaume Berthonneau, Kévin Robin",
+                  },
+                  { role: "Copywriting", names: "Lou Bontemps" },
+                  {
+                    role: "Integration",
+                    names: "Andrea Tuysuzian, Alexandre Tuysuzian",
+                  },
+                  { role: "Clients", names: "Romain Torres, Dylan Fournier" },
+                ]}
                 projectDescription={projectDescription}
                 faq={<Faq key="arcads-faq" items={faqItems} />}
               />

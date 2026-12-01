@@ -11,7 +11,7 @@ import Vimeo169 from "@/components/cases-frame/Vimeo169";
 import Frame02 from "@/components/cases-frame/Frame02";
 import FourPhones from "@/components/cases-frame/FourPhones";
 import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
-import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
+import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
@@ -149,7 +149,46 @@ export default function BeeCasePage() {
               <Frame01 src="/works/Bee/19.avif" alt="Bee 19" />
               <Frame01 src="/works/Bee/20.avif" alt="Bee 20" />
               <Frame01 src="/works/Bee/21.avif" alt="Bee 21" />
-              <ProjectInfoFaq
+              <TeamCredits
+                rows={[
+                  {
+                    role: "Global direction",
+                    names: "Valentin Salmon, Emmanuel Julliot",
+                  },
+                  { role: "Project management", names: "Emmanuel Julliot" },
+                  {
+                    role: "Strategy",
+                    names: "Emmanuel Julliot, Priscillia Vebret, Romance",
+                  },
+                  {
+                    role: "Creative direction",
+                    names: "Valentin Salmon, Emmanuel Julliot",
+                  },
+                  {
+                    role: "3D Design",
+                    names: "Rémy Godet, Emmanuel Julliot, Julien Brisson",
+                  },
+                  { role: "Motion Design", names: "Rémy Godet, Kévin Robin" },
+                  { role: "Interactive Design", names: "Valentin Salmon" },
+                  {
+                    role: "UX/UI",
+                    names:
+                      "Gael Sauzeau, Emmanuel Julliot, David Amsellem, Francois-Xavier Manceau, Vincenzo Tilleul",
+                  },
+                  { role: "Copywriting", names: "Julie Barthélemy" },
+                  {
+                    role: "Integration",
+                    names: "Andrea Tuysuzian, Alexandre Tuysuzian",
+                  },
+                  { role: "Photography", names: "Sébastien Marchand" },
+                  { role: "Photography assistant", names: "Pénélope Torres" },
+                  { role: "Lighting", names: "Sébastien Marchand" },
+                  { role: "Models", names: "Celine Hillion" },
+                  {
+                    role: "Clients",
+                    names: "Maria de Lourdes Zollo, Ethan Sutin",
+                  },
+                ]}
                 projectDescription={projectDescription}
                 faq={<Faq key="bee-faq" items={faqItems} />}
               />
