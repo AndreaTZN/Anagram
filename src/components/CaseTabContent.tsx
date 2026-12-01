@@ -2,8 +2,8 @@
 
 import { useRef, useState, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
-import gsap from "gsap";
 import { useCaseNav } from "@/contexts/CaseNavContext";
+import { useTabSwapFade } from "@/hooks/useTabSwapFade";
 import { globalLenisRef } from "@/lib/lenis";
 import MobileCaseHeader from "./MobileCaseHeader";
 
@@ -11,6 +11,11 @@ type Props = {
   release?: React.ReactNode;
   backstage?: React.ReactNode;
 };
+
+// Module-level so the fade hook gets a stable callback.
+function scrollToTop() {
+  globalLenisRef.current?.scrollTo(0, { immediate: true });
+}
 
 type SectionSlots = {
   first: HTMLElement;
@@ -46,26 +51,13 @@ export default function CaseTabContent({ release, backstage }: Props) {
   const { data, activeTab } = useCaseNav();
   const containerRef = useRef<HTMLDivElement>(null);
   const contentHostRef = useRef<HTMLDivElement>(null);
-  const isFirst = useRef(true);
   const [slots, setSlots] = useState<SectionSlots | null>(null);
 
   const sections = data?.[activeTab]?.sections ?? [];
   const dark = activeTab === "backstage";
 
-  useLayoutEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-    if (isFirst.current) {
-      isFirst.current = false;
-      return;
-    }
-    globalLenisRef.current?.scrollTo(0, { immediate: true });
-    gsap.fromTo(
-      el,
-      { opacity: 0 },
-      { opacity: 1, duration: 0.3, ease: "power2.inOut" },
-    );
-  }, [activeTab]);
+  // Only the tab body fades: the mobile header keeps its tabs visible as feedback.
+  useTabSwapFade(contentHostRef, scrollToTop);
 
   // The tab content arrives as an opaque server-rendered node, so its children
   // can't be inspected from props — sections are injected via DOM slots instead.
@@ -104,7 +96,7 @@ export default function CaseTabContent({ release, backstage }: Props) {
   return (
     <div id="case-tab-content" ref={containerRef}>
       <MobileCaseHeader />
-      <div ref={contentHostRef} className="contents">
+      <div id="case-tab-content-body" ref={contentHostRef}>
         {activeTab === "release" ? release : backstage}
       </div>
       {slots &&
