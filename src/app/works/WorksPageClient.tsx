@@ -198,7 +198,7 @@ export default function WorksPageClient() {
           ref={tabsRef}
           role="group"
           aria-label="Work filters"
-          className="flex w-max items-center gap-2 shrink-0 py-2 max-[47.875rem]:self-left"
+          className="flex w-max items-center gap-2 shrink-0 py-2"
         >
           {TABS.map(({ id, label, domId }) => (
             <button
