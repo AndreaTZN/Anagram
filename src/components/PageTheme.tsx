@@ -2,10 +2,10 @@
 
 import { useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
-import { useCaseNav } from "@/contexts/CaseNavContext";
+import { useCaseNav, THEME_TWEEN } from "@/contexts/CaseNavContext";
 
 export default function PageTheme({ children }: { children: React.ReactNode }) {
-  const { activeTab } = useCaseNav();
+  const { pendingTab } = useCaseNav();
   const ref = useRef<HTMLDivElement>(null);
   const isFirst = useRef(true);
 
@@ -13,7 +13,7 @@ export default function PageTheme({ children }: { children: React.ReactNode }) {
     const el = ref.current;
     if (!el) return;
 
-    const dark = activeTab === "backstage";
+    const dark = pendingTab === "backstage";
 
     if (isFirst.current) {
       gsap.set(el, { backgroundColor: dark ? "#0c0c0c" : "#ffffff" });
@@ -21,8 +21,8 @@ export default function PageTheme({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    gsap.to(el, { backgroundColor: dark ? "#0c0c0c" : "#ffffff", duration: 0.5, ease: "power2.inOut" });
-  }, [activeTab]);
+    gsap.to(el, { backgroundColor: dark ? "#0c0c0c" : "#ffffff", ...THEME_TWEEN });
+  }, [pendingTab]);
 
   return (
     <div id="page-theme" ref={ref} className="flex flex-1 overflow-hidden h-dvh bg-white">

@@ -5,7 +5,8 @@ import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { useCaseNav } from "@/contexts/CaseNavContext";
+import { useCaseNav, THEME_TWEEN } from "@/contexts/CaseNavContext";
+import { useTabSwapFade } from "@/hooks/useTabSwapFade";
 import { getCaseOrigin } from "@/lib/case-origin";
 import { transitionTo } from "@/lib/page-transition";
 import ArrowWebGL, {
@@ -18,13 +19,14 @@ import CloseWebGL, {
 gsap.registerPlugin(useGSAP);
 
 export default function CaseNavigation() {
-  const { data, activeTab, setActiveTab } = useCaseNav();
+  const { data, activeTab, pendingTab, requestTab } = useCaseNav();
   const [activeSection, setActiveSection] = useState<string>("");
   const activeSectionRef = useRef<string>("");
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const sectionIconRefs = useRef<Record<string, HTMLImageElement | null>>({});
 
   const navRef = useRef<HTMLElement>(null);
+  const sectionsRef = useRef<HTMLDivElement>(null);
   const tabReleaseRef = useRef<HTMLButtonElement>(null);
   const tabBackstageRef = useRef<HTMLButtonElement>(null);
   const closeIconRef = useRef<CloseWebGLHandle>(null);
@@ -33,11 +35,26 @@ export default function CaseNavigation() {
 
   const sections = data?.[activeTab]?.sections;
 
+  useTabSwapFade(sectionsRef);
+
   const { contextSafe } = useGSAP(
     () => {
       const firstId = sections?.[0]?.id ?? "";
       activeSectionRef.current = firstId;
       setActiveSection(firstId);
+
+      // The theme tween ran on the outgoing sections; the new ones mount with
+      // light-theme classes and must match the current theme right away.
+      const sectionsEl = sectionsRef.current;
+      if (sectionsEl) {
+        const dark = activeTab === "backstage";
+        gsap.set(sectionsEl.querySelectorAll("button, span"), {
+          color: dark ? "#ffffff" : "#0c0c0c",
+        });
+        gsap.set(sectionsEl.querySelectorAll(".section-desc"), {
+          color: "#7e7e7e",
+        });
+      }
 
       // Initialize on tab changes, not in ref callbacks that rerun on every click.
       sections?.forEach((section, index) => {
@@ -71,31 +88,28 @@ export default function CaseNavigation() {
     const nav = navRef.current;
     if (!nav) return;
 
-    const dark = activeTab === "backstage";
-    const duration = isFirstTheme.current ? 0 : 0.5;
+    const dark = pendingTab === "backstage";
+    const tween = isFirstTheme.current ? { duration: 0 } : THEME_TWEEN;
     isFirstTheme.current = false;
 
     const textColor = dark ? "#ffffff" : "#0c0c0c";
     const navBg = dark ? "#0c0c0c" : "#ffffff";
 
-    gsap.to(nav, { backgroundColor: navBg, duration, ease: "power2.inOut" });
+    gsap.to(nav, { backgroundColor: navBg, ...tween });
     gsap.to(nav.querySelectorAll("span, p, h1, a, button"), {
       color: textColor,
-      duration,
-      ease: "power2.inOut",
+      ...tween,
     });
     const sectionDescs = Array.from(nav.querySelectorAll(".section-desc"));
     if (sectionDescs.length > 0) {
       gsap.to(sectionDescs, {
         color: "#7e7e7e",
-        duration,
-        ease: "power2.inOut",
+        ...tween,
       });
     }
     gsap.to(nav.querySelectorAll("path"), {
       attr: { stroke: textColor },
-      duration,
-      ease: "power2.inOut",
+      ...tween,
     });
 
     // Tab buttons — Release is active in light, Backstage is active in dark
@@ -103,19 +117,17 @@ export default function CaseNavigation() {
       gsap.to(tabReleaseRef.current, {
         backgroundColor: dark ? "#161616" : "#0c0c0c",
         color: "#ffffff",
-        duration,
-        ease: "power2.inOut",
+        ...tween,
       });
     }
     if (tabBackstageRef.current) {
       gsap.to(tabBackstageRef.current, {
         backgroundColor: dark ? "#ffffff" : "#f5f5f5",
         color: dark ? "#0c0c0c" : "#0c0c0c",
-        duration,
-        ease: "power2.inOut",
+        ...tween,
       });
     }
-  }, [activeTab]);
+  }, [pendingTab]);
 
   const handleSectionClick = contextSafe((id: string) => {
     const nextId = id === activeSectionRef.current ? "" : id;
@@ -263,7 +275,7 @@ export default function CaseNavigation() {
                   See it live
                   <ArrowWebGL
                     ref={liveArrowRef}
-                    light={activeTab === "backstage"}
+                    light={pendingTab === "backstage"}
                     className="block size-3.5 shrink-0"
                   />
                 </a>
@@ -276,7 +288,7 @@ export default function CaseNavigation() {
                   <button
                     ref={tabReleaseRef}
                     id="case-nav-tab-release"
-                    onClick={() => setActiveTab("release")}
+                    onClick={() => requestTab("release")}
                     className="cursor-pointer px-4 py-4 rounded-full text-sm font-medium leading-[0.9] bg-[#0c0c0c] text-white"
                   >
                     Release
@@ -286,7 +298,7 @@ export default function CaseNavigation() {
                   <button
                     ref={tabBackstageRef}
                     id="case-nav-tab-backstage"
-                    onClick={() => setActiveTab("backstage")}
+                    onClick={() => requestTab("backstage")}
                     className="cursor-pointer px-4 py-4 rounded-full text-sm font-medium leading-[0.9] bg-[#f5f5f5] text-[#0c0c0c]"
                   >
                     Backstage
@@ -296,7 +308,11 @@ export default function CaseNavigation() {
             )}
 
             {sections && sections.length > 0 && (
-              <div id="case-nav-sections" className="flex flex-col gap-6">
+              <div
+                id="case-nav-sections"
+                ref={sectionsRef}
+                className="flex flex-col gap-6"
+              >
                 {sections.map((section, i) => (
                   <div id={`case-nav-section-${section.id}`} key={section.id}>
                     <button

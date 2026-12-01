@@ -6,7 +6,8 @@ import { useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useVimeoPlayer } from "@/hooks/useVimeoPlayer";
-import { useCaseNav } from "@/contexts/CaseNavContext";
+import { useCaseNav, THEME_TWEEN } from "@/contexts/CaseNavContext";
+import { useTabSwapFade } from "@/hooks/useTabSwapFade";
 import ArrowWebGL, {
   type ArrowWebGLHandle,
 } from "@/components/icons/ArrowWebGL";
@@ -30,7 +31,7 @@ type Props = {
 };
 
 export default function NextCase({ projectName, href, media }: Props) {
-  const { activeTab } = useCaseNav();
+  const { activeTab, pendingTab } = useCaseNav();
   const containerRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef(null);
   const embedRef = useRef<HTMLDivElement>(null);
@@ -45,12 +46,16 @@ export default function NextCase({ projectName, href, media }: Props) {
     title: projectName,
   });
 
+  // Below the tab content in the same scroller: it must fade with it, or the
+  // scroll-to-top on swap would make it vanish in one frame.
+  useTabSwapFade(containerRef);
+
   useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    const dark = activeTab === "backstage";
-    const duration = isFirst.current ? 0 : 0.5;
+    const dark = pendingTab === "backstage";
+    const tween = isFirst.current ? { duration: 0 } : THEME_TWEEN;
     isFirst.current = false;
 
     const textColor = dark ? "#ffffff" : "#0c0c0c";
@@ -58,28 +63,24 @@ export default function NextCase({ projectName, href, media }: Props) {
 
     gsap.to(el.querySelectorAll(".nextcase_cta p"), {
       color: textColor,
-      duration,
-      ease: "power2.inOut",
+      ...tween,
     });
 
     gsap.to(el.querySelectorAll(".nextcase_dot"), {
       backgroundColor: dotColor,
-      duration,
-      ease: "power2.inOut",
+      ...tween,
     });
 
     gsap.to(el.querySelector(".nextcase_btn"), {
       color: textColor,
-      duration,
-      ease: "power2.inOut",
+      ...tween,
     });
 
     gsap.to(el.querySelectorAll(".nextcase_btn path"), {
       attr: { stroke: textColor },
-      duration,
-      ease: "power2.inOut",
+      ...tween,
     });
-  }, [activeTab]);
+  }, [pendingTab]);
 
   useLayoutEffect(() => {
     const mediaEl = mediaRef.current;
