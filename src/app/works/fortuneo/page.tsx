@@ -13,7 +13,6 @@ import ThreePhones from "@/components/cases-frame/ThreePhones";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
-import CaseStats from "@/components/cases-frame/CaseStats";
 import NextCase from "@/components/cases-frame/NextCase";
 import Faq from "@/components/cases-frame/Faq";
 
@@ -244,24 +243,6 @@ export default function FortuneoCasePage() {
                   alt: "Fortuneo release 21",
                 }}
               />
-              {/* <CaseStats
-                logo1={{
-                  src: "/works/Fortuneo/release/fotuneo-logo.png",
-                  alt: "Fortuneo",
-                }}
-                logo2={{
-                  src: "/works/Fortuneo/release/anagram-logo.png",
-                  alt: "Anagram",
-                }}
-                stats={[
-                  {
-                    value: "+45%",
-                    label: "entry into the subscription funnel",
-                  },
-                  { value: "+27%", label: "prospect who starts a project" },
-                  { value: "+63%", label: "documents sent on the course" },
-                ]}
-              /> */}
               <TeamCredits
                 rows={[
                   {

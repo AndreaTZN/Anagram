@@ -26,6 +26,22 @@ const navData: CaseNavData = {
   description:
     "Pennylane is the all-in-one financial and accounting management software and a French Tech 120 scale-up, simplifying the financial life of entrepreneurs and accountants. We partnered with Pennylane on a brand identity and full website redesign capable of expressing that promise: a measurable growth lever, with a 13.5 point drop in bounce rate and a 15% increase in conversion, according to Pennylane's own data.",
   liveUrl: "https://www.pennylane.com/",
+  release: {
+    sections: [
+      {
+        id: "objectives",
+        label: "Objectives",
+        description:
+          "The challenge was to differentiate the brand in a crowded market, translating a complex financial and accounting offering into a clear, distinctive, and trustworthy positioning that reflects what the product does every day: simplify your financial life.",
+      },
+      {
+        id: "strategy",
+        label: "Strategy",
+        description:
+          "We developed a brand platform and visual identity built around clarity and consistency, giving Pennylane a coherent voice and look across every external touchpoint, so a genuinely complex product could express itself simply and confidently.",
+      },
+    ],
+  },
 };
 
 const projectDescription = (

@@ -26,6 +26,22 @@ const navData: CaseNavData = {
   description:
     "Vizzia designs legally robust mobile systems that make action visible and accountable on the ground, where operations actually happen. We partnered with Vizzia to build a brand identity and website capable of expressing that credibility: turning a technically demanding value proposition into an immediate signal of trust for institutional buyers.",
   liveUrl: "https://www.vizzia.com/",
+  release: {
+    sections: [
+      {
+        id: "objectives",
+        label: "Objectives",
+        description:
+          "The challenge was to position Vizzia beyond traditional security narratives, creating a brand that resonates with a broad range of municipalities and builds trust across diverse communities, all while remaining legally robust and easy to deploy.",
+      },
+      {
+        id: "strategy",
+        label: "Strategy",
+        description:
+          "The strategy centers on visibility without surveillance: mobile, repositionable devices paired with ready-to-use legal procedures, designed to make municipal action visible to residents on the ground, where it actually matters, rather than relying on heavy, fixed infrastructure.",
+      },
+    ],
+  },
 };
 
 const projectDescription = (

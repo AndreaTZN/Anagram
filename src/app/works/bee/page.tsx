@@ -28,6 +28,22 @@ const navData: CaseNavData = {
   description:
     "Bee is the wearable AI assistant designed to understand and adapt to each user, betting on hardware in a market flooded with software-based AI interfaces. We partnered with Bee to create a brand identity, website, and photography direction capable of expressing that bet: making AI feel desirable and reassuring as an everyday physical object.",
   liveUrl: "https://bee.computer/",
+  release: {
+    sections: [
+      {
+        id: "objectives",
+        label: "Objectives",
+        description:
+          "Bee set out to become the warm, human face of ambient AI, building trust in a category shaped by privacy anxiety and cold, techy aesthetics. The brand needed to feel alive and modular, while carrying enough technical credibility to justify a device people talk to and rely on every day.",
+      },
+      {
+        id: "strategy",
+        label: "Strategy",
+        description:
+          "Bee built its identity around the bee itself: a symbol of small, quiet intelligence working constantly in the background. The metaphor became an abstract, modular mark, its two \"wings\" organically connected to evoke connectivity, tilted upward to signal evolution. Through this, an always-listening device is reframed as a companion that learns and grows with you, rather than one that watches you.",
+      },
+    ],
+  },
 };
 
 const projectDescription = (

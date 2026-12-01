@@ -8,6 +8,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { navWorks } from "@/lib/nav-works";
+import { holdVideos, isHoldingVideos } from "@/lib/page-transition";
 import ChatBubble from "@/components/icons/ChatBubble";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -15,6 +16,18 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 // Décalage entre deux cartes au repli ; la première (celle qui voyage le
 // plus) part en premier.
 const STACK_STAGGER = 0.06;
+
+// Sur /works la pile est l'état par défaut, sans attendre le scroll.
+const isAlwaysStacked = (path: string) => path === "/works";
+
+// Five clips playing while the stack folds or unfolds on a page change drop
+// Chrome to their 30 fps: the top card plays alone until the stack settles.
+function playStackVideos(list: HTMLElement | null, topOnly: boolean) {
+  list?.querySelectorAll("video").forEach((video, i) => {
+    if (topOnly && i > 0) video.pause();
+    else if (video.paused) video.play().catch(() => {});
+  });
+}
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -49,8 +62,7 @@ export default function Navigation() {
   const hasUserDrivenStack = useRef(false);
   const stackPathnameRef = useRef(pathname);
   const [isDesktop, setIsDesktop] = useState(false);
-  // Sur /works la pile est l'état par défaut, sans attendre le scroll.
-  const alwaysStacked = pathname === "/works";
+  const alwaysStacked = isAlwaysStacked(pathname);
   const [isStacked, setIsStacked] = useState(alwaysStacked);
 
   const [isExpanded, setIsExpanded] = useState(false);
@@ -64,10 +76,11 @@ export default function Navigation() {
     const onPageExit = (event: Event) => {
       const href = (event as CustomEvent<{ href: string }>).detail?.href;
       if (!href) return;
-      setPendingNavigation({
-        from: pathname,
-        to: new URL(href, window.location.href).pathname,
-      });
+      const to = new URL(href, window.location.href).pathname;
+      setPendingNavigation({ from: pathname, to });
+      if (isAlwaysStacked(to) || isAlwaysStacked(pathname)) {
+        playStackVideos(listRef.current, true);
+      }
     };
 
     document.addEventListener("anagram:page-exit", onPageExit);
@@ -252,9 +265,26 @@ export default function Navigation() {
       };
       // Only keep the stack's compositor hint while its cards are moving.
       if (!instant) gsap.set(links, { willChange: "transform" });
+      // Only a hover unfolds without a page change: it resumes the clips at
+      // once, a page change waits for the stack to settle.
+      const resumeOnSettle = !isCollapsed && !isExpanded && !instant;
+      if (!isCollapsed && !resumeOnSettle) playStackVideos(list, false);
+      // A route change folds/unfolds the stack after the page has entered:
+      // its clips resuming mid-fold would drop it to 30 fps alongside the top
+      // vignette, so they stay held until the stack settles.
+      const releaseVideos =
+        !instant && isHoldingVideos() ? holdVideos() : null;
+      const settle = () => {
+        clearLayerHints();
+        releaseVideos?.();
+      };
       const tl = gsap.timeline({
-        onComplete: clearLayerHints,
-        onInterrupt: clearLayerHints,
+        onComplete: () => {
+          settle();
+          if (resumeOnSettle) playStackVideos(list, false);
+        },
+        // The run that interrupted this one decides what plays.
+        onInterrupt: settle,
       });
       stackTimelineRef.current = tl;
 
@@ -353,7 +383,7 @@ export default function Navigation() {
 
       return () => {
         tl.kill();
-        clearLayerHints();
+        settle();
       };
     },
     { dependencies: [isCollapsed], scope: listRef },
@@ -670,6 +700,8 @@ export default function Navigation() {
                       <video
                         src={work.video}
                         poster={work.poster}
+                        // Play state is owned by playStackVideos, not PageTransition.
+                        data-transition="manual"
                         autoPlay
                         muted
                         loop

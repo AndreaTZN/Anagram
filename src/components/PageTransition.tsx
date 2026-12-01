@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { pageTransitionRef } from "@/lib/page-transition";
+import { holdVideos, pageTransitionRef } from "@/lib/page-transition";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +21,7 @@ export default function PageTransition({
   const pathname = usePathname();
   const prevPathname = useRef(pathname);
   const transitioning = useRef(false);
+  const releaseVideos = useRef<(() => void) | null>(null);
 
   // Enter: runs whenever the route changes (click, back/forward…), never on
   // the initial load so page intro animations stay untouched.
@@ -47,6 +48,8 @@ export default function PageTransition({
           transitioning.current = false;
           // Triggers were measured while the page was offset by OFFSET.
           ScrollTrigger.refresh();
+          releaseVideos.current?.();
+          releaseVideos.current = null;
         },
       });
     });
@@ -61,6 +64,7 @@ export default function PageTransition({
       const el = ref.current;
       if (!el || transitioning.current) return;
       transitioning.current = true;
+      releaseVideos.current = holdVideos();
 
       // Fetch now so the request overlaps the exit instead of following it.
       // FULL because AUTO only covers the static shell, already prefetched by

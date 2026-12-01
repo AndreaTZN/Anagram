@@ -23,6 +23,22 @@ const navData: CaseNavData = {
   description:
     "Allo is the AI phone system built for small teams, handling inbound calls and qualification so entrepreneurs can focus on their business instead of their phone. We partnered with Allo to create a brand identity and website capable of expressing that simplicity: an instantly trustworthy identity for small businesses with no bandwidth for complexity.",
   liveUrl: "https://www.withallo.com/",
+  release: {
+    sections: [
+      {
+        id: "objectives",
+        label: "Objectives",
+        description:
+          "The challenge was to position a traditionally overlooked layer of business, the phone call, as a core driver of performance, giving small teams an AI phone system that feels as simple to set up as it is powerful to use.",
+      },
+      {
+        id: "strategy",
+        label: "Strategy",
+        description:
+          "We shaped a clear, product-driven identity built around immediacy, reliability, and automation, reframing every phone call as a source of structured, actionable business data rather than a conversation that disappears the moment it ends.",
+      },
+    ],
+  },
 };
 
 const projectDescription = (

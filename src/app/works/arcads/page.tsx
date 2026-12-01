@@ -27,6 +27,22 @@ const navData: CaseNavData = {
   description:
     "Arcads helps brands quickly produce high-quality video ads, turning text into polished video content using AI actors and automation. We partnered with Arcads to create a brand identity and website capable of expressing that tension: AI performance and human creativity, from idea to impact.",
   liveUrl: "https://arcads.ai/",
+  release: {
+    sections: [
+      {
+        id: "objectives",
+        label: "Objectives",
+        description:
+          "The challenge was to clarify a complex and emerging offering, helping performance marketers understand and trust that they could create winning video ads at scale using a library of AI actors, without sacrificing quality or authenticity.",
+      },
+      {
+        id: "strategy",
+        label: "Strategy",
+        description:
+          "The identity is built around an abstract \"A,\" formed by two geometric shapes: a diagonal that conveys forward movement and a solid vertical block that anchors the brand in stability. Together they express the balance between AI performance and human creativity that defines what Arcads enables, turning every ad into a step from idea to impact.",
+      },
+    ],
+  },
 };
 
 const projectDescription = (

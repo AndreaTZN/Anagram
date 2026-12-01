@@ -25,6 +25,22 @@ const navData: CaseNavData = {
   description:
     "Semplice is a tech product co-founded by Tobias Van Schneider, operating in a SaaS landscape where visual identities too often look alike. We partnered with Semplice to build a brand identity and website capable of expressing real differentiation: an identity built to convert and build credibility, not just to win design awards.",
   liveUrl: "https://www.semplice.com/",
+  release: {
+    sections: [
+      {
+        id: "objectives",
+        label: "Objectives",
+        description:
+          "Semplice wanted its new release understood at a glance by a community that judges everything on craft. The goal was to reveal features like custom animations, the Advanced Portfolio Grid, and custom typography in a way that felt as considered and confident as the portfolios its users build.",
+      },
+      {
+        id: "strategy",
+        label: "Strategy",
+        description:
+          "The brand strategy centered on motion as proof. Rather than describing features, the identity shows the product doing the work, letting interactions, transitions, and grid reveals speak for Semplice's core promise: that designers can build something original without touching code.",
+      },
+    ],
+  },
 };
 
 const projectDescription = (

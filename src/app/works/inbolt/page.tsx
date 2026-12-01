@@ -26,6 +26,22 @@ const navData: CaseNavData = {
   description:
     "Inbolt is pioneering AI-powered 3D vision that lets industrial robots navigate unconstrained environments in real time, without costly jigs or rigid indexing systems. We partnered with Inbolt to create a brand identity and website capable of expressing that breakthrough: making a highly technical innovation feel accessible and reassuring to industrial decision-makers.",
   liveUrl: "https://inbolt.com",
+  release: {
+    sections: [
+      {
+        id: "objectives",
+        label: "Objectives",
+        description:
+          "The challenge was to translate a deeply technical product into a brand that felt both advanced and accessible, conveying innovation, reliability, and adaptability to an audience of engineers, plant managers, and integrators evaluating a genuinely new category of automation.",
+      },
+      {
+        id: "strategy",
+        label: "Strategy",
+        description:
+          "The strategy balances innovation and simplicity, using carefully chosen colors, typography, and graphic elements to build a cohesive identity that feels expert without feeling cold, technical without feeling inaccessible.",
+      },
+    ],
+  },
 };
 
 const projectDescription = (

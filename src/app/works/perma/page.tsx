@@ -27,6 +27,22 @@ const navData: CaseNavData = {
   title: "Perma",
   description:
     "Perma is a social networking app for sharing photos, built around authentic exchange and community connection rather than competing on the scale of the giants dominating the category. We partnered with Perma to create a logo and brand identity capable of expressing that intimacy: a visual signature users wear as much as they see.",
+  release: {
+    sections: [
+      {
+        id: "objectives",
+        label: "Objectives",
+        description:
+          "Perma wanted a brand its community could truly own and identify with, positioning itself as a place for authentic exchange between users rather than a broadcast platform. The design needed to feel like part of the community itself, not just software people log into.",
+      },
+      {
+        id: "strategy",
+        label: "Strategy",
+        description:
+          "Perma built its identity around exchange and unification, the core values driving the community. The letter P from Perma was woven directly into the mark, so users could recognize themselves in it and appropriate it as their own, turning a company logo into a shared community emblem.",
+      },
+    ],
+  },
 };
 
 const projectDescription = (
