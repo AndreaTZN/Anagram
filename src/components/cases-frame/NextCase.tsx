@@ -59,25 +59,14 @@ export default function NextCase({ projectName, href, media }: Props) {
     isFirst.current = false;
 
     const textColor = dark ? "#ffffff" : "#0c0c0c";
-    const dotColor = dark ? "#ffffff" : "#0c0c0c";
 
     gsap.to(el.querySelectorAll(".nextcase_cta p"), {
       color: textColor,
       ...tween,
     });
 
-    gsap.to(el.querySelectorAll(".nextcase_dot"), {
-      backgroundColor: dotColor,
-      ...tween,
-    });
-
     gsap.to(el.querySelector(".nextcase_btn"), {
       color: textColor,
-      ...tween,
-    });
-
-    gsap.to(el.querySelectorAll(".nextcase_btn path"), {
-      attr: { stroke: textColor },
       ...tween,
     });
   }, [pendingTab]);

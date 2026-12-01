@@ -47,11 +47,6 @@ export default function TeamCredits({
       duration,
       ease: "power2.inOut",
     });
-    gsap.to(el.querySelectorAll(".tc-dot"), {
-      backgroundColor: dark ? "#ffffff" : "#0c0c0c",
-      duration,
-      ease: "power2.inOut",
-    });
   }, [activeTab]);
 
   return (

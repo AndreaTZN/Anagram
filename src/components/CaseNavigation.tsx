@@ -107,10 +107,6 @@ export default function CaseNavigation() {
         ...tween,
       });
     }
-    gsap.to(nav.querySelectorAll("path"), {
-      attr: { stroke: textColor },
-      ...tween,
-    });
 
     // Tab buttons — Release is active in light, Backstage is active in dark
     if (tabReleaseRef.current) {
