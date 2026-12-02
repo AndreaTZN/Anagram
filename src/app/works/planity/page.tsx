@@ -5,12 +5,15 @@ import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
 import NextCase from "@/components/cases-frame/NextCase";
 import Faq from "@/components/cases-frame/Faq";
+
+// Temporary r2.dev endpoint (rate-limited): swap for the bucket's custom domain before production.
+const R2_PLANITY = "https://pub-0ab05cbf6d4044e187d89c1d21b4f7d8.r2.dev/planity";
 
 export const metadata: Metadata = {
   title: "Planity Branding | Brand Identity & Product Design | anagram",
@@ -145,77 +148,67 @@ export default function PlanityPage() {
                 alt="Planity release 1"
                 priority
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/2.webp"
                 alt="poster image video 1"
-                dataSrc="1160987001"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/release/1.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/3.webp"
                 alt="poster image video 2"
-                dataSrc="1160987043"
-                dataRatio="2220/1380"
+                videoSrc={`${R2_PLANITY}/release/2.mp4`}
               />
               <Frame01
                 src="/works/Planity/release/4.webp"
                 alt="Planity release 4"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/5.webp"
                 alt="poster image video 3"
-                dataSrc="1160987078"
-                dataRatio="2220/1380"
+                videoSrc={`${R2_PLANITY}/release/3.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/6.webp"
                 alt="poster image video 4"
-                dataSrc="1160987125"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/release/4.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/7.webp"
                 alt="poster image video 5"
-                dataSrc="1160987173"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/release/5.mp4`}
               />
               <Frame01
                 src="/works/Planity/release/8.webp"
                 alt="Planity release 8"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/9.webp"
                 alt="poster image video 6"
-                dataSrc="1160987224"
-                dataRatio="2220/1380"
+                videoSrc={`${R2_PLANITY}/release/6.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/10.webp"
                 alt="poster image video 7"
-                dataSrc="1160987271"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/release/7.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/11.webp"
                 alt="poster image video 8"
-                dataSrc="1160987325"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/release/8.mp4`}
               />
               <Frame01
                 src="/works/Planity/release/12.webp"
                 alt="Planity release 12"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/13.webp"
                 alt="poster image video 9"
-                dataSrc="1160987373"
-                dataRatio="2220/1380"
+                videoSrc={`${R2_PLANITY}/release/9.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/release/14.webp"
                 alt="poster image video 10"
-                dataSrc="1160987425"
-                dataRatio="3840/2160"
+                videoSrc={`${R2_PLANITY}/release/10.mp4`}
               />
               <Frame02
                 img1={{ src: "/works/Planity/release/15.webp", alt: "..." }}
@@ -302,8 +295,7 @@ export default function PlanityPage() {
               />
               <VimeoImageCards
                 video={{
-                  dataSrc: "1160986982",
-                  dataRatio: "1684/1944",
+                  videoSrc: `${R2_PLANITY}/backstage/1.mp4`,
                   src: "/works/Planity/backstage/27.webp",
                   alt: "Poster image video backstage",
                 }}
@@ -312,33 +304,29 @@ export default function PlanityPage() {
                   alt: "Image backstage 28",
                 }}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/backstage/29.webp"
                 alt="poster image video 29"
-                dataSrc="1160987062"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/backstage/3.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/backstage/30.webp"
                 alt="poster image video 30"
-                dataSrc="1160987102"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/backstage/4.mp4`}
               />
               <Frame02
                 img1={{ src: "/works/Planity/backstage/31.webp", alt: "..." }}
                 img2={{ src: "/works/Planity/backstage/32.webp", alt: "..." }}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/backstage/33.webp"
                 alt="poster image video 33"
-                dataSrc="1160987149"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/backstage/5.mp4`}
               />
               <VimeoImageCards
                 imagePosition="left"
                 video={{
-                  dataSrc: "1160987193",
-                  dataRatio: "1684/1944",
+                  videoSrc: `${R2_PLANITY}/backstage/6.mp4`,
                   src: "/works/Planity/backstage/35.webp",
                   alt: "Poster image video backstage",
                 }}
@@ -351,23 +339,20 @@ export default function PlanityPage() {
                 src="/works/Planity/backstage/36.webp"
                 alt="Planity backstage 36"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/backstage/37.webp"
                 alt="poster image video 37"
-                dataSrc="1160987349"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/backstage/9.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/backstage/38.webp"
                 alt="poster image video 38"
-                dataSrc="1160987405"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/backstage/10.mp4`}
               />
               <VimeoImageCards
                 imagePosition="left"
                 video={{
-                  dataSrc: "1160987441",
-                  dataRatio: "1684/1944",
+                  videoSrc: `${R2_PLANITY}/backstage/11.mp4`,
                   src: "/works/Planity/backstage/42.webp",
                   alt: "Poster image video backstage 42",
                 }}
@@ -380,11 +365,10 @@ export default function PlanityPage() {
                 src="/works/Planity/backstage/43.webp"
                 alt="Planity backstage 43"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Planity/backstage/44.webp"
                 alt="poster image video 44"
-                dataSrc="1160987478"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_PLANITY}/backstage/12.mp4`}
               />
 
               <TeamCredits
