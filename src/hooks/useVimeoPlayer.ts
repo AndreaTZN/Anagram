@@ -31,6 +31,9 @@ function loadVimeoSDK(): Promise<void> {
     if ((window as any).Vimeo) return resolve();
     const script = document.createElement("script");
     script.src = "https://player.vimeo.com/api/player.js";
+    // Vimeo serves the SDK with CORS, so an anonymous request neither sends
+    // nor stores player.vimeo.com cookies (flagged as third-party by Lighthouse).
+    script.crossOrigin = "anonymous";
     script.onload = () => resolve();
     document.head.appendChild(script);
   });
@@ -113,7 +116,9 @@ export function useVimeoPlayer({ embedRef, dataSrc, dataRatio, title, keepAlive 
       `;
 
       const iframe = document.createElement("iframe");
-      iframe.src = `https://player.vimeo.com/video/${dataSrc}?muted=1&autopause=0&controls=0&loop=1&background=1&quality=${quality}`;
+      // dnt=1 stops the player from setting its `vuid` tracking cookie
+      // (third-party cookie); it also disables Vimeo view stats for these embeds.
+      iframe.src = `https://player.vimeo.com/video/${dataSrc}?muted=1&autopause=0&controls=0&loop=1&background=1&dnt=1&quality=${quality}`;
       iframe.setAttribute("frameborder", "0");
       iframe.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
       iframe.setAttribute("title", title || "Vimeo video player");

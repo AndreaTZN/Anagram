@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
   },
   allowedDevOrigins: ["*.trycloudflare.com"],
 
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        // Disables `unload` handlers on our pages and, by policy inheritance,
+        // inside the Vimeo iframes whose player still registers a deprecated one.
+        headers: [{ key: "Permissions-Policy", value: "unload=()" }],
+      },
+    ];
+  },
+
   async redirects() {
     return [
       // permanent: true → 308, false → 307 (both preserve the HTTP method)
