@@ -1,11 +1,15 @@
 "use client";
 
-import { useRef, useState, useLayoutEffect } from "react";
+import { useEffect, useRef, useState, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCaseNav } from "@/contexts/CaseNavContext";
 import { useTabSwapFade } from "@/hooks/useTabSwapFade";
 import { globalLenisRef } from "@/lib/lenis";
 import MobileCaseHeader from "./MobileCaseHeader";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type Props = {
   release?: React.ReactNode;
@@ -58,6 +62,20 @@ export default function CaseTabContent({ release, backstage }: Props) {
 
   // Only the tab body fades: the mobile header keeps its tabs visible as feedback.
   useTabSwapFade(contentHostRef, scrollToTop);
+
+  // Blocks below the tab body (NextCase) stay mounted across swaps and keep
+  // trigger positions measured for the previous tab's height: when the new tab
+  // is shorter, their start lies past the end of the scroll and never fires.
+  // Passive effect + rAF so the new tab's own triggers and mobile slots exist first.
+  const isFirstTab = useRef(true);
+  useEffect(() => {
+    if (isFirstTab.current) {
+      isFirstTab.current = false;
+      return;
+    }
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [activeTab]);
 
   // The tab content arrives as an opaque server-rendered node, so its children
   // can't be inspected from props — sections are injected via DOM slots instead.
