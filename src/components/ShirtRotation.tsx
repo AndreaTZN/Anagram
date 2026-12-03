@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 const FRAME_COUNT = 91;
+const INITIAL_FRAME = Math.floor(FRAME_COUNT / 2);
 const FRAMES = Array.from(
   { length: FRAME_COUNT },
   (_, i) =>
@@ -13,7 +14,6 @@ const FRAMES = Array.from(
 export default function ShirtRotation() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const images = useRef<HTMLImageElement[]>([]);
-  const INITIAL_FRAME = Math.floor(FRAME_COUNT / 2);
   const frameIndex = useRef(INITIAL_FRAME);
   const targetFrame = useRef(INITIAL_FRAME);
 
