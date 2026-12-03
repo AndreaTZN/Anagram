@@ -34,6 +34,7 @@ export default function CtaLink({
   const { rest, hover, className } = VARIANTS[variant];
   const { contextSafe } = useGSAP({ scope: linkRef });
 
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const animate = contextSafe((hovered: boolean) => {
     gsap.to(linkRef.current, {
       backgroundColor: hovered ? hover : rest,

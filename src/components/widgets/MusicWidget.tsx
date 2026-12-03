@@ -46,6 +46,7 @@ export default function MusicWidget() {
     { scope: discAreaRef },
   );
 
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const showControls = contextSafe((visible: boolean) => {
     const touch = window.matchMedia("(hover: none)").matches;
     const reduceMotion = window.matchMedia(

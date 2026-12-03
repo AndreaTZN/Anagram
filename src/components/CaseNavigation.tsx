@@ -125,6 +125,7 @@ export default function CaseNavigation() {
     }
   }, [pendingTab]);
 
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const handleSectionClick = contextSafe((id: string) => {
     const nextId = id === activeSectionRef.current ? "" : id;
     const prevEl = contentRefs.current[activeSectionRef.current];

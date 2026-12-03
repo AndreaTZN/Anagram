@@ -83,6 +83,7 @@ export default function Carousel169({ id, slides, children }: Props) {
     { scope: rootRef },
   );
 
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const goTo = contextSafe((index: number, direction: Direction) => {
     const from = activeRef.current;
     const incoming = slideRefs.current[index];
@@ -131,6 +132,7 @@ export default function Carousel169({ id, slides, children }: Props) {
     return clientX < rect.left + rect.width / 2 ? -1 : 1;
   };
 
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const setCursorVisible = contextSafe((visible: boolean) => {
     if (visible === cursorVisibleRef.current) return;
     cursorVisibleRef.current = visible;
@@ -142,6 +144,7 @@ export default function Carousel169({ id, slides, children }: Props) {
     );
   });
 
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const syncCursor = contextSafe((jump: boolean) => {
     const pointer = pointerRef.current;
     const rect = rootRef.current?.getBoundingClientRect();
