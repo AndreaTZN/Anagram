@@ -23,12 +23,27 @@ function enqueueInjection(fn: () => Promise<boolean>): Promise<void> {
 // every player of a long case page alive is what weighs on scroll.
 const LIVE_MARGIN = "200%";
 
+// The subset of the Vimeo Player SDK this hook and its consumers call.
+type VimeoPlayer = {
+  ready(): Promise<void>;
+  play(): Promise<void>;
+  pause(): Promise<void>;
+  destroy(): Promise<void>;
+  getMuted(): Promise<boolean>;
+  setMuted(muted: boolean): Promise<boolean>;
+  getVolume(): Promise<number>;
+  setVolume(volume: number): Promise<number>;
+};
+type WindowWithVimeo = Window & {
+  Vimeo?: { Player: new (element: HTMLIFrameElement) => VimeoPlayer };
+};
+
 // SDK singleton — loaded once across all instances
 let sdkPromise: Promise<void> | null = null;
 function loadVimeoSDK(): Promise<void> {
   if (sdkPromise) return sdkPromise;
   sdkPromise = new Promise((resolve) => {
-    if ((window as any).Vimeo) return resolve();
+    if ((window as WindowWithVimeo).Vimeo) return resolve();
     const script = document.createElement("script");
     script.src = "https://player.vimeo.com/api/player.js";
     // Vimeo serves the SDK with CORS, so an anonymous request neither sends
@@ -41,7 +56,7 @@ function loadVimeoSDK(): Promise<void> {
 }
 
 // Mobile unlock — one listener for all active players
-const activePlayers = new Set<any>();
+const activePlayers = new Set<VimeoPlayer>();
 let mobileUnlocked = false;
 let mobileListenersRegistered = false;
 
@@ -76,13 +91,13 @@ type Options = {
 };
 
 export function useVimeoPlayer({ embedRef, dataSrc, dataRatio, title, keepAlive = false }: Options) {
-  const playerRef = useRef<any>(null);
+  const playerRef = useRef<VimeoPlayer | null>(null);
 
   useEffect(() => {
     const el = embedRef.current;
     if (!el || !dataSrc) return;
 
-    let player: any = null;
+    let player: VimeoPlayer | null = null;
     let st: InstanceType<typeof ScrollTrigger> | null = null;
     let iframeWrapper: HTMLDivElement | null = null;
     let destroyed = false;
@@ -128,7 +143,8 @@ export function useVimeoPlayer({ embedRef, dataSrc, dataRatio, title, keepAlive 
       el.appendChild(wrapper);
       iframeWrapper = wrapper;
 
-      const Vimeo = (window as any).Vimeo;
+      // loadVimeoSDK() resolved before injection, so the SDK global is set.
+      const Vimeo = (window as WindowWithVimeo).Vimeo!;
       const created = new Vimeo.Player(iframe);
       player = created;
       playerRef.current = created;
@@ -137,7 +153,7 @@ export function useVimeoPlayer({ embedRef, dataSrc, dataRatio, title, keepAlive 
       // Muted and volume are independent in the Vimeo SDK — getVolume()
       // stays at its default even while muted, so mute state must be
       // checked first or every silent background video would "fade".
-      function readUnmutedVolume(p: any): Promise<number | null> {
+      function readUnmutedVolume(p: VimeoPlayer): Promise<number | null> {
         return p
           .getMuted()
           .then((muted: boolean) => {
