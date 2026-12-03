@@ -8,7 +8,6 @@ const UPSTREAM_HOST = `${CONTAINER_ID.toLowerCase()}.fps.goog`;
 
 // Google requires live geolocation on every request; caching would freeze it.
 export const dynamic = "force-dynamic";
-export const runtime = "edge";
 
 // Hop-by-hop headers must not be forwarded to the upstream (RFC 7230 §6.1).
 const HOP_BY_HOP = new Set([
