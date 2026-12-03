@@ -42,6 +42,12 @@ export default function Navigation() {
     from: string;
     to: string;
   } | null>(null);
+  // Cleared during render on route change, so a stale target never paints.
+  const [pendingPathname, setPendingPathname] = useState(pathname);
+  if (pendingPathname !== pathname) {
+    setPendingPathname(pathname);
+    setPendingNavigation(null);
+  }
   const activePathname =
     pendingNavigation?.from === pathname ? pendingNavigation.to : pathname;
   const listRef = useRef<HTMLDivElement>(null);
@@ -70,8 +76,6 @@ export default function Navigation() {
   const isCollapsed = (isStacked || alwaysStacked) && !isExpanded;
 
   useEffect(() => {
-    setPendingNavigation(null);
-
     // The exit event announces accepted navigation before router.push runs.
     const onPageExit = (event: Event) => {
       const href = (event as CustomEvent<{ href: string }>).detail?.href;

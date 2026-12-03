@@ -245,15 +245,13 @@ function slugify(name: string) {
 const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0c0c0c]";
 
-function WorkCard({
-  work,
-  priority,
-  onOpenNews,
-}: {
+type WorkCardProps = {
   work: Work;
   priority: boolean;
   onOpenNews: (work: Work, source: HTMLElement) => void;
-}) {
+};
+
+function WorkCard({ work, priority, onOpenNews }: WorkCardProps) {
   if (work.tag === "Merch" && work.price) {
     return (
       <MerchCard name={work.name} price={work.price} src={work.media.src!} />
@@ -272,6 +270,13 @@ function WorkCard({
     );
   }
 
+  return (
+    <MediaWorkCard work={work} priority={priority} onOpenNews={onOpenNews} />
+  );
+}
+
+// Holds the hooks so WorkCard can return early for Merch and Tools cards.
+function MediaWorkCard({ work, priority, onOpenNews }: WorkCardProps) {
   const isNews = work.tag === "News";
   // Only news with an article body open in the modal; the others link out.
   const opensArticle = isNews && Boolean(work.sections?.length);

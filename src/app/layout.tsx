@@ -17,7 +17,6 @@ import { ConsentModeDefaults } from "@/components/ConsentModeDefaults";
 import {
   CookieConsentProvider,
   CookieBanner,
-  FloatingConsentInfo,
 } from "@/components/cmp";
 import { CookieServices } from "@/components/CookieServices";
 import { GtmPageView } from "@/components/GtmPageView";

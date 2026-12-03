@@ -6,7 +6,6 @@ import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import NextCase from "@/components/cases-frame/NextCase";
-import DarkTextCard from "@/components/cases-frame/DarkTextCard";
 import Vimeo169 from "@/components/cases-frame/Vimeo169";
 import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
 import Frame02 from "@/components/cases-frame/Frame02";

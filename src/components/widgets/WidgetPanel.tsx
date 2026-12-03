@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -37,10 +37,6 @@ export default function WidgetPanel({ openRoles }: { openRoles: OpenRole[] }) {
   // La sphère monte à la première ouverture et reste montée : la démonter à
   // chaque fermeture recréerait un contexte WebGL et perdrait sa rotation.
   const [sphereMounted, setSphereMounted] = useState(false);
-
-  useEffect(() => {
-    if (open) setSphereMounted(true);
-  }, [open]);
 
   const { playing: musicPlaying } = useMusicPlayer();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -139,6 +135,7 @@ export default function WidgetPanel({ openRoles }: { openRoles: OpenRole[] }) {
     if (!open) {
       tl.current.timeScale(1).play();
       scrollLockRef.current = true;
+      setSphereMounted(true);
     } else {
       tl.current.timeScale(1.2).reverse();
       scrollLockRef.current = false;

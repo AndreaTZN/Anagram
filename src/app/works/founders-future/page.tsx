@@ -9,7 +9,6 @@ import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
-import PortraitQuote from "@/components/cases-frame/PortraitQuote";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {

@@ -5,7 +5,6 @@ import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import CaseStats from "@/components/cases-frame/CaseStats";
-import DarkTextCard from "@/components/cases-frame/DarkTextCard";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import Frame02 from "@/components/cases-frame/Frame02";
