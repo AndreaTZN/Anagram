@@ -134,9 +134,8 @@ export default function AlloCasePage() {
           projectName="Tilt"
           href="/works/tilt"
           media={{
-            type: "vimeo",
-            dataSrc: "1172158224",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/tilt/release/1.mp4",
             posterSrc: "/works/Tilt/1.avif",
             posterAlt: "Tilt",
           }}

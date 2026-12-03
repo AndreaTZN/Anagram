@@ -11,8 +11,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        // Disables `unload` handlers on our pages and, by policy inheritance,
-        // inside the Vimeo iframes whose player still registers a deprecated one.
+        // Disables deprecated `unload` handlers (they block the back/forward cache).
         headers: [{ key: "Permissions-Policy", value: "unload=()" }],
       },
     ];

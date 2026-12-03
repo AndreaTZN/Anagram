@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import IndexHubGrid from "@/components/index-hub/IndexHubGrid";
 import Footer from "@/components/Footer";
 import {
@@ -55,11 +55,10 @@ export default function IndexHubPage() {
     <main className="relative flex-1 pt-4 pr-4 pl-4 pb-4 max-[992px]:mt-12">
       <h1 className="sr-only">Branding agency services by Anagram</h1>
 
-      <Vimeo169
+      <Video169
         src="/home/poster-hero.webp"
         alt="Anagram Club — Hero"
-        dataSrc="1213947103"
-        dataRatio="16/9"
+        videoSrc="https://media.anagram.club/reel/website-reel.mp4"
         priority
       />
 

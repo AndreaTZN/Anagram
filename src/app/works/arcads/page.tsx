@@ -4,13 +4,15 @@ import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import Frame02 from "@/components/cases-frame/Frame02";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
-import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
+import VideoImageCards from "@/components/cases-frame/VideoImageCards";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_ARCADS = "https://media.anagram.club/arcads";
 
 export const metadata: Metadata = {
   title: "Arcads Branding | Brand Identity for AI Video Ad Platform",
@@ -125,18 +127,16 @@ export default function ArcadsCasePage() {
                 }}
               />
 
-              <Vimeo169
+              <Video169
                 src="/works/Arcads/6.webp"
                 alt="Arcads video 1"
-                dataSrc="1172577307"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_ARCADS}/release/1.mp4`}
               />
 
-              <VimeoImageCards
+              <VideoImageCards
                 imagePosition="left"
                 video={{
-                  dataSrc: "1172577350",
-                  dataRatio: "816/908",
+                  videoSrc: `${R2_ARCADS}/release/2.mp4`,
                   src: "/works/Arcads/8.avif",
                   alt: "Poster image video",
                 }}
@@ -157,10 +157,9 @@ export default function ArcadsCasePage() {
               />
               <Frame01 src="/works/Arcads/11.webp" alt="Arcads 11" />
 
-              <VimeoImageCards
+              <VideoImageCards
                 video={{
-                  dataSrc: "1172577266",
-                  dataRatio: "816/908",
+                  videoSrc: `${R2_ARCADS}/release/3.mp4`,
                   src: "/works/Arcads/12.webp",
                   alt: "Poster image video",
                 }}
@@ -170,10 +169,9 @@ export default function ArcadsCasePage() {
                 }}
               />
 
-              <VimeoImageCards
+              <VideoImageCards
                 video={{
-                  dataSrc: "1172577375",
-                  dataRatio: "816/908",
+                  videoSrc: `${R2_ARCADS}/release/4.mp4`,
                   src: "/works/Arcads/15.avif",
                   alt: "Poster image video",
                 }}
@@ -238,9 +236,8 @@ export default function ArcadsCasePage() {
           projectName="Inbolt"
           href="/works/inbolt"
           media={{
-            type: "vimeo",
-            dataSrc: "1172492298",
-            dataRatio: "3840/2160",
+            type: "video",
+            videoSrc: "https://media.anagram.club/inbolt/release/1.mp4",
             posterSrc: "/works/Inbolt/inbolt-1-vimeo.webp",
             posterAlt: "Inbolt project case study cover",
           }}

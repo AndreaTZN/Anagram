@@ -5,18 +5,19 @@ import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
-import VimeoSound from "@/components/cases-frame/VimeoSound";
-import VimeoTwoCards from "@/components/cases-frame/VimeoTwoCards";
-import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
+import Video169 from "@/components/cases-frame/Video169";
+import VideoSound from "@/components/cases-frame/VideoSound";
+import VideoTwoCards from "@/components/cases-frame/VideoTwoCards";
+import VideoImageCards from "@/components/cases-frame/VideoImageCards";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import NextCase from "@/components/cases-frame/NextCase";
-import VimeoTextImage from "@/components/cases-frame/VimeoTextImage";
+import VideoTextImage from "@/components/cases-frame/VideoTextImage";
 import Faq from "@/components/cases-frame/Faq";
 
+const R2_WASTETIDE = "https://media.anagram.club/wastetide";
+
 export const metadata: Metadata = {
-  title:
-    "Wastetide | Brand Identity for Industrial Waste Intelligence",
+  title: "Wastetide | Brand Identity for Industrial Waste Intelligence",
   description:
     "anagram built the brand and digital experience for Wastetide, an AI platform turning industrial waste into measurable financial value. Identity, strategy.",
   alternates: { canonical: "/works/wastetide" },
@@ -50,42 +51,40 @@ const navData: CaseNavData = {
 const projectDescription = (
   <Fragment key="wastetide-project-description">
     <p>
-      The scope covered brand strategy, identity, motion design, UX/UI,
-      product design, 3D, website, sound design, and development. A complete
-      mission from concept to shipped experience.
+      The scope covered brand strategy, identity, motion design, UX/UI, product
+      design, 3D, website, sound design, and development. A complete mission
+      from concept to shipped experience.
     </p>
     <p className="mt-4">
-      The brand sits deliberately outside conventional sustainability codes.
-      No green messaging, no earnest climate narrative. The tone is
-      industrial, performance-driven, and financial in register, built for
-      procurement leads and CFOs who think in terms of material recovery and
-      return on asset, not ESG communications teams. Wastetide&apos;s
-      positioning is simple: waste is a hidden financial asset, and their
-      technology makes it visible and tradeable.
+      The brand sits deliberately outside conventional sustainability codes. No
+      green messaging, no earnest climate narrative. The tone is industrial,
+      performance-driven, and financial in register, built for procurement leads
+      and CFOs who think in terms of material recovery and return on asset, not
+      ESG communications teams. Wastetide&apos;s positioning is simple: waste is
+      a hidden financial asset, and their technology makes it visible and
+      tradeable.
     </p>
     <p className="mt-4">
       The visual system comes from a torn paper pattern pulled directly from
       shredded industrial waste. It&apos;s a texture that becomes a working
-      tool, flexible enough to frame photography, drive typographic
-      composition, and generate motion, while anchoring every touchpoint in
-      the same core idea: value already exists beneath the surface, it just
-      needs to be uncovered.
+      tool, flexible enough to frame photography, drive typographic composition,
+      and generate motion, while anchoring every touchpoint in the same core
+      idea: value already exists beneath the surface, it just needs to be
+      uncovered.
     </p>
     <p className="mt-4">
-      The logo carries three meanings compressed into one mark. The flag
-      signals identification, the ability to locate opportunity. The wave
-      references the continuous flow of materials across industrial cycles.
-      The ascending line marks value creation over time. Combined with the
-      &ldquo;W&rdquo;, these elements form a visual equation that describes
-      what Wastetide actually does: detect, transform, extract value from
-      overlooked waste.
+      The logo carries three meanings compressed into one mark. The flag signals
+      identification, the ability to locate opportunity. The wave references the
+      continuous flow of materials across industrial cycles. The ascending line
+      marks value creation over time. Combined with the &ldquo;W&rdquo;, these
+      elements form a visual equation that describes what Wastetide actually
+      does: detect, transform, extract value from overlooked waste.
     </p>
     <p className="mt-4">
-      The iceberg, wave, and segmentation motifs extend this logic into the
-      full identity system. Each is a visual metaphor for Wastetide&apos;s
-      analytical process. Together, they make an invisible service
-      immediately legible to decision-makers who have no patience for
-      abstraction.
+      The iceberg, wave, and segmentation motifs extend this logic into the full
+      identity system. Each is a visual metaphor for Wastetide&apos;s analytical
+      process. Together, they make an invisible service immediately legible to
+      decision-makers who have no patience for abstraction.
     </p>
   </Fragment>
 );
@@ -134,19 +133,17 @@ export default function WastetidePage() {
                 alt="Wastetide 1"
                 priority
               />
-              <VimeoSound
-                dataSrc="1199785516"
-                videoSrc="https://player.vimeo.com/progressive_redirect/playback/1198689576/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=cf9d6aaaaa8a8e389cbfe87e45eaa9370d42f7976256deef2e8970017015eb86"
-                dataRatio="1920/1080"
+              <VideoSound
+                videoSrc="https://media.anagram.club/wastetide/01.mp4"
                 src="/works/Wastetide/2.webp"
                 alt="Wastetide video"
                 priority
               />
 
-              <VimeoTextImage
+              <VideoTextImage
                 video={{
-                  dataSrc: "1199785514",
-                  dataRatio: "1080/1228",
+                  videoSrc: `${R2_WASTETIDE}/release/1.mp4`,
+                  ratio: "1080/1228",
                   src: "/works/Wastetide/3.webp",
                   alt: "Wastetide logo concept",
                 }}
@@ -172,17 +169,16 @@ export default function WastetidePage() {
                 }
                 image={{ src: "/works/Wastetide/4.webp", alt: "Wastetide 4" }}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Wastetide/5.webp"
                 alt="poster video"
-                dataSrc="1199785513"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_WASTETIDE}/release/2.mp4`}
               />
-              <VimeoTextImage
+              <VideoTextImage
                 layout="text-left"
                 video={{
-                  dataSrc: "1199785515",
-                  dataRatio: "790/440",
+                  videoSrc: `${R2_WASTETIDE}/release/3.mp4`,
+                  ratio: "790/440",
                   src: "/works/Wastetide/6.webp",
                   alt: "Wastetide core concept",
                 }}
@@ -213,73 +209,63 @@ export default function WastetidePage() {
                 image={{ src: "/works/Wastetide/7.webp", alt: "Wastetide 7" }}
               />
 
-              <Vimeo169
+              <Video169
                 src="/works/Wastetide/8.webp"
                 alt="poster video"
-                dataSrc="1199785543"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_WASTETIDE}/release/4.mp4`}
               />
               <Frame01 src="/works/Wastetide/9.webp" alt="Wastetide 9" />
 
-              <Vimeo169
+              <Video169
                 src="/works/Wastetide/10.webp"
                 alt="poster video"
-                dataSrc="1199785544"
-                dataRatio="3192/1796"
+                videoSrc={`${R2_WASTETIDE}/release/5.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Wastetide/11.webp"
                 alt="poster video"
-                dataSrc="1199785551"
-                dataRatio="1500/842"
+                videoSrc={`${R2_WASTETIDE}/release/6.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Wastetide/12.webp"
                 alt="poster video"
-                dataSrc="1199785554"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_WASTETIDE}/release/7.mp4`}
               />
-              <VimeoTwoCards
+              <VideoTwoCards
                 card1={{
-                  dataSrc: "1199785560",
-                  dataRatio: "790/898",
+                  videoSrc: `${R2_WASTETIDE}/release/8.mp4`,
                   src: "/works/Wastetide/13.webp",
                   alt: "poster video",
                 }}
                 card2={{
-                  dataSrc: "1199785562",
-                  dataRatio: "1080/1228",
+                  videoSrc: `${R2_WASTETIDE}/release/9.mp4`,
                   src: "/works/Wastetide/14.webp",
                   alt: "poster video",
                 }}
               />
               <Frame01 src="/works/Wastetide/15.webp" alt="Wastetide 15" />
-              <VimeoTwoCards
+              <VideoTwoCards
                 card1={{
-                  dataSrc: "1199785577",
-                  dataRatio: "1580/1796",
+                  videoSrc: `${R2_WASTETIDE}/release/10.mp4`,
                   src: "/works/Wastetide/16.webp",
                   alt: "poster video",
                 }}
                 card2={{
-                  dataSrc: "1199785580",
-                  dataRatio: "1080/1228",
+                  videoSrc: `${R2_WASTETIDE}/release/11.mp4`,
                   src: "/works/Wastetide/17.webp",
                   alt: "poster video",
                 }}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Wastetide/18.webp"
                 alt="poster video"
-                dataSrc="1199785582"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_WASTETIDE}/release/12.mp4`}
               />
 
-              <VimeoImageCards
+              <VideoImageCards
                 imagePosition="left"
                 video={{
-                  dataSrc: "1199785588",
-                  dataRatio: "960/1080",
+                  videoSrc: `${R2_WASTETIDE}/release/13.mp4`,
                   src: "/works/Wastetide/20.webp",
                   alt: "Poster video",
                 }}
@@ -289,11 +275,10 @@ export default function WastetidePage() {
                 }}
               />
 
-              <Vimeo169
+              <Video169
                 src="/works/Wastetide/21.webp"
                 alt="poster video"
-                dataSrc="1199785602"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_WASTETIDE}/release/14.mp4`}
               />
 
               <Frame01 src="/works/Wastetide/22.webp" alt="Wastetide 22" />
@@ -337,9 +322,8 @@ export default function WastetidePage() {
           projectName="Arcads"
           href="/works/arcads"
           media={{
-            type: "vimeo",
-            dataSrc: "1172577307",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/arcads/release/1.mp4",
             posterSrc: "/works/Arcads/6.webp",
             posterAlt: "Arcads project case study cover",
           }}

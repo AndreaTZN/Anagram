@@ -8,12 +8,11 @@ import type { CaseNavData } from "@/contexts/CaseNavContext";
 import Video169 from "@/components/cases-frame/Video169";
 import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
-import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
+import VideoImageCards from "@/components/cases-frame/VideoImageCards";
 import NextCase from "@/components/cases-frame/NextCase";
 import Faq from "@/components/cases-frame/Faq";
 
-// Temporary r2.dev endpoint (rate-limited): swap for the bucket's custom domain before production.
-const R2_PLANITY = "https://pub-0ab05cbf6d4044e187d89c1d21b4f7d8.r2.dev/planity";
+const R2_PLANITY = "https://media.anagram.club/planity";
 
 export const metadata: Metadata = {
   title: "Planity Branding | Brand Identity & Product Design | anagram",
@@ -293,7 +292,7 @@ export default function PlanityPage() {
                 src="/works/Planity/backstage/26.webp"
                 alt="Planity backstage 26"
               />
-              <VimeoImageCards
+              <VideoImageCards
                 video={{
                   videoSrc: `${R2_PLANITY}/backstage/1.mp4`,
                   src: "/works/Planity/backstage/27.webp",
@@ -323,7 +322,7 @@ export default function PlanityPage() {
                 alt="poster image video 33"
                 videoSrc={`${R2_PLANITY}/backstage/5.mp4`}
               />
-              <VimeoImageCards
+              <VideoImageCards
                 imagePosition="left"
                 video={{
                   videoSrc: `${R2_PLANITY}/backstage/6.mp4`,
@@ -349,7 +348,7 @@ export default function PlanityPage() {
                 alt="poster image video 38"
                 videoSrc={`${R2_PLANITY}/backstage/10.mp4`}
               />
-              <VimeoImageCards
+              <VideoImageCards
                 imagePosition="left"
                 video={{
                   videoSrc: `${R2_PLANITY}/backstage/11.mp4`,
@@ -412,9 +411,8 @@ export default function PlanityPage() {
           projectName="Fortuneo"
           href="/works/fortuneo"
           media={{
-            type: "vimeo",
-            dataSrc: "1164024409",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/fortuneo/release/1.mp4",
             posterSrc: "/works/Fortuneo/release/2.webp",
             posterAlt: "Fortuneo project case study cover",
           }}

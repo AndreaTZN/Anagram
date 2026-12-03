@@ -9,10 +9,11 @@ import Badge from "./Badge";
 import { type ArrowWebGLHandle } from "@/components/icons/ArrowWebGL";
 import MerchCard from "./MerchCard";
 import ToolCard from "./ToolCard";
-import Vimeo169 from "./cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
+
 import NewsModal, { type NewsClosing, type NewsSection } from "./NewsModal";
 import ArticleIcon from "./icons/Article";
-import { useVimeoPlayer } from "@/hooks/useVimeoPlayer";
+import { useNativeVideo } from "@/hooks/useNativeVideo";
 
 gsap.registerPlugin(useGSAP);
 
@@ -36,8 +37,8 @@ type Work = {
     type: "image" | "video";
     src?: string;
     poster?: string;
-    dataSrc?: string;
-    dataRatio?: string;
+    // Remote file (R2), attached only near the viewport; `src` is for local clips.
+    videoSrc?: string;
     aspect: string;
     bg?: string;
   };
@@ -178,8 +179,7 @@ const works: Work[] = [
       "Transform Fortuneo into a more desirable, premium brand while preserving what makes it unique: France's most affordable, always-free online bank that stays competitive yet human.",
     media: {
       type: "video",
-      dataSrc: "1215461019",
-      dataRatio: "932/1000",
+      videoSrc: "https://media.anagram.club/thumb/fortuneo.mp4",
       poster: "/thumb-work/fortuneo-vimeo-frame.webp",
       aspect: "aspect-[280/300]",
     },
@@ -216,8 +216,7 @@ const works: Work[] = [
       "Simplify the booking experience by reducing friction and improving conversion, while evolving the product beyond a purely functional interface.",
     media: {
       type: "video",
-      dataSrc: "1183437059",
-      dataRatio: "2764/1528",
+      videoSrc: "https://media.anagram.club/thumb/planity.mp4",
       poster: "/thumb-work/planity-vimeo-frame.webp",
       aspect: "aspect-[280/300]",
     },
@@ -293,14 +292,9 @@ function MediaWorkCard({ work, priority, onOpenNews }: WorkCardProps) {
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<ArrowWebGLHandle>(null);
-  const embedRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  useVimeoPlayer({
-    embedRef,
-    dataSrc: work.media.dataSrc ?? "",
-    dataRatio: work.media.dataRatio,
-    title: work.name,
-  });
+  useNativeVideo({ videoRef, videoSrc: work.media.videoSrc });
 
   useGSAP(() => {
     gsap.set(overlayRef.current, { opacity: 0 });
@@ -340,7 +334,7 @@ function MediaWorkCard({ work, priority, onOpenNews }: WorkCardProps) {
           />
         )
       ) : work.media.src ? (
-        // A local clip; videos with a dataSrc go through the Vimeo embed below.
+        // A local clip: NewsModal reuses this element for its opening transition.
         <video
           src={work.media.src}
           poster={work.media.poster}
@@ -352,10 +346,7 @@ function MediaWorkCard({ work, priority, onOpenNews }: WorkCardProps) {
           className="absolute inset-0 size-full object-cover"
         />
       ) : (
-        <div
-          ref={embedRef}
-          className="absolute inset-0 w-full h-full overflow-hidden"
-        >
+        <>
           {work.media.poster && (
             <Image
               src={work.media.poster}
@@ -366,7 +357,19 @@ function MediaWorkCard({ work, priority, onOpenNews }: WorkCardProps) {
               className="object-cover"
             />
           )}
-        </div>
+          {work.media.videoSrc && (
+            <video
+              ref={videoRef}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              aria-hidden="true"
+              className="absolute inset-0 size-full object-cover opacity-0"
+            />
+          )}
+        </>
       )}
       <div
         ref={overlayRef}
@@ -575,11 +578,10 @@ function WastetideVideoLink({ hideOnWide }: { hideOnWide: boolean }) {
         inert
         aria-hidden="true"
       >
-        <Vimeo169
-          dataSrc="1199785516"
-          dataRatio="1920/1080"
+        <Video169
           src="/works/Wastetide/2.webp"
           alt="Wastetide video"
+          videoSrc={`https://media.anagram.club/wastetide/01.mp4`}
         />
       </div>
       <span

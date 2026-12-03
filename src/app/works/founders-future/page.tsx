@@ -4,12 +4,14 @@ import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_FOUNDERS_FUTURE = "https://media.anagram.club/founders-future";
 
 export const metadata: Metadata = {
   title: "Founders Future Branding | VC Fund Visual Identity | anagram",
@@ -125,17 +127,15 @@ export default function FoundersFuturePage() {
                 alt="Founders Future release 1"
                 priority
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/release/2.webp"
                 alt="Founders Future video 1"
-                dataSrc="1167644462"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/release/1.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/release/3.webp"
                 alt="Founders Future video 3"
-                dataSrc="1175118792"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/release/2.mp4`}
               />
 
               <Frame01
@@ -153,46 +153,40 @@ export default function FoundersFuturePage() {
                 src="/works/FoundersFuture/release/6.webp"
                 alt="Founders Future release 6"
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/release/7.webp"
                 alt="Founders Future video 7"
-                dataSrc="1167307913"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/release/3.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/release/8.webp"
                 alt="Founders Future video 8"
-                dataSrc="1167307927"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/release/4.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/release/9.webp"
                 alt="Founders Future video 9"
-                dataSrc="1172829785"
-                dataRatio="3000/1548"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/release/5.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/release/10.webp"
                 alt="Founders Future video 10"
-                dataSrc="1167307950"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/release/6.mp4`}
               />
 
               <Frame01
                 src="/works/FoundersFuture/release/11.webp"
                 alt="Founders Future release11"
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/release/12.webp"
                 alt="Founders Future video 12"
-                dataSrc="1167307976"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/release/7.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/release/13.webp"
                 alt="Founders Future video 13"
-                dataSrc="1175427594"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/release/8.mp4`}
               />
 
               <Frame02
@@ -205,11 +199,10 @@ export default function FoundersFuturePage() {
                   alt: "...",
                 }}
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/release/16.webp"
                 alt="Founders Future video 16"
-                dataSrc="1167307998"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/release/9.mp4`}
               />
 
               <Frame02
@@ -272,17 +265,15 @@ export default function FoundersFuturePage() {
                 src="/works/FoundersFuture/backstage/20.webp"
                 alt="Founders Future backstage 1"
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/backstage/21.png"
                 alt="Founders Future video 21"
-                dataSrc="1172179330"
-                dataRatio="1948/1108"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/backstage/1.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/FoundersFuture/backstage/22.png"
                 alt="Founders Future video 22"
-                dataSrc="1175445560"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FOUNDERS_FUTURE}/backstage/2.mp4`}
               />
               <Frame01
                 src="/works/FoundersFuture/backstage/23.webp"

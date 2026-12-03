@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useVimeoPlayer } from "@/hooks/useVimeoPlayer";
+import { useNativeVideo } from "@/hooks/useNativeVideo";
 import { useCaseNav, THEME_TWEEN } from "@/contexts/CaseNavContext";
 import { useTabSwapFade } from "@/hooks/useTabSwapFade";
 import ArrowWebGL, {
@@ -15,14 +15,13 @@ import ArrowWebGL, {
 gsap.registerPlugin(ScrollTrigger);
 
 type MediaImage = { type: "image"; src: string; alt?: string };
-type MediaVimeo = {
-  type: "vimeo";
-  dataSrc: string;
-  dataRatio?: string;
+type MediaVideo = {
+  type: "video";
+  videoSrc: string;
   posterSrc: string;
   posterAlt?: string;
 };
-type Media = MediaImage | MediaVimeo;
+type Media = MediaImage | MediaVideo;
 
 type Props = {
   projectName: string;
@@ -34,16 +33,14 @@ export default function NextCase({ projectName, href, media }: Props) {
   const { activeTab, pendingTab } = useCaseNav();
   const containerRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef(null);
-  const embedRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const isFirst = useRef(true);
   const arrowRef = useRef<ArrowWebGLHandle>(null);
 
-  useVimeoPlayer({
-    embedRef,
-    dataSrc: media.type === "vimeo" ? media.dataSrc : "",
-    dataRatio: media.type === "vimeo" ? media.dataRatio : undefined,
-    title: projectName,
+  useNativeVideo({
+    videoRef,
+    videoSrc: media.type === "video" ? media.videoSrc : undefined,
   });
 
   // Below the tab content in the same scroller: it must fade with it, or the
@@ -105,7 +102,7 @@ export default function NextCase({ projectName, href, media }: Props) {
         },
         0,
       ).fromTo(
-        ".projet-card_embed-vimeo-contain",
+        ".nextcase_media-contain",
         { scale: 1.08 },
         { scale: 1, duration: 1.3, ease: "power3.out" },
         0,
@@ -166,10 +163,7 @@ export default function NextCase({ projectName, href, media }: Props) {
           href={href}
           className="nextcase_media block relative w-full h-full overflow-hidden"
         >
-          <div
-            ref={embedRef}
-            className="projet-card_embed-vimeo-contain relative w-full h-full overflow-hidden"
-          >
+          <div className="nextcase_media-contain relative w-full h-full overflow-hidden">
             <Image
               src={posterSrc}
               alt={posterAlt}
@@ -177,6 +171,18 @@ export default function NextCase({ projectName, href, media }: Props) {
               sizes="100vw"
               className="object-cover"
             />
+            {media.type === "video" && (
+              <video
+                ref={videoRef}
+                muted
+                loop
+                playsInline
+                preload="auto"
+                disablePictureInPicture
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover opacity-0"
+              />
+            )}
           </div>
 
           <div className="nextcase_badge absolute top-4 left-4 z-10 flex items-center gap-4 backdrop-blur-[17px] bg-[rgba(12,12,12,0.2)] px-4 py-3 rounded-full">

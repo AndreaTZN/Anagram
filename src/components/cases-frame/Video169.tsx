@@ -11,7 +11,12 @@ type Props = {
   priority?: boolean;
 };
 
-export default function Video169({ videoSrc, src, alt = "", priority = false }: Props) {
+export default function Video169({
+  videoSrc,
+  src,
+  alt = "",
+  priority = false,
+}: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useNativeVideo({ videoRef, videoSrc });

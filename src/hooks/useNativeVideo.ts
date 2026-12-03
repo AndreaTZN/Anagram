@@ -4,8 +4,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Same live zone as useVimeoPlayer: the file is only attached while the block
-// is near the screen, so a long case page doesn't keep every video buffered.
+// The file is only attached while the block is near the screen, so a long
+// case page doesn't keep every video buffered.
 const LIVE_MARGIN = "200%";
 
 type Options = {

@@ -7,11 +7,13 @@ import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import NextCase from "@/components/cases-frame/NextCase";
 import Frame02 from "@/components/cases-frame/Frame02";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
-import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
-import VimeoTwoCards from "@/components/cases-frame/VimeoTwoCards";
+import Video169 from "@/components/cases-frame/Video169";
+import VideoImageCards from "@/components/cases-frame/VideoImageCards";
+import VideoTwoCards from "@/components/cases-frame/VideoTwoCards";
 import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_TWIN = "https://media.anagram.club/twin";
 
 export const metadata: Metadata = {
   title: "Twin — Anagram Club",
@@ -95,16 +97,14 @@ export default function TwinCasePage() {
               <Frame01 src="/works/twin/4.avif" alt="Twin 4" />
               <Frame01 src="/works/twin/5.avif" alt="Twin 5" />
               <Frame01 src="/works/twin/6.avif" alt="Twin 6" />
-              <Vimeo169
+              <Video169
                 src="/works/twin/7.avif"
                 alt="poster 7"
-                dataSrc="1172541302"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_TWIN}/release/1.mp4`}
               />
-              <VimeoImageCards
+              <VideoImageCards
                 video={{
-                  dataSrc: "1172541326",
-                  dataRatio: "1094/1254",
+                  videoSrc: `${R2_TWIN}/release/2.mp4`,
                   src: "/works/twin/8.avif",
                   alt: "Poster 8",
                 }}
@@ -113,18 +113,16 @@ export default function TwinCasePage() {
                   alt: "Twin 9",
                 }}
               />
-              <VimeoTwoCards
+              <VideoTwoCards
                 card1={{
                   src: "/works/twin/10.avif",
                   alt: "Twin 10",
-                  dataSrc: "1172541340",
-                  dataRatio: "1094/1254",
+                  videoSrc: `${R2_TWIN}/release/3.mp4`,
                 }}
                 card2={{
                   src: "/works/twin/11.avif",
                   alt: "Twin 11",
-                  dataSrc: "1172541372",
-                  dataRatio: "1094/1254",
+                  videoSrc: `${R2_TWIN}/release/4.mp4`,
                 }}
               />
               <Frame01 src="/works/twin/12.avif" alt="Twin 12" />
@@ -139,9 +137,8 @@ export default function TwinCasePage() {
           projectName="Henoo"
           href="/works/henoo"
           media={{
-            type: "vimeo",
-            dataSrc: "1172136135",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/henoo/release/1.mp4",
             posterSrc: "/works/Henoo/2.avif",
             posterAlt: "Henoo",
           }}

@@ -7,12 +7,14 @@ import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import SplitTextImage from "@/components/cases-frame/SplitTextImage";
 import NextCase from "@/components/cases-frame/NextCase";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import Frame02 from "@/components/cases-frame/Frame02";
 import FourPhones from "@/components/cases-frame/FourPhones";
-import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
+import VideoImageCards from "@/components/cases-frame/VideoImageCards";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_BEE = "https://media.anagram.club/bee";
 
 export const metadata: Metadata = {
   title: "Bee Branding | Brand Identity for Wearable AI | anagram",
@@ -109,11 +111,10 @@ export default function BeeCasePage() {
                 bgColor="#f3f0ed"
                 imageFit="contain"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Bee/4.avif"
                 alt="poster video"
-                dataSrc="1172066576"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_BEE}/release/1.mp4`}
               />
               <Frame01 src="/works/Bee/5.avif" alt="Bee 5" />
               <Frame01 src="/works/Bee/6.avif" alt="Bee 6" />
@@ -134,10 +135,9 @@ export default function BeeCasePage() {
                 phone3={{ src: "/works/Bee/15.avif", alt: "Bee 15" }}
                 phone4={{ src: "/works/Bee/16.avif", alt: "Bee 16" }}
               />
-              <VimeoImageCards
+              <VideoImageCards
                 video={{
-                  dataSrc: "1172066565",
-                  dataRatio: "2000/2500",
+                  videoSrc: `${R2_BEE}/release/2.mp4`,
                   src: "/works/Bee/17.webp",
                   alt: "Poster image",
                 }}
@@ -199,9 +199,8 @@ export default function BeeCasePage() {
           projectName="Fortuneo"
           href="/works/fortuneo"
           media={{
-            type: "vimeo",
-            dataSrc: "1164024409",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/fortuneo/release/1.mp4",
             posterSrc: "/works/Fortuneo/release/2.webp",
             posterAlt: "Fortuneo project case study cover",
           }}

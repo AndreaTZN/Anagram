@@ -6,11 +6,13 @@ import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import NextCase from "@/components/cases-frame/NextCase";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import Frame02 from "@/components/cases-frame/Frame02";
-import VimeoTwoCards from "@/components/cases-frame/VimeoTwoCards";
+import VideoTwoCards from "@/components/cases-frame/VideoTwoCards";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_EVERYDAY = "https://media.anagram.club/everyday";
 
 export const metadata: Metadata = {
   title: "Everyday Branding | Brand Identity for AI Game Studio",
@@ -171,11 +173,10 @@ export default function EverydayCasePage() {
                 priority
               />
               <Frame01 src="/works/Everyday/release/2.avif" alt="Everyday 2" />
-              <Vimeo169
+              <Video169
                 src="/works/Everyday/release/3.avif"
                 alt="poster 3"
-                dataSrc="1172585361"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_EVERYDAY}/release/1.mp4`}
               />
               <Frame02
                 img1={{
@@ -188,24 +189,21 @@ export default function EverydayCasePage() {
                 }}
               />
               <Frame01 src="/works/Everyday/release/6.avif" alt="Everyday 6" />
-              <Vimeo169
+              <Video169
                 src="/works/Everyday/release/7.avif"
                 alt="poster 7"
-                dataSrc="1172585205"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_EVERYDAY}/release/2.mp4`}
               />
-              <VimeoTwoCards
+              <VideoTwoCards
                 card1={{
                   src: "/works/Everyday/release/8.avif",
                   alt: "Everyday 8",
-                  dataSrc: "1172585332",
-                  dataRatio: "970/1080",
+                  videoSrc: `${R2_EVERYDAY}/release/3.mp4`,
                 }}
                 card2={{
                   src: "/works/Everyday/release/9.avif",
                   alt: "Everyday 9",
-                  dataSrc: "1172585399",
-                  dataRatio: "970/1080",
+                  videoSrc: `${R2_EVERYDAY}/release/4.mp4`,
                 }}
               />
               <Frame01
@@ -230,18 +228,16 @@ export default function EverydayCasePage() {
                 src="/works/Everyday/release/14.avif"
                 alt="Everyday 14"
               />
-              <VimeoTwoCards
+              <VideoTwoCards
                 card1={{
                   src: "/works/Everyday/release/15.avif",
                   alt: "Everyday 15",
-                  dataSrc: "1172585257",
-                  dataRatio: "970/1080",
+                  videoSrc: `${R2_EVERYDAY}/release/5.mp4`,
                 }}
                 card2={{
                   src: "/works/Everyday/release/16.avif",
                   alt: "Everyday 16",
-                  dataSrc: "1172585291",
-                  dataRatio: "970/1080",
+                  videoSrc: `${R2_EVERYDAY}/release/6.mp4`,
                 }}
               />
               <Frame01
@@ -309,9 +305,8 @@ export default function EverydayCasePage() {
           projectName="Amo"
           href="/works/amo"
           media={{
-            type: "vimeo",
-            dataSrc: "1172495642",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/amo/release/2.mp4",
             posterSrc: "/works/Amo/10.avif",
             posterAlt: "Amo",
           }}

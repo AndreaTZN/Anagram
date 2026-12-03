@@ -6,10 +6,12 @@ import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import NextCase from "@/components/cases-frame/NextCase";
-import VimeoSound from "@/components/cases-frame/VimeoSound";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import VideoSound from "@/components/cases-frame/VideoSound";
+import Video169 from "@/components/cases-frame/Video169";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_SEMPLICE = "https://media.anagram.club/semplice";
 
 export const metadata: Metadata = {
   title: "Semplice Branding | Brand Identity & Website for SaaS",
@@ -102,29 +104,24 @@ export default function SempliceCasePage() {
           release={
             <div className="flex flex-col gap-4">
               <Frame01 src="/works/Semplice/1.avif" alt="Semplice 1" priority />
-              <VimeoSound
-                dataSrc="1201691523"
-                videoSrc="https://player.vimeo.com/progressive_redirect/playback/1201691523/rendition/1080p/file.mp4%20%281080p%29.mp4?loc=external&signature=fd9027fada7651bd038a5a81e3d6b4698173c51a93384c1098eddc46fa19c0c6"
-                dataRatio="1920/1080"
+              <VideoSound
+                videoSrc={`${R2_SEMPLICE}/release/4.mp4`}
                 src="/works/Semplice/poster1.webp"
                 alt="Semplice 2"
                 priority
               />
-              <Vimeo169
+              <Video169
                 src="/works/Semplice/2.avif"
                 alt="poster video"
-                dataSrc="1172503560"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_SEMPLICE}/release/1.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Semplice/3.avif"
                 alt="poster video 3"
-                dataSrc="1172503590"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_SEMPLICE}/release/2.mp4`}
               />
-              <VimeoSound
-                dataSrc="1201691803"
-                dataRatio="1920/1080"
+              <VideoSound
+                videoSrc={`${R2_SEMPLICE}/release/3.mp4`}
                 src="/works/Semplice/poster4.webp"
                 alt="Semplice 4"
                 priority
@@ -155,9 +152,8 @@ export default function SempliceCasePage() {
           projectName="Everyday"
           href="/works/everyday"
           media={{
-            type: "vimeo",
-            dataSrc: "1172585361",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/everyday/release/1.mp4",
             posterSrc: "/works/Everyday/release/3.avif",
             posterAlt: "Everyday",
           }}
