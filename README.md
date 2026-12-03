@@ -4,7 +4,7 @@ Studio website for **Anagram**, a creative branding studio.
 
 ## Stack
 
-- **Framework**: Next.js 15 (App Router) + React 19
+- **Framework**: Next.js 16 (App Router) + React 19
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4
 - **CMS**: Sanity v3
