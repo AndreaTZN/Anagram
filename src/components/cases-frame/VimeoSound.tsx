@@ -208,6 +208,7 @@ function VimeoSoundPlayer({
       let disposed = false;
       let soundRequest = 0;
       const motion = { progress: 0 };
+      // eslint-disable-next-line prefer-const -- onRefresh runs syncPlayback during create(), before assignment: const would throw (TDZ)
       let visibility: ScrollTrigger | undefined;
 
       const syncPlayback = () => {

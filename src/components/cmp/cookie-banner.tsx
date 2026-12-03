@@ -15,25 +15,26 @@ gsap.registerPlugin(useGSAP);
 const bannerButtonClass =
   "size-[2.3125rem] shrink-0 cursor-pointer rounded-lg border-0 bg-[#0c0c0c]/20 p-0 text-white backdrop-blur-2xl transition-none hover:bg-[#0c0c0c]/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:not-aria-[haspopup]:translate-y-0";
 
+const subscribeToNothing = () => () => {};
+
 export function CookieBanner() {
   const { isOpen, messages, acceptAll, rejectAll } = useCookieConsent();
   const [showSettings, setShowSettings] = React.useState(false);
   const [paused, setPaused] = React.useState(false);
   // Keep the card mounted until its exit animation has finished.
   const [mounted, setMounted] = React.useState(false);
-  // Wait for the stored consent snapshot to avoid flashing on repeat visits.
-  const [hydrated, setHydrated] = React.useState(false);
+  // Wait for the stored consent snapshot to avoid flashing on repeat visits:
+  // false while hydrating, like the consent store's own server snapshot.
+  const hydrated = React.useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
   const cardRef = React.useRef<HTMLDivElement>(null);
   const textRef = React.useRef<HTMLDivElement>(null);
   const marqueeRef = React.useRef<gsap.core.Tween | null>(null);
 
-  React.useEffect(() => {
-    setHydrated(true);
-  }, []);
-
-  React.useEffect(() => {
-    if (hydrated && isOpen) setMounted(true);
-  }, [hydrated, isOpen]);
+  if (hydrated && isOpen && !mounted) setMounted(true);
 
   useGSAP(
     () => {

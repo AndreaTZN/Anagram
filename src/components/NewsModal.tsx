@@ -269,6 +269,7 @@ export default function NewsModal({
 
   // Same hover as the works close (#case-nav-close), done in GSAP instead of a
   // CSS transition: 500 ms on Tailwind's default curve, which NEWS_EASE.exit matches.
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const tintClose = contextSafe((hovered: boolean) => {
     gsap.to(closeRef.current, {
       backgroundColor: hovered ? "#ededed" : "#f7f7f7",
@@ -278,6 +279,7 @@ export default function NewsModal({
     });
   });
 
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const requestClose = contextSafe(() => {
     const panel = panelRef.current;
     if (closingRef.current || !panel) return;

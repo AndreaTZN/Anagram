@@ -27,8 +27,13 @@ async function getOpenRoles(): Promise<OpenRole[]> {
   );
 }
 
+// Intentionally random: the page renders per request, so each visit gets a new pair.
+function pickColorPair() {
+  return colorPairs[Math.floor(Math.random() * colorPairs.length)];
+}
+
 export default async function AboutPage() {
   const openRoles = await getOpenRoles();
-  const colorPair = colorPairs[Math.floor(Math.random() * colorPairs.length)];
+  const colorPair = pickColorPair();
   return <AboutClient openRoles={openRoles} colorPair={colorPair} />;
 }

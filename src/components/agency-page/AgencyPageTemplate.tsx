@@ -154,7 +154,6 @@ export default function AgencyPageTemplate({
   sectors,
   process,
   faqCta,
-  verticalDividerDots = 600,
 }: Props) {
   return (
     <main

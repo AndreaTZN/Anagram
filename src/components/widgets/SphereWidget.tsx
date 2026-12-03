@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
@@ -368,9 +368,12 @@ export default function SphereWidget({
   const [ready, setReady] = useState(false);
   // Read inside the WebGL loop without re-running the effect on every change.
   const onSelectedRef = useRef(onProjectSelected);
-  onSelectedRef.current = onProjectSelected;
   const routerRef = useRef(router);
-  routerRef.current = router;
+  // Synced after commit, not during render; layout timing keeps the next frame current.
+  useLayoutEffect(() => {
+    onSelectedRef.current = onProjectSelected;
+    routerRef.current = router;
+  });
 
   // Replaces the CSS @keyframes mask-in/out: the label swaps text mid-tween.
   const pendingStatus = useRef<{ text: string; spinning: boolean } | null>(

@@ -96,6 +96,7 @@ function useHoverTweens(darkenArrow = false) {
   const arrowRef = useRef<HTMLSpanElement>(null);
   const { contextSafe } = useGSAP();
 
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const animate = contextSafe((hovered: boolean) => {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -239,6 +240,7 @@ function HubList({ pages }: { pages: HubPage[] }) {
   const { contextSafe } = useGSAP({ scope: listRef });
 
   // null restores every row; a slug dims the other rows and darkens its arrow.
+  // eslint-disable-next-line react-hooks/refs -- contextSafe wraps the callback without calling it; refs are read at event time
   const highlight = contextSafe((activeSlug: string | null) => {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
