@@ -4,14 +4,16 @@ import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import SplitTextImage from "@/components/cases-frame/SplitTextImage";
-import VimeoTwoCards from "@/components/cases-frame/VimeoTwoCards";
+import VideoTwoCards from "@/components/cases-frame/VideoTwoCards";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_PERMA = "https://media.anagram.club/perma";
 
 export const metadata: Metadata = {
   title: "Perma Branding | Brand Identity for Social Photo App",
@@ -48,22 +50,21 @@ const projectDescription = (
   <Fragment key="perma-project-description">
     <p>
       Perma is a social networking app for sharing photos, built around
-      authentic exchange and community connection. In a landscape dominated
-      by a handful of giants, Perma bets on intimacy and real connection to
-      create a more meaningful sharing experience.
+      authentic exchange and community connection. In a landscape dominated by a
+      handful of giants, Perma bets on intimacy and real connection to create a
+      more meaningful sharing experience.
     </p>
     <p className="mt-4">
       anagram created the logo and brand identity for Perma with two guiding
-      principles: exchange as the core value, and community unification as
-      the brand&apos;s ambition. The logo integrates the letter
-      &ldquo;P&rdquo; in a way that invites users to make it their own, a
-      visual signature they wear as much as they see.
+      principles: exchange as the core value, and community unification as the
+      brand&apos;s ambition. The logo integrates the letter &ldquo;P&rdquo; in a
+      way that invites users to make it their own, a visual signature they wear
+      as much as they see.
     </p>
     <p className="mt-4">
       For a consumer app, the logo is often the first and sometimes the only
-      touchpoint before a download decision. It needs to communicate
-      belonging instantly and create a pull toward the community it
-      represents.
+      touchpoint before a download decision. It needs to communicate belonging
+      instantly and create a pull toward the community it represents.
     </p>
   </Fragment>
 );
@@ -95,7 +96,8 @@ export default function PermaCasePage() {
       />
       <CaseNavSetter data={navData} />
       <h1 id="case-perma-seo-title" className="sr-only">
-        Perma Branding: brand identity and logo for the photo sharing application
+        Perma Branding: brand identity and logo for the photo sharing
+        application
       </h1>
       <div id="case-page" className="flex flex-col gap-10">
         <CaseTabContent
@@ -123,26 +125,23 @@ export default function PermaCasePage() {
 
               <Frame01 src="/works/Perma/7.avif" alt="Perma 7" />
 
-              <Vimeo169
+              <Video169
                 src="/works/Perma/8.avif"
                 alt="Perma video 1"
-                dataSrc="1172151214"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_PERMA}/release/1.mp4`}
               />
               <Frame01 src="/works/Perma/9.avif" alt="Perma 9" />
               <Frame01 src="/works/Perma/10.avif" alt="Perma 10" />
 
-              <VimeoTwoCards
+              <VideoTwoCards
                 card1={{
-                  dataSrc: "1172151240",
-                  dataRatio: "1094/1254",
+                  videoSrc: `${R2_PERMA}/release/2.mp4`,
                   src: "/works/Perma/11.avif",
                   alt: "Perma 11",
                 }}
                 card2={{
-                  dataSrc: "1172151189",
-                  dataRatio: "1094/1254",
-                  src: "/works/Perma/12.avif",
+                  videoSrc: `${R2_PERMA}/release/3.mp4`,
+                  src: "/works/Perma/12.webp",
                   alt: "Perma 12",
                 }}
               />
@@ -160,7 +159,10 @@ export default function PermaCasePage() {
                   },
                   { role: "Project management", names: "Valentin Salmon" },
                   { role: "Strategy", names: "Valentin Salmon" },
-                  { role: "Creative direction", names: "Guillaume Berthonneau" },
+                  {
+                    role: "Creative direction",
+                    names: "Guillaume Berthonneau",
+                  },
                   { role: "3D Design", names: "Guillaume Berthonneau" },
                   { role: "Motion Design", names: "Guillaume Berthonneau" },
                   { role: "Interactive Design", names: "Valentin Salmon" },
@@ -177,9 +179,8 @@ export default function PermaCasePage() {
           projectName="Vizzia"
           href="/works/vizzia"
           media={{
-            type: "vimeo",
-            dataSrc: "1172566718",
-            dataRatio: "2000/1124",
+            type: "video",
+            videoSrc: "https://media.anagram.club/vizzia/release/1.mp4",
             posterSrc: "/works/Vizzia/1.avif",
             posterAlt: "Vizzia project case study cover",
           }}

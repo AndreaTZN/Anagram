@@ -5,13 +5,15 @@ import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import SplitTextImage from "@/components/cases-frame/SplitTextImage";
-import VimeoTwoCards from "@/components/cases-frame/VimeoTwoCards";
-import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
+import VideoTwoCards from "@/components/cases-frame/VideoTwoCards";
+import VideoImageCards from "@/components/cases-frame/VideoImageCards";
 import NextCase from "@/components/cases-frame/NextCase";
 import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_TILT = "https://media.anagram.club/tilt";
 
 export const metadata: Metadata = {
   title:
@@ -83,11 +85,10 @@ export default function TiltCasePage() {
         <CaseTabContent
           release={
             <div className="flex flex-col gap-4">
-              <Vimeo169
+              <Video169
                 src="/works/Tilt/1.avif"
                 alt="poster 1"
-                dataSrc="1172158224"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_TILT}/release/1.mp4`}
               />
               <Frame01 src="/works/Tilt/2.avif" alt="Tilt 2" />
               <SplitTextImage
@@ -98,38 +99,33 @@ export default function TiltCasePage() {
                 imageFit="contain"
               />
               <Frame01 src="/works/Tilt/4.avif" alt="Tilt 4" />
-              <VimeoTwoCards
+              <VideoTwoCards
                 card1={{
-                  dataSrc: "1172158400",
-                  dataRatio: " 1154/1322",
+                  videoSrc: `${R2_TILT}/release/2.mp4`,
                   src: "/works/Tilt/5.avif",
                   alt: "Tilt 5",
                 }}
                 card2={{
-                  dataSrc: "1172158268",
-                  dataRatio: " 1154/1322",
+                  videoSrc: `${R2_TILT}/release/3.mp4`,
                   src: "/works/Tilt/6.avif",
                   alt: "Tilt 6",
                 }}
               />
               <Frame01 src="/works/Tilt/7.avif" alt="Tilt 7" />
-              <Vimeo169
+              <Video169
                 src="/works/Tilt/8.avif"
                 alt="poster 2"
-                dataSrc="1172158291"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_TILT}/release/4.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Tilt/9.avif"
                 alt="poster 3"
-                dataSrc="1172158322"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_TILT}/release/5.mp4`}
               />
               <Frame01 src="/works/Tilt/10.avif" alt="Tilt 10" />
-              <VimeoImageCards
+              <VideoImageCards
                 video={{
-                  dataSrc: "1172158371",
-                  dataRatio: "1154/1322",
+                  videoSrc: `${R2_TILT}/release/6.mp4`,
                   src: "/works/Tilt/11.avif",
                   alt: "Poster 4",
                 }}
@@ -139,11 +135,10 @@ export default function TiltCasePage() {
                 }}
               />
               <Frame01 src="/works/Tilt/13.avif" alt="Tilt 13" />
-              <Vimeo169
+              <Video169
                 src="/works/Tilt/14.avif"
                 alt="poster 5"
-                dataSrc="1172158350"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_TILT}/release/7.mp4`}
               />
               <ProjectInfoFaq
                 projectDescription={projectDescription}

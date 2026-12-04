@@ -4,8 +4,8 @@ import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
-import VimeoTwoCards from "@/components/cases-frame/VimeoTwoCards";
+import Video169 from "@/components/cases-frame/Video169";
+import VideoTwoCards from "@/components/cases-frame/VideoTwoCards";
 import Carousel169 from "@/components/cases-frame/Carousel169";
 import { fortuneoBrandbookSlides } from "@/components/cases-frame/fortuneo-brandbook/slides";
 import BrandbookFrame from "@/components/cases-frame/fortuneo-brandbook/BrandbookFrame";
@@ -15,6 +15,8 @@ import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import NextCase from "@/components/cases-frame/NextCase";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_FORTUNEO = "https://media.anagram.club/fortuneo";
 
 export const metadata: Metadata = {
   title: "Fortuneo Rebranding | Online Bank Visual Identity | anagram",
@@ -144,11 +146,10 @@ export default function FortuneoCasePage() {
                 alt="Fortuneo release 1"
                 priority
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/release/2.webp"
                 alt="poster image noir"
-                dataSrc="1164024409"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FORTUNEO}/release/1.mp4`}
               />
               <Carousel169
                 id="case-fortuneo-brandbook-carousel"
@@ -169,18 +170,16 @@ export default function FortuneoCasePage() {
                 src="/works/Fortuneo/release/5.webp"
                 alt="Fortuneo release 5"
               />
-              <VimeoTwoCards
+              <VideoTwoCards
                 card1={{
                   src: "/works/Fortuneo/release/6.webp",
                   alt: "Fortuneo release 6",
-                  dataSrc: "1172552727",
-                  dataRatio: "1920/2160",
+                  videoSrc: `${R2_FORTUNEO}/release/2.mp4`,
                 }}
                 card2={{
                   src: "/works/Fortuneo/release/7.webp",
                   alt: "Fortuneo release 7",
-                  dataSrc: "1172552765",
-                  dataRatio: "1920/2160",
+                  videoSrc: `${R2_FORTUNEO}/release/3.mp4`,
                 }}
               />
               <Frame01
@@ -205,21 +204,19 @@ export default function FortuneoCasePage() {
                 src="/works/Fortuneo/release/12.webp"
                 alt="Fortuneo release 12"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/release/13.webp"
                 alt="poster image 3 mobiles"
-                dataSrc="1164024513"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FORTUNEO}/release/4.mp4`}
               />
               <Frame02
                 img1={{ src: "/works/Fortuneo/release/14.avif", alt: "..." }}
                 img2={{ src: "/works/Fortuneo/release/15.avif", alt: "..." }}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/release/16.webp"
                 alt="poster image 16"
-                dataSrc="1164024559"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_FORTUNEO}/release/5.mp4`}
               />
               <Frame01
                 src="/works/Fortuneo/release/17.webp"
@@ -299,11 +296,10 @@ export default function FortuneoCasePage() {
                 src="/works/Fortuneo/backstage/1.webp"
                 alt="Fortuneo backstage 1"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/backstage/24.avif"
                 alt="poster image 24"
-                dataSrc="1174728775"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_FORTUNEO}/backstage/1.mp4`}
               />
               <Frame01
                 src="/works/Fortuneo/backstage/25.webp"
@@ -327,33 +323,29 @@ export default function FortuneoCasePage() {
                 src="/works/Fortuneo/backstage/29.webp"
                 alt="Fortuneo backstage 29"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/backstage/30.avif"
                 alt="poster image 30"
-                dataSrc="1174728814"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_FORTUNEO}/backstage/2.mp4`}
               />
               <Frame01
                 src="/works/Fortuneo/backstage/31.webp"
                 alt="Fortuneo backstage 31"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/backstage/32.webp"
                 alt="poster image 32"
-                dataSrc="1178745726"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_FORTUNEO}/backstage/3.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/backstage/33.avif"
                 alt="poster image 33"
-                dataSrc="1174728836"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_FORTUNEO}/backstage/4.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/backstage/34.webp"
                 alt="poster image 34"
-                dataSrc="1164024760"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_FORTUNEO}/backstage/5.mp4`}
               />
               <Frame02
                 img1={{
@@ -369,33 +361,29 @@ export default function FortuneoCasePage() {
                 src="/works/Fortuneo/backstage/37.webp"
                 alt="Fortuneo backstage 37"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/backstage/38.webp"
                 alt="poster image 38"
-                dataSrc="1164024782"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_FORTUNEO}/backstage/6.mp4`}
               />
               <Frame01
                 src="/works/Fortuneo/backstage/39.webp"
                 alt="Fortuneo backstage 39"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/backstage/40.webp"
                 alt="poster image 40"
-                dataSrc="1164024804"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_FORTUNEO}/backstage/7.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/backstage/41.webp"
                 alt="poster image 41"
-                dataSrc="1164024826"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_FORTUNEO}/backstage/8.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Fortuneo/backstage/42.webp"
                 alt="poster image 42"
-                dataSrc="1164024851"
-                dataRatio="3456/1944"
+                videoSrc={`${R2_FORTUNEO}/backstage/9.mp4`}
               />
               <TeamCredits
                 rows={[
@@ -429,9 +417,8 @@ export default function FortuneoCasePage() {
           projectName="Wastetide"
           href="/works/wastetide"
           media={{
-            type: "vimeo",
-            dataSrc: "1198689576",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/wastetide/01.mp4",
             posterSrc: "/works/Wastetide/1.webp",
             posterAlt: "Wastetide project case study cover",
           }}

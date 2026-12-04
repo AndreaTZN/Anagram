@@ -4,11 +4,13 @@ import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_VIZZIA = "https://media.anagram.club/vizzia";
 
 export const metadata: Metadata = {
   title: "Vizzia Branding | Brand Identity for Deeptech B2B | anagram",
@@ -100,50 +102,44 @@ export default function VizziaPage() {
         <CaseTabContent
           release={
             <div className="flex flex-col gap-4">
-              <Vimeo169
+              <Video169
                 src="/works/Vizzia/1.avif"
                 alt="Vizzia video 1"
-                dataSrc="1172566718"
-                dataRatio="2000/1124"
+                videoSrc={`${R2_VIZZIA}/release/1.mp4`}
                 priority
               />
               <Frame01 src="/works/Vizzia/2.avif" alt="Vizzia 2 " />
-              <Vimeo169
+              <Video169
                 src="/works/Vizzia/3.avif"
                 alt="Vizzia video 3"
-                dataSrc="1172566742"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_VIZZIA}/release/2.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Vizzia/4.avif"
                 alt="Vizzia video 4"
-                dataSrc="1172566769"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_VIZZIA}/release/3.mp4`}
               />
 
               <Frame01 src="/works/Vizzia/5.avif" alt="Vizzia 5" />
               <Frame01 src="/works/Vizzia/6.avif" alt="Vizzia 6" />
-              <Vimeo169
+              <Video169
                 src="/works/Vizzia/7.avif"
                 alt="Vizzia video 7"
-                dataSrc="1172566802"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_VIZZIA}/release/4.mp4`}
               />
               <Frame01 src="/works/Vizzia/8.avif" alt="Vizzia 8" />
               <Frame01 src="/works/Vizzia/9.avif" alt="Vizzia 9" />
-              <Vimeo169
+              <Video169
                 src="/works/Vizzia/10.avif"
                 alt="Vizzia video 10"
-                dataSrc="1172566828"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_VIZZIA}/release/5.mp4`}
               />
               <Frame01 src="/works/Vizzia/11.jpg" alt="Vizzia 11" />
               <Frame01 src="/works/Vizzia/12.avif" alt="Vizzia 12" />
-              <Vimeo169
+              <Video169
                 src="/works/Vizzia/13.avif"
                 alt="Vizzia video 13"
-                dataSrc="1172566855"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_VIZZIA}/release/6.mp4`}
               />
               <Frame01 src="/works/Vizzia/14.avif" alt="Vizzia 14" />
               <Frame01 src="/works/Vizzia/15.avif" alt="Vizzia 15" />
@@ -185,9 +181,8 @@ export default function VizziaPage() {
           projectName="Founders Future"
           href="/works/founders-future"
           media={{
-            type: "vimeo",
-            dataSrc: "1167644462",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/founders-future/release/1.mp4",
             posterSrc: "/works/FoundersFuture/release/2.webp",
             posterAlt: "Founders Future project case study cover",
           }}

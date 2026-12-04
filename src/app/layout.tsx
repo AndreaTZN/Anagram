@@ -166,8 +166,7 @@ export default function RootLayout({
         {/* Stays in <head> and stays a plain inline script: it must land on the
             dataLayer before gtm.js, and it reads headers()/cookies() server-side. */}
         <ConsentModeDefaults />
-        <link rel="preconnect" href="https://player.vimeo.com" />
-        <link rel="preconnect" href="https://f.vimeocdn.com" />
+        <link rel="preconnect" href="https://media.anagram.club" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

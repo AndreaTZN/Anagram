@@ -7,10 +7,12 @@ import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import NextCase from "@/components/cases-frame/NextCase";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_AMO = "https://media.anagram.club/amo";
 
 export const metadata: Metadata = {
   title: "amo Brand Design | Product Design & 3D for Social App",
@@ -114,11 +116,10 @@ export default function AmoCasePage() {
           release={
             <div className="flex flex-col gap-4">
               <Frame01 src="/works/Amo/1.avif" alt="Amo 1" priority />
-              <Vimeo169
+              <Video169
                 src="/works/Amo/2.avif"
                 alt="poster 2"
-                dataSrc="1172495593"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_AMO}/release/1.mp4`}
               />
               <Frame01 src="/works/Amo/3.avif" alt="Amo 3" />
               <Frame02
@@ -131,11 +132,10 @@ export default function AmoCasePage() {
                 img2={{ src: "/works/Amo/8.avif", alt: "Amo 8" }}
               />
               <Frame01 src="/works/Amo/9.avif" alt="Amo 9" />
-              <Vimeo169
+              <Video169
                 src="/works/Amo/10.avif"
                 alt="poster 10"
-                dataSrc="1172495642"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_AMO}/release/2.mp4`}
               />
               <Frame01 src="/works/Amo/11.avif" alt="Amo 11" />
               <Frame02
@@ -151,11 +151,10 @@ export default function AmoCasePage() {
                 sizes="100vw"
                 className="w-full h-auto"
               />
-              <Vimeo169
+              <Video169
                 src="/works/Amo/16.avif"
                 alt="poster 16"
-                dataSrc="1172495620"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_AMO}/release/3.mp4`}
               />
               <TeamCredits
                 rows={[
@@ -200,9 +199,8 @@ export default function AmoCasePage() {
           projectName="Henoo"
           href="/works/henoo"
           media={{
-            type: "vimeo",
-            dataSrc: "1172136135",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/henoo/release/1.mp4",
             posterSrc: "/works/Henoo/2.avif",
             posterAlt: "Henoo",
           }}

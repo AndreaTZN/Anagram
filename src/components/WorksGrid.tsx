@@ -6,9 +6,11 @@ import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Badge from "./Badge";
-import { useVimeoPlayer } from "@/hooks/useVimeoPlayer";
+import { useNativeVideo } from "@/hooks/useNativeVideo";
 
 gsap.registerPlugin(useGSAP);
+
+const R2_THUMB = "https://media.anagram.club/thumb";
 
 // Grid is 1 col, 3 cols from md, 4 cols from 90rem — keeps Next from serving
 // a full-width source for what renders as a quarter-width thumbnail.
@@ -21,11 +23,11 @@ export type Work = {
   badge?: string;
   type?: "image" | "video";
   image?: string;
-  // Local clip path; takes precedence over the Vimeo embed (dataSrc).
+  // Local clip path; takes precedence over videoSrc.
   video?: string;
   poster?: string;
-  dataSrc?: string;
-  dataRatio?: string;
+  // Remote file (R2), attached only near the viewport.
+  videoSrc?: string;
   aspect: string;
 };
 
@@ -63,8 +65,7 @@ export const allWorks: Work[] = [
       "Transform Fortuneo into a more desirable, premium brand while preserving what makes it unique: France's most affordable, always-free online bank that stays competitive yet human.",
     href: "/works/fortuneo",
     type: "video",
-    dataSrc: "1215461019",
-    dataRatio: "932/1000",
+    videoSrc: `${R2_THUMB}/fortuneo.mp4`,
     poster: "/thumb-work/fortuneo-vimeo-frame.webp",
     aspect: "aspect-[387/300]",
   },
@@ -74,8 +75,7 @@ export const allWorks: Work[] = [
       "Simplify the booking experience by reducing friction and improving conversion, while evolving the product beyond a purely functional interface.",
     href: "/works/planity",
     type: "video",
-    dataSrc: "1183437059",
-    dataRatio: "2764/1528",
+    videoSrc: `${R2_THUMB}/planity.mp4`,
     poster: "/thumb-work/planity-vimeo-frame.webp",
     aspect: "aspect-[387/300]",
   },
@@ -101,8 +101,7 @@ export const allWorks: Work[] = [
       "Pennylane, part of the French Tech 120 as one of the country's most promising startups, set out to position itself as a leading financial platform within a highly competitive ecosystem, where a complex all-in-one offering needed to feel simple and trustworthy at first glance.",
     href: "/works/pennylane",
     type: "video",
-    dataSrc: "1215462528",
-    dataRatio: "1890/1000",
+    videoSrc: `${R2_THUMB}/pennylane.mp4`,
     poster: "/thumb-work/pennylane-vimeo-frame.webp",
     aspect: "aspect-[387/200]",
   },
@@ -112,8 +111,7 @@ export const allWorks: Work[] = [
       "Everyday is an AI-first entertainment company. They merge creativity and artificial intelligence to craft experiences people love, starting with mobile games and expanding toward the next generation of interactive entertainment.",
     href: "/works/everyday",
     type: "video",
-    dataSrc: "1215462530",
-    dataRatio: "1890/1500",
+    videoSrc: `${R2_THUMB}/everyday.mp4`,
     poster: "/thumb-work/everyday-vimeo-frame.webp",
     aspect: "aspect-[387/300]",
   },
@@ -123,8 +121,7 @@ export const allWorks: Work[] = [
       "Discover how we reimagined the identity of Arcads, the AI platform that turns text into high-quality video ads with virtual actors. A full rebrand blending technology, emotion, and performance.",
     href: "/works/arcads",
     type: "video",
-    dataSrc: "1172577350",
-    dataRatio: "816/908",
+    videoSrc: `${R2_THUMB}/arcads.mp4`,
     poster: "/thumb-work/arcads-vimeo-frame.webp",
     aspect: "aspect-[387/250]",
   },
@@ -142,8 +139,7 @@ export const allWorks: Work[] = [
       "Municipal teams face daily, concrete problems, illegal dumping, nuisances, and incivility, but traditional public safety and surveillance solutions often feel heavy, costly, and disconnected from the realities of small and mid-sized towns.",
     href: "/works/perma",
     type: "video",
-    dataSrc: "1172151189",
-    dataRatio: "1094/1254",
+    videoSrc: `${R2_THUMB}/perma.mp4`,
     poster: "/thumb-work/perma-vimeo-frame.webp",
     aspect: "aspect-[387/300]",
   },
@@ -153,8 +149,7 @@ export const allWorks: Work[] = [
       "Municipal teams face daily, concrete problems, illegal dumping, nuisances, and incivility, but traditional public safety and surveillance solutions often feel heavy, costly, and disconnected from the realities of small and mid-sized towns.",
     href: "/works/vizzia",
     type: "video",
-    dataSrc: "1172566718",
-    dataRatio: "2000/1124",
+    videoSrc: `${R2_THUMB}/vizzia.mp4`,
     poster: "/thumb-work/vizzia.avif",
     aspect: "aspect-[387/250]",
   },
@@ -180,8 +175,7 @@ export const allWorks: Work[] = [
       "Inbolt redefines industrial automation with real-time vision-guided robotics, enabling robots to see, think and adapt. Its brand makes advanced technology clear, accessible and built for flexible factory use.",
     href: "/works/inbolt",
     type: "video",
-    dataSrc: "1172493608",
-    dataRatio: "1920/1080",
+    videoSrc: `${R2_THUMB}/inbolt.mp4`,
     poster: "/thumb-work/inbolt-vimeo-frame.avif",
     aspect: "aspect-[387/200]",
   },
@@ -216,8 +210,7 @@ export const allWorks: Work[] = [
       "Static forms become fluid conversations, helping teams capture data, qualify users and drive engagement without code. The identity reflects a clear, modular and intuitive approach to real-time interaction.",
     href: "https://www.typebot.com/",
     type: "video",
-    dataSrc: "1183437079",
-    dataRatio: "1340/1212",
+    videoSrc: `${R2_THUMB}/typebot.mp4`,
     poster: "/thumb-work/typebot-vimeo-frame.webp",
     aspect: "aspect-[387/300]",
   },
@@ -235,8 +228,7 @@ export const allWorks: Work[] = [
       "Long-term investment becomes a partnership built on conviction, patience and strategic involvement, supporting visionary founders from the earliest stages while aligning capital with lasting impact.",
     href: "https://alphastar.capital/",
     type: "video",
-    dataSrc: "1184728014",
-    dataRatio: "1340/1616",
+    videoSrc: `${R2_THUMB}/aleph.mp4`,
     poster: "/thumb-work/alphastar-vimeo-frame.png",
     aspect: "aspect-[387/300]",
   },
@@ -257,8 +249,7 @@ export const archiveWorks: Work[] = [
       "Energy becomes a responsive system, with consumption adapting in real time to available supply. Built around flow and balance, the identity makes complex optimization clear, tangible and future-focused.",
     href: "/works/tilt",
     type: "video",
-    dataSrc: "1172158224",
-    dataRatio: "1920/1080",
+    videoSrc: `${R2_THUMB}/tilt.mp4`,
     poster: "/thumb-work/tilt-vimeo-frame.avif",
     aspect: "aspect-[387/300]",
   },
@@ -282,14 +273,9 @@ export const archiveWorks: Work[] = [
 
 function WorkCard({ work, priority }: { work: Work; priority: boolean }) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const embedRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
-  useVimeoPlayer({
-    embedRef,
-    dataSrc: work.dataSrc ?? "",
-    dataRatio: work.dataRatio,
-    title: work.name,
-  });
+  useNativeVideo({ videoRef, videoSrc: work.videoSrc });
 
   useGSAP(() => {
     gsap.set(overlayRef.current, { opacity: 0 });
@@ -325,10 +311,7 @@ function WorkCard({ work, priority }: { work: Work; priority: boolean }) {
           className="absolute inset-0 size-full object-cover"
         />
       ) : work.type === "video" ? (
-        <div
-          ref={embedRef}
-          className="absolute inset-0 w-full h-full overflow-hidden"
-        >
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
           {work.poster && (
             <Image
               src={work.poster}
@@ -337,6 +320,18 @@ function WorkCard({ work, priority }: { work: Work; priority: boolean }) {
               sizes={CARD_SIZES}
               priority={priority}
               className="object-cover"
+            />
+          )}
+          {work.videoSrc && (
+            <video
+              ref={videoRef}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              aria-hidden="true"
+              className="absolute inset-0 size-full object-cover opacity-0"
             />
           )}
         </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import WidgetPanel from "@/components/widgets/WidgetPanel";
 import HomeContain from "@/components/HomeContain";
 import Footer from "@/components/Footer";
@@ -45,12 +45,10 @@ export default async function HomePage() {
   return (
     <main className="relative flex-1 pt-4 pr-4 pl-4 pb-4 md:px-4 md:pt-4 max-[62rem]:mt-12">
       <h1 className="sr-only">Shaping brands that need no introduction.</h1>
-      <Vimeo169
+      <Video169
         src="/home/poster-hero.webp"
         alt="Anagram Club — Hero"
-        dataSrc="1213947103"
-        dataRatio="16/9"
-        priority
+        videoSrc={`https://media.anagram.club/home/hero.mp4`}
       />
       <div className="hidden md:block">
         <WidgetPanel openRoles={openRoles} />

@@ -6,12 +6,14 @@ import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import NextCase from "@/components/cases-frame/NextCase";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
-import VimeoImageCards from "@/components/cases-frame/VimeoImageCards";
+import Video169 from "@/components/cases-frame/Video169";
+import VideoImageCards from "@/components/cases-frame/VideoImageCards";
 import Frame02 from "@/components/cases-frame/Frame02";
-import VimeoTwoCards from "@/components/cases-frame/VimeoTwoCards";
+import VideoTwoCards from "@/components/cases-frame/VideoTwoCards";
 import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_HENOO = "https://media.anagram.club/henoo";
 
 export const metadata: Metadata = {
   title: "Henoo Branding | Brand Identity & Mascot for Leisure App",
@@ -90,24 +92,21 @@ export default function HenooCasePage() {
                 title="Here for you"
                 text="Henoo was born out of the desire to reduce loneliness. The app has the content of a guide: it allows you to find, through search or recommendation, a place to have a good time. Because there are as many ways to discover the world as there are people exploring it, Henoo offers a range of activities in line with users' tastes and desires. The app suggests activities and experiences that go with it by integrating codes close to social media: creating custom activities, sharing them with friends, collecting moments, designing or enriching guides, following recommendations, etc."
               /> */}
-              <Vimeo169
+              <Video169
                 src="/works/Henoo/2.avif"
                 alt="poster 2"
-                dataSrc="1172136135"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_HENOO}/release/1.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Henoo/3.webp"
                 alt="poster 3"
-                dataSrc="1172136117"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_HENOO}/release/2.mp4`}
               />
               {/* <DarkTextCard text="By carefully selecting colors, typography, and graphic elements, we created a cohesive visual identity that exuded expertise, and approachability. In designing Inbolt's visual language, our goal was to balance innovation and simplicity. For that reason, we opted to choose 3D and animations to create a sensation of real-life usage of the product. " /> */}
-              <VimeoImageCards
+              <VideoImageCards
                 imagePosition="left"
                 video={{
-                  dataSrc: "1172136171",
-                  dataRatio: "960/1080",
+                  videoSrc: `${R2_HENOO}/release/3.mp4`,
                   src: "/works/Henoo/5.avif",
                   alt: "Poster image video backstage",
                 }}
@@ -126,54 +125,47 @@ export default function HenooCasePage() {
                 img2={{ src: "/works/Henoo/9.avif", alt: "Henoo 9" }}
               />
               {/* <DarkTextCard text="Henoo is an invitation to go out. To see life as a playground to explore, traverse, and discover in order to enjoy everything it has to offer us." /> */}
-              <Vimeo169
+              <Video169
                 src="/works/Henoo/10.avif"
                 alt="poster 10"
-                dataSrc="1172136201"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_HENOO}/release/4.mp4`}
               />
-              <Vimeo169
+              <Video169
                 src="/works/Henoo/11.avif"
                 alt="poster 11"
-                dataSrc="1172136239"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_HENOO}/release/5.mp4`}
               />
               {/* <DarkTextCard text="Henoo is the ideal companion for exploration. It's that good friend who can suggest everything without imposing anything. This friend who knows our tastes, desires, affinities, and interests by heart. He knows how to speak to us, motivate us, and convince us to go. He always has great tips, ideas, and recommendations. He always suggests the right activity. He always introduces new things and new places. He unites, inspires, shares, drives, and leads. He is fearless, adventurous, curious, passionate, spontaneous, and social. One can only adore him." /> */}
-              <Vimeo169
+              <Video169
                 src="/works/Henoo/12.avif"
                 alt="poster 12"
-                dataSrc="1172136260"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_HENOO}/release/6.mp4`}
               />
               {/* <DarkTextCard text="Noo is the spokesperson for Henoo. He embodies the good friend, this explorer uncovering hidden gems. He facilitates the transmission of messages and carries the values ​​of your brand: authentic, passionate, and helpful. He is this reliable partner and becomes the reference when it comes to going out: we no longer just open the Henoo application, we consult Noo. He is the ambassador of your brand, with whom your users will develop an emotional attachment." /> */}
-              <Vimeo169
+              <Video169
                 src="/works/Henoo/13.avif"
                 alt="poster 13"
-                dataSrc="1172136292"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_HENOO}/release/7.mp4`}
               />
               <Frame01 src="/works/Henoo/14.avif" alt="Henoo 14" />
-              <VimeoTwoCards
+              <VideoTwoCards
                 card1={{
                   src: "/works/Henoo/15.avif",
                   alt: "Henoo 15",
-                  dataSrc: "1172136315",
-                  dataRatio: "960/1080",
+                  videoSrc: `${R2_HENOO}/release/8.mp4`,
                 }}
                 card2={{
                   src: "/works/Henoo/16.avif",
                   alt: "Henoo 16",
-                  dataSrc: "1172136340",
-                  dataRatio: "960/1080",
+                  videoSrc: `${R2_HENOO}/release/9.mp4`,
                 }}
               />
               <Frame01 src="/works/Henoo/17.avif" alt="Henoo 17" />
               <Frame01 src="/works/Henoo/18.avif" alt="Henoo 18" />
-              <Vimeo169
+              <Video169
                 src="/works/Henoo/19.avif"
                 alt="poster 19"
-                dataSrc="1172136368"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_HENOO}/release/10.mp4`}
               />
               <Frame02
                 img1={{ src: "/works/Henoo/20.avif", alt: "Henoo 20" }}

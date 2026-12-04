@@ -45,20 +45,25 @@ The page scroll is handled by **Lenis** (custom wrapper element, NOT `window`). 
 - **GSAP ScrollTrigger** must use `scroller: document.getElementById("smooth-scroll-container")` — default `window` scroller won't work
 - Lenis fires `ScrollTrigger.update()` on every scroll tick via `lenis.on("scroll", () => ScrollTrigger.update())` (set up in `SmoothScroll.tsx`)
 
-## Vimeo videos
+## Videos (Cloudflare R2)
 
-Vimeo players are managed via the `useVimeoPlayer` hook (`src/hooks/useVimeoPlayer.ts`):
+Videos are MP4 files in the R2 bucket `anagram`, served from `https://media.anagram.club` (no Vimeo):
 
-- The Vimeo SDK is loaded once via a singleton promise (CDN script injection)
-- Each `Vimeo169` or `VimeoTwoCards` component manages its own player lifecycle via the hook
-- The iframe is injected dynamically into the `.projet-card_embed-vimeo-contain` / `.video-vimeo-two_embed-contain` element
-- Play/pause is driven by GSAP ScrollTrigger (using Lenis scroller — see above)
-- On tab switch (release ↔ backstage), React unmounts the inactive tab's content → hook cleanup runs → player is paused and ScrollTrigger is killed automatically. No manual kill needed.
-- Mobile Safari unlock: a single global `touchstart`/`touchmove` listener pre-warms all active players
+- Keys: `<project>/<release|backstage>/<n>.mp4` for case pages, `thumb/<name>.mp4` for grid thumbnails, `home/`, `reel/`. Pages declare a `const R2_<PROJECT> = "https://media.anagram.club/<project>"`
+- Upload faststart MP4s (moov atom before mdat), 1080p max, so playback starts before the whole file loads
+- Native `<video>` players use the `useNativeVideo` hook (`src/hooks/useNativeVideo.ts`):
+  - The file is attached only near the viewport (200% margin) and detached when far away, so long pages don't buffer every video
+  - Play/pause is driven by GSAP ScrollTrigger (using Lenis scroller — see above); the video fades in over its poster `Image` once it plays
+  - On tab switch (release ↔ backstage), React unmounts the inactive tab's content → hook cleanup kills the triggers and frees the file
+- `VideoSound` reads the file through Web Audio (scroll-driven filters), so it loads it with `crossOrigin="anonymous"`: the bucket's CORS rule (GET/HEAD from `*`) is required, or the video doesn't load at all
 - Available frame components in `src/components/cases-frame/`:
   - `Frame01` — static image, 16:9 ratio
-  - `Vimeo169` — single Vimeo video, 16:9
-  - `VimeoTwoCards` — two Vimeo videos side by side, 16:9 wrapper with 2-col grid
+  - `Video169` — single video, 16:9
+  - `VideoTwoCards` — two videos side by side, 16:9 wrapper with 2-col grid
+  - `VideoImageCards` — video + image side by side
+  - `VideoTextImage` — video, text and image grid (`ratio` sizes the video on mobile)
+  - `VideoSound` — video with a sound toggle and scroll-driven audio effect
+  - `NextCase` — `media={{ type: "video", videoSrc, posterSrc }}` or `{ type: "image", src }`
 
 ## Conventions
 

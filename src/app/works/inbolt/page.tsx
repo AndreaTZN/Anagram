@@ -4,12 +4,14 @@ import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
-import Vimeo169 from "@/components/cases-frame/Vimeo169";
+import Video169 from "@/components/cases-frame/Video169";
 import Frame02 from "@/components/cases-frame/Frame02";
 import TeamCredits from "@/components/cases-frame/TeamCredits";
 import NextCase from "@/components/cases-frame/NextCase";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
 import Faq from "@/components/cases-frame/Faq";
+
+const R2_INBOLT = "https://media.anagram.club/inbolt";
 
 export const metadata: Metadata = {
   title: "Inbolt Branding | Brand Identity for AI Robotics Startup",
@@ -103,11 +105,10 @@ export default function InboltPage() {
           release={
             <div className="flex flex-col gap-4">
               <Frame01 src="/works/Inbolt/1.avif" alt="Inbolt 1" priority />
-              <Vimeo169
+              <Video169
                 src="/works/Inbolt/inbolt-1-vimeo.webp"
                 alt="Inbolt video 1"
-                dataSrc="1172492298"
-                dataRatio="3840/2160"
+                videoSrc={`${R2_INBOLT}/release/1.mp4`}
               />
               <Frame01 src="/works/Inbolt/3.avif" alt="Inbolt 3" />
               <Frame01 src="/works/Inbolt/4.avif" alt="Inbolt 4" />
@@ -136,11 +137,10 @@ export default function InboltPage() {
                 }}
               />
               <Frame01 src="/works/Inbolt/13.avif" alt="Inbolt 13" />
-              <Vimeo169
+              <Video169
                 src="/works/Inbolt/14.avif"
                 alt="Inbolt video 2"
-                dataSrc="1172493608"
-                dataRatio="1920/1080"
+                videoSrc={`${R2_INBOLT}/release/2.mp4`}
               />
               <Frame01 src="/works/Inbolt/15.avif" alt="Inbolt 15" />
               <Frame01 src="/works/Inbolt/16.avif" alt="Inbolt 16" />
@@ -173,9 +173,8 @@ export default function InboltPage() {
           projectName="Perma"
           href="/works/perma"
           media={{
-            type: "vimeo",
-            dataSrc: "1172151214",
-            dataRatio: "1920/1080",
+            type: "video",
+            videoSrc: "https://media.anagram.club/perma/release/1.mp4",
             posterSrc: "/works/Perma/8.avif",
             posterAlt: "Perma project case study cover",
           }}
