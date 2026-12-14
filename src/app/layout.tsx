@@ -9,6 +9,8 @@ import CaseOriginTracker from "@/components/CaseOriginTracker";
 import type { Metadata } from "next";
 import FadeIn from "@/components/FadeIn";
 import PageTransition from "@/components/PageTransition";
+import SiteLoader from "@/components/loaders/SiteLoader";
+import { LOADER_SCRIPT } from "@/lib/site-loader";
 import {
   GoogleTagManager,
   GoogleTagManagerNoScript,
@@ -161,8 +163,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the loader script below sets data-loader on
+    // <html> before React hydrates.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: LOADER_SCRIPT }} />
         {/* Stays in <head> and stays a plain inline script: it must land on the
             dataLayer before gtm.js, and it reads headers()/cookies() server-side. */}
         <ConsentModeDefaults />
@@ -176,6 +181,7 @@ export default function RootLayout({
         <GoogleTagManager />
       </head>
       <body className="antialiased overflow-hidden">
+        <SiteLoader />
         <CookieConsentProvider privacyPolicyUrl="/privacy">
           <CookieServices />
           <GtmPageView />
