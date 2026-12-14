@@ -22,6 +22,7 @@ const AUDIO_SETTINGS = {
   filterSmoothingSeconds: 0.2,
   mixSmoothingSeconds: 0.22,
   volumeSmoothingSeconds: 0.28,
+  muteSmoothingSeconds: 0.02,
 };
 
 function smootherStep(progress: number) {
@@ -67,6 +68,8 @@ function createScrollAudio(video: HTMLVideoElement) {
   const dryGain = context.createGain();
   const panner = context.createStereoPanner();
   const masterGain = context.createGain();
+  // Separate from masterGain, which every scroll update overwrites.
+  const muteGain = context.createGain();
 
   highPass.type = "highpass";
   highPass.frequency.value = AUDIO_SETTINGS.highPassHz;
@@ -94,7 +97,7 @@ function createScrollAudio(video: HTMLVideoElement) {
     .connect(convolver)
     .connect(wetGain)
     .connect(panner);
-  panner.connect(masterGain).connect(context.destination);
+  panner.connect(masterGain).connect(muteGain).connect(context.destination);
 
   function update(progress: number, immediate = false) {
     const now = context.currentTime;
@@ -131,6 +134,13 @@ function createScrollAudio(video: HTMLVideoElement) {
   return {
     context,
     update,
+    setMuted(muted: boolean) {
+      muteGain.gain.setTargetAtTime(
+        muted ? 0 : 1,
+        context.currentTime,
+        AUDIO_SETTINGS.muteSmoothingSeconds,
+      );
+    },
     dispose() {
       for (const node of [
         source,
@@ -144,6 +154,7 @@ function createScrollAudio(video: HTMLVideoElement) {
         dryGain,
         panner,
         masterGain,
+        muteGain,
       ]) {
         node.disconnect();
       }
@@ -223,10 +234,16 @@ function VideoSoundPlayer({ videoSrc, src, alt = "", priority = false }: Props) 
         onRefresh: syncPlayback,
       });
 
+      const setMuted = (muted: boolean) => {
+        video.muted = muted;
+        // Safari ignores `video.muted` once the audio is routed through Web Audio.
+        audio?.setMuted(muted);
+      };
+
       soundRef.current = async (enabled) => {
         const request = ++soundRequest;
         if (!enabled) {
-          video.muted = true;
+          setMuted(true);
           syncPlayback();
           return;
         }
@@ -236,11 +253,11 @@ function VideoSoundPlayer({ videoSrc, src, alt = "", priority = false }: Props) 
           // Apply the current scroll position before unmuting to avoid a loud first frame.
           audio.update(motion.progress, true);
           const resume = audio.context.resume();
-          video.muted = false;
+          setMuted(false);
           await Promise.all([resume, video.play()]);
         } catch (error) {
           if (disposed || request !== soundRequest) return;
-          video.muted = true;
+          setMuted(true);
           syncPlayback();
           console.error("Unable to enable video audio", error);
         }
