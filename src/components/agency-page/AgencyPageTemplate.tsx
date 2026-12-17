@@ -69,6 +69,7 @@ type CaseHighlight = {
   industry?: string;
   description: string;
   metrics: string[];
+  href?: string;
 };
 
 type ResultsNote = {
@@ -243,6 +244,7 @@ export default function AgencyPageTemplate({
                         industry={item.industry}
                         description={item.description}
                         metrics={item.metrics}
+                        href={item.href}
                       />
                     ))}
                   </div>

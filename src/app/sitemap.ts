@@ -60,5 +60,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...workRoutes, ...seoRoutes];
+  const serviceRoutes: MetadataRoute.Sitemap = getSlugs("services").map(
+    (slug) => ({
+      url: `${BASE_URL}/services/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }),
+  );
+
+  return [...staticRoutes, ...workRoutes, ...seoRoutes, ...serviceRoutes];
 }
