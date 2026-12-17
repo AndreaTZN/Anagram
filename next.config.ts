@@ -1,5 +1,34 @@
 import type { NextConfig } from "next";
 
+// Legacy projects with no case page in the rebuild: without an explicit rule,
+// the /projects/:slug wildcard would send them to a 404.
+const RETIRED_PROJECTS = [
+  "aiup",
+  "brew",
+  "buybox",
+  "creative-bot",
+  "drop",
+  "electra",
+  "evolt",
+  "gigi",
+  "gladia",
+  "incard",
+  "kard",
+  "madomiciliation",
+  "nabla",
+  "offsquare",
+  "omi",
+  "qonto",
+  "rauva",
+  "rayon",
+  "shift",
+  "shine",
+  "spendesk",
+  "tmfc",
+  "trezy",
+  "wave",
+];
+
 const nextConfig: NextConfig = {
   transpilePackages: ["next-sanity"],
   images: {
@@ -23,9 +52,16 @@ const nextConfig: NextConfig = {
 
       // Legacy site (anagram.club/sitemap.xml) served /projects/* — the rebuild
       // renamed the section to /works/*. Slugs are unchanged, so a wildcard
-      // covers every case page in the old sitemap.
+      // covers every case page that was kept. The first match wins, so the
+      // exceptions must stay above it.
       { source: "/projects", destination: "/works", permanent: true },
-      { source: "/projects/gigi", destination: "/works", permanent: true }, // no case page in the rebuild
+      ...RETIRED_PROJECTS.map((slug) => ({
+        source: `/projects/${slug}`,
+        destination: "/works",
+        permanent: true,
+      })),
+      { source: "/projects/planity-2", destination: "/works/planity", permanent: true },
+      { source: "/projects/planity-3", destination: "/works/planity", permanent: true },
       {
         source: "/projects/:slug",
         destination: "/works/:slug",
