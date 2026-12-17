@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import AgencyPageTemplate from "@/components/agency-page/AgencyPageTemplate";
 
 export const metadata: Metadata = {
-  title: "Brand Design Agency | anagram",
+  title: "Brand design agency | anagram",
   description:
     "Anagram is a Paris-based brand design agency founded in 2020. We've shaped 50+ brands across tech, fintech, and consumer: from strategy and visual identity to motion, photography, and web.",
   alternates: { canonical: "/page/brand-design-agency" },
   openGraph: {
-    title: "Brand Design Agency | anagram",
-    description: "Anagram is a Paris-based brand design agency founded in 2020. We've shaped 50+ brands across tech, fintech, and consumer: from strategy and visual identity to motion, photography, and web.",
+    title: "Brand design agency | anagram",
+    description:
+      "Anagram is a Paris-based brand design agency founded in 2020. We've shaped 50+ brands across tech, fintech, and consumer: from strategy and visual identity to motion, photography, and web.",
     url: "/page/brand-design-agency",
     images: ["/opengraph.webp"],
   },
@@ -19,7 +20,7 @@ export default function BrandDesignAgencyPage() {
   return (
     <AgencyPageTemplate
       idPrefix="brand-design-agency"
-      title="Brand Design Agency: Anagram Studio"
+      title="Brand design agency: Anagram studio"
       description="Anagram is a Paris-based brand design agency crafting bold, scalable identities for ambitious companies: from strategy and visual identity to motion and web."
       vision={{
         eyebrow: "Vision",
@@ -27,14 +28,14 @@ export default function BrandDesignAgencyPage() {
         blocks: [
           {
             id: "more-than-a-logo",
-            title: "Brand Design Is More Than a Logo",
+            title: "Brand design is more than a logo",
             quote: "The logo is a starting point,",
             description:
               "A brand identity is built from typography, color palette, iconography, illustration, photography direction, motion design, and design system, all working in concert across every touchpoint. What we design isn't a mark; it's a recognizable world.",
           },
           {
             id: "business-outcomes",
-            title: "Why Brand Design Determines Business Outcomes",
+            title: "Why brand design determines business outcomes",
             quote: "Design isn't a cost center. It's a growth lever.",
             description:
               "A strong identity reduces acquisition costs, builds trust before the first conversation, and improves conversion at every stage of the funnel. After Fortuneo's rebrand, subscription funnel entry increased by 45%. The numbers are real.",
@@ -47,28 +48,25 @@ export default function BrandDesignAgencyPage() {
         blocks: [
           {
             id: "business-outcomes",
-            title: "Why Brand Design Determines Business Outcomes",
+            title: "Why brand design determines business outcomes",
             description:
               "A boutique studio of multidisciplinary talents driven by a shared ambition to craft unique experiences through iteration, creativity, and an eye for detail. Not a factory, each project gets our full focus.",
           },
           {
             id: "real-business-results",
-            title: "Design That Drives Real Business Results",
-            quote: "Design isn't a cost center. It's a growth lever.",
+            title: "Design that drives real business results",
             description:
               "Fortuneo: +45% subscription funnel entry, +27% prospects starting a project, +63% documents sent. Planity: +50% appointment bookings per second. Design is a growth strategy, not an aesthetic choice.",
           },
           {
             id: "end-to-end",
-            title: "End-to-End: Strategy to Launch, Under One Roof",
-            quote: "Design isn't a cost center. It's a growth lever.",
+            title: "End-to-end: strategy to launch, under one roof",
             description:
               "Fortuneo: +45% subscription funnel entry, +27% prospects starting a project, +63% documents sent. Planity: +50% appointment bookings per second. Design is a growth strategy, not an aesthetic choice.",
           },
           {
             id: "long-term-partnership",
-            title: "Long-Term Creative Partnership",
-            quote: "Design isn't a cost center. It's a growth lever.",
+            title: "Long-term creative partnership",
             description:
               "Fortuneo: +45% subscription funnel entry, +27% prospects starting a project, +63% documents sent. Planity: +50% appointment bookings per second. Design is a growth strategy, not an aesthetic choice.",
           },
@@ -76,55 +74,55 @@ export default function BrandDesignAgencyPage() {
       }}
       services={{
         eyebrow: "Services",
-        heading: "Our Brand Design Services",
+        heading: "Our brand design services",
         subtitle:
           "An integrated system where each service feeds into the others producing a coherent, scalable identity. Nothing siloed. Everything intentional.",
         items: [
           {
             id: "brand-strategy",
-            name: "Brand Strategy",
+            name: "Brand strategy",
             tag: "Foundation",
             description:
               "Market positioning, competitive audit, brand architecture, messaging platform, brand voice. Strategy precedes every pixel.",
           },
           {
             id: "visual-identity-design",
-            name: "Visual Identity Design",
+            name: "Visual identity design",
             tag: "Core",
             description:
               "Logo design, typography, color palette, brand guidelines scalable and adaptable across every format and context.",
           },
           {
             id: "design-system-guidelines",
-            name: "Design System & Brand Guidelines",
+            name: "Design system & brand guidelines",
             tag: "Scale",
             description:
               "Complete design system, UI components, usage rules, documentation the key deliverable that lets a brand grow without losing coherence.",
           },
           {
             id: "illustration-visual-language",
-            name: "Illustration & Visual Language",
+            name: "Illustration & visual language",
             tag: "Distinctive",
             description:
               "Creates strong and cohesive brand identities through thoughtful and impactful visual systems.",
           },
           {
             id: "product-design",
-            name: "Product Design",
+            name: "Product design",
             tag: "Digital",
             description:
               "2D, 3D, and AI-generated illustration a distinctive visual language that makes a brand truly ownable beyond the logo.",
           },
           {
             id: "motion-design-photography",
-            name: "Motion Design & Photography",
+            name: "Motion design & photography",
             tag: "Alive",
             description:
               "Motion design, brand films, photography direction, video production a static identity is an incomplete identity in 2026.",
           },
           {
             id: "website-design-development",
-            name: "Website Design & Development",
+            name: "Website design & development",
             tag: "Platform",
             description:
               "Front-end, back-end, web design not a template, a brand experience built from scratch and owned entirely by you.",
@@ -133,7 +131,7 @@ export default function BrandDesignAgencyPage() {
       }}
       results={{
         eyebrow: "Results",
-        heading: "Selected Brand Design Work",
+        heading: "Selected brand design work",
         stats: [
           {
             id: "funnel-entry",
@@ -158,8 +156,8 @@ export default function BrandDesignAgencyPage() {
               src: "/works/Fortuneo/release/1.webp",
               alt: "Fortuneo",
             },
-            title: "Fortuneo: Making Finance Feel Desirable",
-            industry: "Fintech, French Online Bank",
+            title: "Fortuneo: making finance feel desirable",
+            industry: "Fintech, French online bank",
             description:
               "France's most affordable online bank needed to become its most desirable. Full transformation: brand strategy, identity, design system, product design, motion, photography, and web, to attract younger users and increase premium adoption, while keeping the price-leadership that made Fortuneo unique.",
             metrics: [
@@ -174,7 +172,7 @@ export default function BrandDesignAgencyPage() {
               src: "/works/Planity/backstage/1.webp",
               alt: "Planity",
             },
-            title: "Planity: A System Built to Scale",
+            title: "Planity: a system built to scale",
             industry: "B2B SaaS, Europe",
             description:
               "France's leading salon booking platform, expanding across Europe, needed a brand system built to scale. Over three years we built the full identity, design system, B2C and B2B touchpoints, product design, and photography direction, creating coherence across markets without losing distinctiveness.",
@@ -255,19 +253,19 @@ export default function BrandDesignAgencyPage() {
           },
           {
             id: "fintech-financial",
-            name: "Fintech & Financial",
+            name: "Fintech & financial",
             description:
               "Making financial brands premium, human, and trustworthy, design that builds credibility before the first meeting.",
           },
           {
             id: "consumer-lifestyle",
-            name: "Consumer & Lifestyle",
+            name: "Consumer & lifestyle",
             description:
               "Brands that live in culture: e-commerce, D2C, beauty, food and beverage. We build identity people want to belong to.",
           },
           {
             id: "startups-scale-ups",
-            name: "Startups & Scale-Ups",
+            name: "Startups & scale-ups",
             description:
               "From 0-to-1 brand identity to full rebrands ahead of a funding round or international expansion. What matters is ambition, not size.",
           },
@@ -275,37 +273,37 @@ export default function BrandDesignAgencyPage() {
       }}
       process={{
         eyebrow: "Process",
-        heading: "Our Brand Design Process",
+        heading: "Our brand design process",
         blocks: [
           {
             id: "discovery-strategy",
-            title: "Discovery & Strategy",
+            title: "Discovery & strategy",
             description:
               "Every project begins with a deep immersion: competitive audit, brand positioning, messaging platform, naming when relevant. We understand before we create. The strategy becomes the creative brief that guides every decision that follows.",
           },
           {
             id: "creative-direction-identity-design",
-            title: "Creative Direction & Identity Design",
+            title: "Creative direction & identity design",
             description:
               "Moodboards, visual concepts, logo design, typography, color palette, design system, exploration and iteration, co-constructed with the client rather than imposed. The creative direction is a conversation, not a dictate.",
           },
           {
             id: "build-launch",
-            title: "Build & Launch",
+            title: "Build & launch",
             description:
               "Motion design, photography, web development, brand rollout across all touchpoints, from strategy to pixel, everything comes out of the same vision, one team, no handoffs. The brand launches with total coherence.",
           },
           {
             id: "evolve-grow",
-            title: "Evolve & Grow",
+            title: "Evolve & grow",
             description:
               "Brand updates, new product lines, new markets, campaign assets, the best brands are never finished, they evolve. We stay close through growth phases, ensuring the identity scales without losing what makes it distinctive.",
           },
         ],
       }}
       faqCta={{
-        faqTitle: "Frequently Asked Questions About Brand Design",
-        ctaHeading: "Ready to Work With a Brand Design Agency That Delivers?",
+        faqTitle: "Frequently asked questions about brand design",
+        ctaHeading: "Ready to work with a brand design agency that delivers?",
         ctaDescription:
           "If you're building something that deserves to be seen, Anagram is the brand design agency that will make it impossible to ignore. From strategy to launch, under one roof, we craft brands that need no introduction, and the results to prove it. Let's talk about your project.",
         ctaEmail: "hello@anagram.club",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import Video169 from "@/components/cases-frame/Video169";
@@ -19,7 +20,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_FORTUNEO = "https://media.anagram.club/fortuneo";
 
 export const metadata: Metadata = {
-  title: "Fortuneo Rebranding | Online Bank Visual Identity | anagram",
+  title: "Fortuneo rebranding | Online bank visual identity | anagram",
   description:
     "anagram rebranded Fortuneo: +45% funnel entry, +63% documents submitted. Online bank rebranding, brand strategy and product design.",
   alternates: { canonical: "/works/fortuneo" },
@@ -132,9 +133,10 @@ export default function FortuneoCasePage() {
         data={navData}
         image="/works/Fortuneo/release/1.webp"
       />
+      <FaqJsonLd path="/works/fortuneo" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-fortuneo-seo-title" className="sr-only">
-        Fortuneo Rebranding: brand strategy and visual identity for
+        Fortuneo rebranding: brand strategy and visual identity for
         France&apos;s most competitive online bank
       </h1>
       <div id="case-page" className="flex flex-col gap-10">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import Video169 from "@/components/cases-frame/Video169";
@@ -14,7 +15,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_INBOLT = "https://media.anagram.club/inbolt";
 
 export const metadata: Metadata = {
-  title: "Inbolt Branding | Brand Identity for AI Robotics Startup",
+  title: "Inbolt branding | Brand identity for AI robotics startup",
   description:
     "anagram created the branding and website for Inbolt, pioneer of 3D vision-guided industrial robotics. Accessible deeptech B2B brand design.",
   alternates: { canonical: "/works/inbolt" },
@@ -96,9 +97,10 @@ export default function InboltPage() {
         data={navData}
         image="/works/Inbolt/1.avif"
       />
+      <FaqJsonLd path="/works/inbolt" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-inbolt-seo-title" className="sr-only">
-        Inbolt Branding: brand identity and website for the pioneer of 3D vision in industrial robotics
+        Inbolt branding: brand identity and website for the pioneer of 3D vision in industrial robotics
       </h1>
       <div id="case-page" className="flex flex-col gap-10">
         <CaseTabContent

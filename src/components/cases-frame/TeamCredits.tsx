@@ -21,7 +21,7 @@ type Props = {
 export default function TeamCredits({
   rows,
   title = "Team behind the project",
-  projectTitle = "Project Informations",
+  projectTitle = "Project informations",
   projectDescription,
   faq,
 }: Props) {

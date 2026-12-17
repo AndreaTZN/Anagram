@@ -4,12 +4,12 @@ import Footer from "@/components/Footer";
 import CookieSettingsLink from "./CookieSettingsLink";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | anagram",
+  title: "Privacy policy | anagram",
   description:
     "How anagram collects, uses and protects personal data across www.anagram.club, including cookies, third-party services and your rights under the GDPR.",
   alternates: { canonical: "/privacy" },
   openGraph: {
-    title: "Privacy Policy | anagram",
+    title: "Privacy policy | anagram",
     description:
       "How anagram collects, uses and protects personal data across www.anagram.club, including cookies, third-party services and your rights under the GDPR.",
     url: "/privacy",
@@ -284,7 +284,7 @@ export default function PrivacyPage() {
           Last updated — {LAST_UPDATED}
         </p>
         <h1 className="text-[#0c0c0c] leading-[0.9] tracking-[-0.04em] text-[2.5rem] md:text-[4rem] max-w-160">
-          Privacy Policy
+          Privacy policy
         </h1>
         <p className="text-[#7e7e7e] text-[1.25rem] leading-[1.4] tracking-[-0.1px] max-w-[38.3rem]">
           This policy explains what personal data anagram collects when you use

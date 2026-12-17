@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -17,7 +18,7 @@ const R2_TILT = "https://media.anagram.club/tilt";
 
 export const metadata: Metadata = {
   title:
-    "Tilt Branding | Brand Identity for Cleantech Energy Startup",
+    "Tilt branding | Brand identity for cleantech energy startup",
   description:
     "anagram created the brand identity for Tilt, a startup orchestrating real-time energy flow optimization. Logo, brand design and website for a cleantech deeptech",
   alternates: { canonical: "/works/tilt" },
@@ -77,9 +78,10 @@ export default function TiltCasePage() {
   return (
     <main className="relative flex-1 pt-4 pr-4 pl-2 pb-4 max-[766px]:px-4 max-[766px]:pt-4">
       <CaseStudyJsonLd slug="tilt" data={navData} image="/works/Tilt/1.avif" />
+      <FaqJsonLd path="/works/tilt" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-tilt-seo-title" className="sr-only">
-        Tilt Branding: brand identity and website for the startup balancing the energy grid in real time
+        Tilt branding: brand identity and website for the startup balancing the energy grid in real time
       </h1>
       <div id="case-page" className="flex flex-col gap-4">
         <CaseTabContent

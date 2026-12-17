@@ -8,11 +8,11 @@ import { useCaseNav } from "@/contexts/CaseNavContext";
 type Props = {
   projectTitle?: string;
   projectDescription: ReactNode;
-  faq: ReactNode;
+  faq?: ReactNode;
 };
 
 export default function ProjectInfoFaq({
-  projectTitle = "Project Informations",
+  projectTitle = "Project informations",
   projectDescription,
   faq,
 }: Props) {
@@ -54,18 +54,24 @@ export default function ProjectInfoFaq({
         <p className="tc-primary text-[#0c0c0c] text-[1.125rem] leading-[1.1] tracking-[-0.09px]">
           {projectTitle}
         </p>
-        <div className="tc-muted text-[#7c7c7c] text-[0.875rem] leading-[1.3]">
+        <div
+          className={`tc-muted text-[#7c7c7c] text-[0.875rem] leading-[1.3] ${faq ? "" : "max-w-2xl"}`}
+        >
           {projectDescription}
         </div>
       </div>
 
-      <div className="projectinfofaq_divider-vertical tc-line w-[0.03125rem] self-stretch shrink-0 bg-[#0c0c0c26] max-[992px]:hidden" />
+      {faq && (
+        <>
+          <div className="projectinfofaq_divider-vertical tc-line w-[0.03125rem] self-stretch shrink-0 bg-[#0c0c0c26] max-[992px]:hidden" />
 
-      <div className="projectinfofaq_divider-horizontal tc-line hidden max-[992px]:block h-[0.03125rem] w-full bg-[#0c0c0c26]" />
+          <div className="projectinfofaq_divider-horizontal tc-line hidden max-[992px]:block h-[0.03125rem] w-full bg-[#0c0c0c26]" />
 
-      <div className="projectinfofaq_faq flex flex-1 flex-col px-4 py-6 min-w-0 max-[992px]:p-0">
-        {faq}
-      </div>
+          <div className="projectinfofaq_faq flex flex-1 flex-col px-4 py-6 min-w-0 max-[992px]:p-0">
+            {faq}
+          </div>
+        </>
+      )}
     </div>
   );
 }

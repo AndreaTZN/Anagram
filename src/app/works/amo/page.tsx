@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import Image from "next/image";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -15,7 +16,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_AMO = "https://media.anagram.club/amo";
 
 export const metadata: Metadata = {
-  title: "amo Brand Design | Product Design & 3D for Social App",
+  title: "amo brand design | Product design & 3D for social app",
   description:
     "anagram designed the key visual assets for amo social app: animated 3D hand, custom emoji system, and opening animation. Premium consumer product design.",
   alternates: { canonical: "/works/amo" },
@@ -106,9 +107,10 @@ export default function AmoCasePage() {
   return (
     <main className="relative flex-1 pt-4 pr-4 pl-2 pb-4 max-[766px]:px-4 max-[766px]:pt-4">
       <CaseStudyJsonLd slug="amo" data={navData} image="/works/Amo/1.avif" />
+      <FaqJsonLd path="/works/amo" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-amo-seo-title" className="sr-only">
-        amo Brand Design: 3D product design and motion for the app putting
+        amo brand design: 3D product design and motion for the app putting
         friendship back at the center
       </h1>
       <div id="case-page" className="flex flex-col gap-4">

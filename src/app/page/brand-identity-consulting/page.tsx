@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import AgencyPageTemplate from "@/components/agency-page/AgencyPageTemplate";
 
 export const metadata: Metadata = {
-  title: "Brand Identity Consulting: Anagram Studio",
+  title: "Brand identity consulting: Anagram studio",
   description:
     "Anagram offers brand identity consulting and design: from logo and identity to full design systems, with the strategy and craft to make brands memorable.",
   alternates: { canonical: "/page/brand-identity-consulting" },
   openGraph: {
-    title: "Brand Identity Consulting: Anagram Studio",
+    title: "Brand identity consulting: Anagram studio",
     description: "Anagram offers brand identity consulting and design: from logo and identity to full design systems, with the strategy and craft to make brands memorable.",
     url: "/page/brand-identity-consulting",
     images: ["/opengraph.webp"],
@@ -20,27 +20,27 @@ export default function BrandIdentityConsultingPage() {
     <AgencyPageTemplate
       idPrefix="brand-identity-consulting"
       verticalDividerDots={150}
-      title="Brand Identity Consulting for Brands That Want to Stand Out"
+      title="Brand identity consulting for brands that want to stand out"
       description="Anagram is a studio and brand identity consultant that approaches identity design as a strategic discipline rather than a purely visual one. Every identity system begins with positioning, messaging, and audience understanding before any aesthetic direction is explored. Founded in 2020, our multidisciplinary team has developed more than 50 brand identities across technology, fintech, SaaS, and consumer industries, building systems designed to remain coherent, scalable, and recognizable as businesses grow."
       vision={{
         eyebrow: "Approach",
-        heading: "Working With Anagram",
+        heading: "Working with Anagram",
         blocks: [
           {
             id: "strategy-drives-every-creative-decision",
-            title: "Strategy Drives Every Creative Decision",
+            title: "Strategy drives every creative decision",
             description:
               "At Anagram, brand identity projects begin with strategy rather than moodboards. Positioning, messaging, audience perception, and competitive context define the creative direction before visual exploration begins.",
           },
           {
             id: "craft-attention-to-detail",
-            title: "Craft and Attention to Detail",
+            title: "Craft and attention to detail",
             description:
               "Our multidisciplinary team combines expertise across strategy, design, illustration, motion, and product design. Every detail of the identity system is considered intentionally rather than assembled from generic templates.",
           },
           {
             id: "focused-or-full-service-engagements",
-            title: "Focused or Full-Service Engagements",
+            title: "Focused or full-service engagements",
             description:
               "Brand identity consulting can operate independently as a focused engagement or evolve into a larger project including motion systems, photography, product design, and web development.",
           },
@@ -48,41 +48,41 @@ export default function BrandIdentityConsultingPage() {
       }}
       services={{
         eyebrow: "Services",
-        heading: "Brand Identity Services",
+        heading: "Brand identity services",
         subtitle:
           "Anagram's identity practice covers the full process: from strategic positioning and messaging through to scalable visual systems and operational brand guidelines.",
         items: [
           {
             id: "brand-positioning-strategy",
-            name: "Brand Positioning and Strategy",
+            name: "Brand positioning and strategy",
             tag: "Foundation",
             description:
               "Market positioning, competitive analysis, audience understanding, and messaging systems define the strategic foundations of the identity, ensuring the brand communicates the right ideas to the right people.",
           },
           {
             id: "visual-identity-design",
-            name: "Visual Identity Design",
+            name: "Visual identity design",
             tag: "Core",
             description:
               "Logo systems, typography, color palettes, iconography, illustration systems, and visual languages designed to remain distinctive, scalable, and strategically aligned across every touchpoint.",
           },
           {
             id: "design-system-brand-guidelines",
-            name: "Design System and Brand Guidelines",
+            name: "Design system and brand guidelines",
             tag: "Scale",
             description:
               "Component libraries, responsive frameworks, usage rules, and operational documentation create consistency across products, campaigns, internal teams, and international markets.",
           },
           {
             id: "motion-identity-assets",
-            name: "Motion and Identity Assets",
+            name: "Motion and identity assets",
             tag: "Alive",
             description:
               "Motion principles, animated logos, social assets, and dynamic brand systems extend the identity beyond static visuals and create stronger recognition across digital environments.",
           },
           {
             id: "product-digital-experience",
-            name: "Product and Digital Experience",
+            name: "Product and digital experience",
             tag: "Digital",
             description:
               "UI/UX systems and product interfaces designed to align the brand identity directly with the user experience, ensuring the product itself reflects the positioning and visual language of the company.",
@@ -91,7 +91,7 @@ export default function BrandIdentityConsultingPage() {
       }}
       results={{
         eyebrow: "Work",
-        heading: "Selected Brand Identity Work",
+        heading: "Selected brand identity work",
         stats: [],
         cases: [
           {
@@ -121,14 +121,14 @@ export default function BrandIdentityConsultingPage() {
           },
         ],
         note: {
-          title: "50 Identities and Counting",
+          title: "50 identities and counting",
           description:
             "From early-stage startups to established market leaders, every identity Anagram creates is conceived as a scalable system, not simply a logo, but a long-term strategic asset.",
         },
       }}
       faqCta={{
-        faqTitle: "Frequently Asked Questions About Brand Identity",
-        ctaHeading: "Build an Identity Worth Remembering",
+        faqTitle: "Frequently asked questions about brand identity",
+        ctaHeading: "Build an identity worth remembering",
         ctaDescription:
           "The strongest identities are not simply beautiful. They are strategically true. True to the positioning, true to the audience, and designed to remain coherent as the business grows and evolves. Brands that need no introduction.",
         ctaButtons: [

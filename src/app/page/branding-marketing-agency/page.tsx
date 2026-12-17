@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import AgencyPageTemplate from "@/components/agency-page/AgencyPageTemplate";
 
 export const metadata: Metadata = {
-  title: "Branding & Marketing Agency: Anagram Creative Studio",
+  title: "Branding & marketing agency: Anagram creative studio",
   description:
     "Anagram is a creative studio that builds bold, lasting brands: from strategy and identity to motion and web. We shape brands that need no introduction.",
   alternates: { canonical: "/page/branding-marketing-agency" },
   openGraph: {
-    title: "Branding & Marketing Agency: Anagram Creative Studio",
-    description: "Anagram is a creative studio that builds bold, lasting brands: from strategy and identity to motion and web. We shape brands that need no introduction.",
+    title: "Branding & marketing agency: Anagram creative studio",
+    description:
+      "Anagram is a creative studio that builds bold, lasting brands: from strategy and identity to motion and web. We shape brands that need no introduction.",
     url: "/page/branding-marketing-agency",
     images: ["/opengraph.webp"],
   },
@@ -19,46 +20,35 @@ export default function BrandingMarketingAgencyPage() {
   return (
     <AgencyPageTemplate
       idPrefix="branding-marketing-agency"
-      title="Branding & Marketing Agency: We Shape Brands That Need No Introduction"
+      title="Branding & marketing agency: we shape brands that need no introduction"
       description="Anagram is a branding & marketing agency, a multidisciplinary creative studio founded in 2020, working with scale-ups and ambitious companies ready to grow. We build brand strategy, identity, motion, and web development under one roof, turning positioning into a system that markets itself. The result: brands that need no introduction."
-      vision={{
-        eyebrow: "Content Plan",
-        heading: "What Does a Branding & Marketing Agency Do?",
-        blocks: [
-          {
-            id: "branding-vs-marketing",
-            description:
-              "Branding defines how a company is perceived: positioning, identity, tone, visual language. Marketing brings that identity into the world through campaigns, digital experiences, content, and communication systems. At Anagram the two are built together: we create the strategic and creative foundations of a brand while designing the tools that let businesses market themselves consistently across web, product, motion, and content.",
-          },
-        ],
-      }}
       whyAnagram={{
         eyebrow: "Why Anagram",
-        heading: "Why Work With Anagram?",
+        heading: "Why work with Anagram?",
         intro:
           "Anagram operates as a boutique creative studio built around craft, iteration, and long-term collaboration. We work closely with ambitious teams to create brands designed not only to launch successfully, but to scale and evolve over time.",
         blocks: [
           {
             id: "craft-attention-to-detail",
-            title: "Craft and Attention to Detail",
+            title: "Craft and attention to detail",
             description:
               "Our multidisciplinary team is driven by a shared ambition to craft unique experiences through iteration, creativity, and an eye for detail. Every project is approached collaboratively, pushing the boundaries of design while maintaining a strong strategic foundation behind every creative decision.",
           },
           {
             id: "results-beyond-aesthetics",
-            title: "Results That Go Beyond Aesthetics",
+            title: "Results that go beyond aesthetics",
             description:
               "Strong branding should drive measurable business results. Fortuneo: +45% subscription funnel entry, +27% prospects starting a project, +63% documents submitted. Planity: +50% appointment bookings per second. Design becomes valuable when it supports growth, engagement, and long-term performance.",
           },
           {
             id: "built-for-the-long-term",
-            title: "A Studio Built for the Long Term",
+            title: "A studio built for the long term",
             description:
               "Some of our collaborations continue for years. Our partnership with Planity evolved over more than three years across identity, product design, photography, and brand development. We believe the strongest brands are built through continuous refinement rather than one-off launches.",
           },
           {
             id: "one-team-one-vision",
-            title: "One Team, One Creative Vision",
+            title: "One team, one creative vision",
             description:
               "Strategy, identity, product design, motion, photography, and web development are all handled internally by one team. This creates a comprehensive and coherent creative process where ideas remain aligned from early strategy through launch and future evolution.",
           },
@@ -66,46 +56,46 @@ export default function BrandingMarketingAgencyPage() {
       }}
       services={{
         eyebrow: "Services",
-        heading: "Branding & Marketing Services",
+        heading: "Branding & marketing services",
         items: [
           {
             id: "brand-strategy-positioning",
-            name: "Brand Strategy and Positioning",
+            name: "Brand strategy and positioning",
             tag: "Foundation",
             description:
               "Market positioning, competitive analysis, messaging platforms, brand architecture, and strategic direction: the foundations that define how the brand differentiates itself and communicates consistently across every channel.",
           },
           {
             id: "brand-identity-visual-systems",
-            name: "Brand Identity and Visual Systems",
+            name: "Brand identity and visual systems",
             tag: "Core",
             description:
               "Logo design, typography, color palettes, iconography, illustration, and scalable visual systems: brand identities built to remain coherent across digital products, campaigns, content, and future brand evolution.",
           },
           {
             id: "product-design-digital-experience",
-            name: "Product Design and Digital Experience",
+            name: "Product design and digital experience",
             tag: "Digital",
             description:
               "UI/UX design, product interfaces, onboarding flows, and digital design systems, connecting brand identity directly to the user experience across web platforms and digital products.",
           },
           {
             id: "motion-brand-content",
-            name: "Motion and Brand Content",
+            name: "Motion and brand content",
             tag: "Alive",
             description:
               "Motion design, animated systems, photography direction, video production, brand films, and social assets, dynamic content designed to bring the brand to life across modern digital environments.",
           },
           {
             id: "website-design-development",
-            name: "Website Design and Development",
+            name: "Website design and development",
             tag: "Platform",
             description:
               "Custom web design, front-end and back-end development, and performance-focused digital experiences, websites designed as strategic brand platforms rather than templated marketing pages.",
           },
           {
             id: "creative-campaigns-launch-assets",
-            name: "Creative Campaigns and Launch Assets",
+            name: "Creative campaigns and launch assets",
             tag: "Campaign",
             description:
               "Campaign concepts, launch visuals, digital assets, presentation systems, and branded communication materials, creative tools designed to support product launches, announcements, and brand growth initiatives.",
@@ -114,7 +104,7 @@ export default function BrandingMarketingAgencyPage() {
       }}
       results={{
         eyebrow: "Results",
-        heading: "Selected Work",
+        heading: "Selected work",
         stats: [
           {
             id: "funnel-entry",
@@ -167,7 +157,7 @@ export default function BrandingMarketingAgencyPage() {
         ],
       }}
       clients={{
-        eyebrow: "50+ Brands, Counting",
+        eyebrow: "50+ brands, counting",
         heading:
           "From ambitious startups to market leaders, we've shaped brands that stand the test of scale.",
         columns: [
@@ -227,7 +217,7 @@ export default function BrandingMarketingAgencyPage() {
       }}
       sectors={{
         eyebrow: "Sectors",
-        heading: "Industries We Work With",
+        heading: "Industries we work with",
         items: [
           {
             id: "technology-saas",
@@ -237,19 +227,19 @@ export default function BrandingMarketingAgencyPage() {
           },
           {
             id: "fintech-financial-services",
-            name: "Fintech & Financial Services",
+            name: "Fintech & financial services",
             description:
               "Financial brands require a careful balance between trust, accessibility, and premium perception. We create identities that make financial products feel contemporary, human, and credible.",
           },
           {
             id: "consumer-lifestyle",
-            name: "Consumer & Lifestyle",
+            name: "Consumer & lifestyle",
             description:
               "From beauty to food and e-commerce, we build consumer brands designed to live inside culture, brands shaped for attention, emotional connection, and long-term recognition.",
           },
           {
             id: "startups-scale-ups",
-            name: "Startups & Scale-Ups",
+            name: "Startups & scale-ups",
             description:
               "From early-stage startups building their first identity to scale-ups preparing for international expansion, we help growing businesses create strategic brand systems adapted to rapid evolution.",
           },
@@ -257,37 +247,37 @@ export default function BrandingMarketingAgencyPage() {
       }}
       process={{
         eyebrow: "Process",
-        heading: "Our Process",
+        heading: "Our process",
         blocks: [
           {
             id: "discovery-strategy",
-            title: "Discovery & Strategy",
+            title: "Discovery & strategy",
             description:
               "Every project starts with market analysis, competitive audits, audience understanding, and brand positioning work. We define the strategic foundation before moving into creative development.",
           },
           {
             id: "creative-direction-identity",
-            title: "Creative Direction & Identity",
+            title: "Creative direction & identity",
             description:
               "We create visual concepts, identity systems, and design directions through an iterative review process designed to refine every detail and align the brand with its long-term ambitions.",
           },
           {
             id: "build-launch",
-            title: "Build & Launch",
+            title: "Build & launch",
             description:
               "Motion systems, photography, web development, and rollout assets are developed across every touchpoint to ensure the launch feels coherent, scalable, and operationally ready.",
           },
           {
             id: "evolve-grow",
-            title: "Evolve & Grow",
+            title: "Evolve & grow",
             description:
               "We continue supporting brands after launch through long-term partnerships, campaign assets, product updates, and evolving design systems as businesses continue to grow.",
           },
         ],
       }}
       faqCta={{
-        faqTitle: "Frequently Asked Questions About Branding & Marketing",
-        ctaHeading: "Ready to Work With a Brand Design Agency That Delivers?",
+        faqTitle: "Frequently asked questions about branding & marketing",
+        ctaHeading: "Ready to work with a brand design agency that delivers?",
         ctaDescription:
           "If you're building something that deserves to be seen, Anagram is the brand design agency that will make it impossible to ignore. From strategy to launch, under one roof, we craft brands that need no introduction, and the results to prove it. Let's talk about your project.",
         ctaEmail: "hello@anagram.club",

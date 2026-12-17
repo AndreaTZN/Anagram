@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import AgencyPageTemplate from "@/components/agency-page/AgencyPageTemplate";
 
 export const metadata: Metadata = {
-  title: "Startup Branding Agency: Anagram Studio",
+  title: "Startup branding agency: Anagram studio",
   description:
     "Anagram builds startup brands that are built to last: from zero-to-one identity to scalable design systems. Strategy, design, motion, and web under one roof",
   alternates: { canonical: "/page/startup-branding-agency" },
   openGraph: {
-    title: "Startup Branding Agency: Anagram Studio",
+    title: "Startup branding agency: Anagram studio",
     description: "Anagram builds startup brands that are built to last: from zero-to-one identity to scalable design systems. Strategy, design, motion, and web under one roof",
     url: "/page/startup-branding-agency",
     images: ["/opengraph.webp"],
@@ -19,29 +19,29 @@ export default function StartupBrandingAgencyPage() {
   return (
     <AgencyPageTemplate
       idPrefix="startup-branding-agency"
-      title="Startup Branding Agency for Companies Ready to Make Their Mark"
+      title="Startup branding agency for companies ready to make their mark"
       description="Anagram is a startup branding agency that builds brands from the ground up, combining brand strategy, visual identity, design systems, motion, and web development into one unified creative system from day one. Since 2020, we've partnered with ambitious startups across tech, fintech, SaaS, and consumer industries to create brands designed not only to launch, but to scale. From early-stage companies to category leaders, we've shaped more than 50 brands built to grow into names people recognize instantly. Brands that need no introduction."
       vision={{
         eyebrow: "Approach",
-        heading: "The Anagram Approach to Startup Branding",
+        heading: "The Anagram approach to startup branding",
         intro:
           "Great startup brands are not built overnight. They are designed with the future in mind from the very beginning. At Anagram, branding starts with strategy rather than aesthetics, defining positioning, audience, and differentiation before moving into visual execution. The goal is not to create something temporarily attractive, but to build a scalable identity system capable of supporting long-term growth across products, markets, and communication channels.",
         blocks: [
           {
             id: "strategy-before-design",
-            title: "Strategy Before Design",
+            title: "Strategy before design",
             description:
               "Every startup branding project begins with strategic groundwork: market positioning, competitive analysis, target audience definition, and messaging development. For startups, these decisions are critical. A weak positioning strategy at launch becomes significantly more expensive to correct once the business starts scaling.",
           },
           {
             id: "identity-systems-built-to-scale",
-            title: "Identity Systems Built to Scale",
+            title: "Identity systems built to scale",
             description:
               "We build scalable identity systems, logo, typography, color palette, iconography, and design systems, designed to work equally well at seed stage and Series B. Documentation and usage guidelines ensure internal teams can deploy the identity consistently without relying on the studio for every implementation.",
           },
           {
             id: "speed-without-compromising-craft",
-            title: "Speed Without Compromising Craft",
+            title: "Speed without compromising craft",
             description:
               "Startups move quickly, and our process is structured to deliver core identity systems in 6–12 weeks. But speed never comes at the expense of craft. A rushed brand identity creates long-term inconsistencies that often cost more to fix later than building the right system from the beginning.",
           },
@@ -49,48 +49,48 @@ export default function StartupBrandingAgencyPage() {
       }}
       services={{
         eyebrow: "Services",
-        heading: "Startup Branding Services",
+        heading: "Startup branding services",
         subtitle:
           "From early-stage positioning to scalable digital experiences, Anagram delivers comprehensive branding services for startups under one roof: strategy, identity, motion, content, and web development built as one cohesive system from day one.",
         items: [
           {
             id: "brand-strategy-positioning",
-            name: "Brand Strategy and Positioning",
+            name: "Brand strategy and positioning",
             tag: "Foundation",
             description:
               "Market positioning, messaging platforms, competitive analysis, brand architecture, and tone of voice: strategic foundations designed to help startups launch with clarity and differentiate themselves within crowded markets.",
           },
           {
             id: "visual-identity-design-system",
-            name: "Visual Identity and Design System",
+            name: "Visual identity and design system",
             tag: "Core",
             description:
               "Logo design, typography, color systems, iconography, illustration, and scalable design systems: identities built to support growth from launch phase through future expansion.",
           },
           {
             id: "product-design-digital-experience",
-            name: "Product Design and Digital Experience",
+            name: "Product design and digital experience",
             tag: "Digital",
             description:
               "UI/UX systems, onboarding flows, dashboards, and product interfaces, connecting the brand identity directly to the digital experience and making the product itself part of the brand.",
           },
           {
             id: "motion-design-brand-assets",
-            name: "Motion Design and Brand Assets",
+            name: "Motion design and brand assets",
             tag: "Alive",
             description:
               "Animated logos, motion systems, launch visuals, social assets, brand films, and digital content, transforming static identities into dynamic brand experiences adapted for modern platforms.",
           },
           {
             id: "photography-art-direction",
-            name: "Photography and Art Direction",
+            name: "Photography and art direction",
             tag: "Visual",
             description:
               "Lifestyle photography, studio shoots, casting, styling, and visual direction, building a recognizable visual world around the startup and giving the brand a strong human presence.",
           },
           {
             id: "website-design-development",
-            name: "Website Design and Development",
+            name: "Website design and development",
             tag: "Platform",
             description:
               "Custom web design, front-end and back-end development, UX/UI design, and performance optimization, websites built to reflect the startup's positioning while supporting conversion and long-term scalability.",
@@ -99,7 +99,7 @@ export default function StartupBrandingAgencyPage() {
       }}
       results={{
         eyebrow: "Work",
-        heading: "Startup Brands We Have Built",
+        heading: "Startup brands we have built",
         intro:
           "From fintech platforms to consumer startups and SaaS businesses, Anagram has helped shape ambitious companies at defining moments of growth.",
         stats: [],
@@ -132,7 +132,7 @@ export default function StartupBrandingAgencyPage() {
           },
         ],
         note: {
-          title: "50 Brands and Growing",
+          title: "50 brands and growing",
           description:
             "From early-stage startups to established market leaders, we've shaped brands across technology, fintech, consumer, and B2B industries.",
           columns: [
@@ -145,26 +145,26 @@ export default function StartupBrandingAgencyPage() {
         },
       }}
       whyAnagram={{
-        eyebrow: "When to Start",
-        heading: "When Startups Need a Branding Agency",
+        eyebrow: "When to start",
+        heading: "When startups need a branding agency",
         intro:
           "Branding creates the most impact when introduced at moments where the business is evolving rapidly or preparing for visibility at scale.",
         blocks: [
           {
             id: "at-launch",
-            title: "At Launch",
+            title: "At launch",
             description:
               "The first identity, website, and communication assets define how the market perceives the company from day one. Strong foundations create consistency across every future touchpoint.",
           },
           {
             id: "before-a-funding-round",
-            title: "Before a Funding Round",
+            title: "Before a funding round",
             description:
               "Investors evaluate the brand as much as the product itself. A coherent visual identity and positioning system signal maturity, ambition, and strategic clarity during fundraising conversations.",
           },
           {
             id: "before-market-expansion",
-            title: "Before Market Expansion",
+            title: "Before market expansion",
             description:
               "Expanding into new markets or launching additional products requires a flexible identity system capable of evolving without losing consistency across regions, audiences, or digital experiences.",
           },
@@ -172,7 +172,7 @@ export default function StartupBrandingAgencyPage() {
       }}
       sectors={{
         eyebrow: "Sectors",
-        heading: "Industries We Work With",
+        heading: "Industries we work with",
         items: [
           {
             id: "tech-saas",
@@ -182,7 +182,7 @@ export default function StartupBrandingAgencyPage() {
           },
           {
             id: "fintech-financial-services",
-            name: "Fintech and Financial Services",
+            name: "Fintech and financial services",
             description:
               "Financial brands require trust, modernity, and accessibility simultaneously, one of the most demanding branding challenges for startups today.",
           },
@@ -194,7 +194,7 @@ export default function StartupBrandingAgencyPage() {
           },
           {
             id: "b2b-professional-services",
-            name: "B2B and Professional Services",
+            name: "B2B and professional services",
             description:
               "Enterprise-focused businesses require clarity, authority, and strong visual positioning to earn credibility with professional buyers and decision-makers.",
           },
@@ -202,23 +202,23 @@ export default function StartupBrandingAgencyPage() {
       }}
       process={{
         eyebrow: "Process",
-        heading: "Our Process",
+        heading: "Our process",
         blocks: [
           {
             id: "discovery-strategy",
-            title: "Discovery and Strategy",
+            title: "Discovery and strategy",
             description:
               "We begin with market research, positioning analysis, messaging development, and competitive audits to define the strategic direction before any visual exploration begins.",
           },
           {
             id: "creative-direction-identity-design",
-            title: "Creative Direction and Identity Design",
+            title: "Creative direction and identity design",
             description:
               "Logo systems, typography, color palettes, visual concepts, and design systems are developed through an iterative process that allows refinement at every stage.",
           },
           {
             id: "build-launch",
-            title: "Build and Launch",
+            title: "Build and launch",
             description:
               "Motion systems, photography, web development, and rollout assets are produced internally and launched as one coherent ecosystem across every touchpoint.",
           },
@@ -231,8 +231,8 @@ export default function StartupBrandingAgencyPage() {
         ],
       }}
       faqCta={{
-        faqTitle: "Frequently Asked Questions About Startup Branding",
-        ctaHeading: "Build Your Startup Brand with Anagram",
+        faqTitle: "Frequently asked questions about startup branding",
+        ctaHeading: "Build your startup brand with Anagram",
         ctaDescription:
           "The strongest startup brands are built with long-term ambition from the very beginning. Through strategy, identity, motion, and web development, Anagram creates scalable systems designed to grow alongside the companies behind them. Brands that need no introduction.",
         ctaButtons: [

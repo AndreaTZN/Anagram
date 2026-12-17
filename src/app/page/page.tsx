@@ -10,12 +10,12 @@ import {
 } from "@/lib/studio-content";
 
 export const metadata: Metadata = {
-  title: "Branding Agency Services Index | Anagram Studio",
+  title: "Branding agency services index | Anagram studio",
   description:
     "Every branding service Anagram offers in one place: brand identity, positioning, strategy, design, rebranding, and branding for startups and fintech.",
   alternates: { canonical: "/page" },
   openGraph: {
-    title: "Branding Agency Services Index | Anagram Studio",
+    title: "Branding agency services index | Anagram studio",
     description:
       "Every branding service Anagram offers in one place: brand identity, positioning, strategy, design, rebranding, and branding for startups and fintech.",
     url: "/page",

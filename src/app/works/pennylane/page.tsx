@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import CaseStats from "@/components/cases-frame/CaseStats";
@@ -12,7 +13,7 @@ import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
-  title: "Pennylane Branding | Fintech Visual Identity Redesign",
+  title: "Pennylane branding | Fintech visual identity redesign",
   description:
     "anagram redesigned Pennylane's website: -13.5pt bounce rate, +15% conversion. Brand design and UX for the French Tech 120 accounting software.",
   alternates: { canonical: "/works/pennylane" },
@@ -92,9 +93,10 @@ export default function PennylaneCasePage() {
         data={navData}
         image="/works/Pennylane/1.avif"
       />
+      <FaqJsonLd path="/works/pennylane" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-pennylane-seo-title" className="sr-only">
-        Pennylane Branding: brand identity and website redesign for the French Tech 120 accounting platform
+        Pennylane branding: brand identity and website redesign for the French Tech 120 accounting platform
       </h1>
       <div id="case-page" className="flex flex-col gap-4">
         <CaseTabContent

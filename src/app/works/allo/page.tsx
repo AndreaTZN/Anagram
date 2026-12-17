@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -10,7 +11,7 @@ import TeamCredits from "@/components/cases-frame/TeamCredits";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
-  title: "Allo Branding | Brand Identity for AI Phone System | anagram",
+  title: "Allo branding | Brand identity for AI phone system | anagram",
   description:
     "anagram created the brand identity and website for Allo, the AI phone system for small teams that frees entrepreneurs from their inbound calls.",
   alternates: { canonical: "/works/allo" },
@@ -84,9 +85,10 @@ export default function AlloCasePage() {
   return (
     <main className="relative flex-1 pt-4 pr-4 pl-2 pb-4 max-[766px]:px-4 max-[766px]:pt-4">
       <CaseStudyJsonLd slug="allo" data={navData} image="/works/Allo/1.webp" />
+      <FaqJsonLd path="/works/allo" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-allo-seo-title" className="sr-only">
-        Allo Branding: brand identity and website for the AI phone system that handles your calls for you
+        Allo branding: brand identity and website for the AI phone system that handles your calls for you
       </h1>
       <div id="case-page" className="flex flex-col gap-4">
         <CaseTabContent

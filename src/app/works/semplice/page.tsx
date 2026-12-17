@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -14,7 +15,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_SEMPLICE = "https://media.anagram.club/semplice";
 
 export const metadata: Metadata = {
-  title: "Semplice Branding | Brand Identity & Website for SaaS",
+  title: "Semplice branding | Brand identity & website for SaaS",
   description:
     "anagram created the brand identity and website for Semplice. Brand design for a SaaS startup by the Paris branding agency specializing in tech scale-ups.",
   alternates: { canonical: "/works/semplice" },
@@ -95,9 +96,10 @@ export default function SempliceCasePage() {
         data={navData}
         image="/works/Semplice/1.avif"
       />
+      <FaqJsonLd path="/works/semplice" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-semplice-seo-title" className="sr-only">
-        Semplice Branding: brand identity and website by anagram, SaaS branding agency Paris
+        Semplice branding: brand identity and website by anagram, SaaS branding agency Paris
       </h1>
       <div id="case-page" className="flex flex-col gap-4">
         <CaseTabContent

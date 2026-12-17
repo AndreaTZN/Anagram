@@ -5,12 +5,12 @@ import type { OpenRole } from "@/components/OpenRoles";
 import { colorPairs } from "./clockColors";
 
 export const metadata: Metadata = {
-  title: "About anagram | Branding & Product Design Studio Paris",
+  title: "About anagram | Branding & product design studio Paris",
   description:
     "Meet anagram, the Paris studio shaping market-defining brands through branding and product design. Discover our team, offerings, and open roles.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About anagram | Branding & Product Design Studio Paris",
+    title: "About anagram | Branding & product design studio Paris",
     description:
       "Meet anagram, the Paris studio shaping market-defining brands through branding and product design. Discover our team, offerings, and open roles.",
     url: "/about",

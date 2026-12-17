@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import Video169 from "@/components/cases-frame/Video169";
@@ -14,7 +15,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_FOUNDERS_FUTURE = "https://media.anagram.club/founders-future";
 
 export const metadata: Metadata = {
-  title: "Founders Future Branding | VC Fund Visual Identity | anagram",
+  title: "Founders Future branding | VC fund visual identity | anagram",
   description:
     "anagram redefined the identity of Founders Future, an entrepreneur-built tech investment platform. Brand strategy, design system and website.",
   alternates: { canonical: "/works/founders-future" },
@@ -113,9 +114,10 @@ export default function FoundersFuturePage() {
         data={navData}
         image="/works/FoundersFuture/release/1.webp"
       />
+      <FaqJsonLd path="/works/founders-future" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-founders-future-seo-title" className="sr-only">
-        Founders Future Branding: brand identity and strategy for a tech
+        Founders Future branding: brand identity and strategy for a tech
         investment platform with international ambition
       </h1>
       <div id="case-page" className="flex flex-col gap-10">

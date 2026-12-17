@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import Video169 from "@/components/cases-frame/Video169";
@@ -15,7 +16,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_ARCADS = "https://media.anagram.club/arcads";
 
 export const metadata: Metadata = {
-  title: "Arcads Branding | Brand Identity for AI Video Ad Platform",
+  title: "Arcads branding | Brand identity for AI video ad platform",
   description:
     "anagram created the branding for Arcads, the platform generating high-quality AI video ads. Brand design and logo for an adtech SaaS startup.",
   alternates: { canonical: "/works/arcads" },
@@ -94,9 +95,10 @@ export default function ArcadsCasePage() {
         data={navData}
         image="/works/Arcads/1.avif"
       />
+      <FaqJsonLd path="/works/arcads" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-arcads-seo-title" className="sr-only">
-        Arcads Branding: brand identity for the platform turning text into AI video ads
+        Arcads branding: brand identity for the platform turning text into AI video ads
       </h1>
       <div id="case-page" className="flex flex-col gap-10">
         <CaseTabContent

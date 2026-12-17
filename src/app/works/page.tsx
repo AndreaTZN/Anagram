@@ -3,12 +3,12 @@ import WorksPageClient from "./WorksPageClient";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Our Work | Branding & Product Design Case Studies | anagram",
+  title: "Our work | Branding & product design case studies | anagram",
   description:
     "Explore anagram's branding and product design case studies: Pennylane, Planity, Fortuneo, Founders Future and more market-defining brands.",
   alternates: { canonical: "/works" },
   openGraph: {
-    title: "Our Work | Branding & Product Design Case Studies | anagram",
+    title: "Our work | Branding & product design case studies | anagram",
     description:
       "Explore anagram's branding and product design case studies: Pennylane, Planity, Fortuneo, Founders Future and more market-defining brands.",
     url: "/works",

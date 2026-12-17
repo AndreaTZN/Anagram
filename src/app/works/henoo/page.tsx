@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -16,7 +17,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_HENOO = "https://media.anagram.club/henoo";
 
 export const metadata: Metadata = {
-  title: "Henoo Branding | Brand Identity & Mascot for Leisure App",
+  title: "Henoo branding | Brand identity & mascot for leisure app",
   description:
     "anagram created the full brand universe for Henoo, the app fighting isolation through personalized activities. Branding, mascot Noo, and design system.",
   alternates: { canonical: "/works/henoo" },
@@ -79,9 +80,10 @@ export default function HenooCasePage() {
         data={navData}
         image="/works/Henoo/1.avif"
       />
+      <FaqJsonLd path="/works/henoo" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-henoo-seo-title" className="sr-only">
-        Henoo Branding: brand identity, mascot, and design system for the app reinventing outing discovery
+        Henoo branding: brand identity, mascot, and design system for the app reinventing outing discovery
       </h1>
       <div id="case-page" className="flex flex-col gap-4">
         <CaseTabContent

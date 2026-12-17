@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -17,7 +18,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_WASTETIDE = "https://media.anagram.club/wastetide";
 
 export const metadata: Metadata = {
-  title: "Wastetide | Brand Identity for Industrial Waste Intelligence",
+  title: "Wastetide | Brand identity for industrial waste intelligence",
   description:
     "anagram built the brand and digital experience for Wastetide, an AI platform turning industrial waste into measurable financial value. Identity, strategy.",
   alternates: { canonical: "/works/wastetide" },
@@ -120,9 +121,10 @@ export default function WastetidePage() {
         data={navData}
         image="/works/Wastetide/1.webp"
       />
+      <FaqJsonLd path="/works/wastetide" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-wastetide-seo-title" className="sr-only">
-        Wastetide: Branding for the new economics of industrial waste
+        Wastetide: branding for the new economics of industrial waste
       </h1>
       <div id="case-page" className="flex flex-col gap-4">
         <CaseTabContent
@@ -147,7 +149,7 @@ export default function WastetidePage() {
                   src: "/works/Wastetide/3.webp",
                   alt: "Wastetide logo concept",
                 }}
-                title="Logo Concept"
+                title="Logo concept"
                 description={
                   <>
                     <p>
@@ -182,7 +184,7 @@ export default function WastetidePage() {
                   src: "/works/Wastetide/6.webp",
                   alt: "Wastetide core concept",
                 }}
-                title="Core Concept"
+                title="Core concept"
                 description={
                   <>
                     <p>The identity is built around three core principles.</p>

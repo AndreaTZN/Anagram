@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import Video169 from "@/components/cases-frame/Video169";
@@ -16,7 +17,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_PERMA = "https://media.anagram.club/perma";
 
 export const metadata: Metadata = {
-  title: "Perma Branding | Brand Identity for Social Photo App",
+  title: "Perma branding | Brand identity for social photo app",
   description:
     "anagram created the logo and brand identity for Perma, the photo sharing app built around community and exchange. Consumer brand design by anagram Paris.",
   alternates: { canonical: "/works/perma" },
@@ -94,9 +95,10 @@ export default function PermaCasePage() {
         data={navData}
         image="/works/Perma/1.webp"
       />
+      <FaqJsonLd path="/works/perma" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-perma-seo-title" className="sr-only">
-        Perma Branding: brand identity and logo for the photo sharing
+        Perma branding: brand identity and logo for the photo sharing
         application
       </h1>
       <div id="case-page" className="flex flex-col gap-10">

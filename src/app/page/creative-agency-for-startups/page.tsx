@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import AgencyPageTemplate from "@/components/agency-page/AgencyPageTemplate";
 
 export const metadata: Metadata = {
-  title: "Creative Agency for Startups: Anagram Studio",
+  title: "Creative agency for startups: Anagram studio",
   description:
     "Anagram is the creative agency for startups that build brands with long-term ambition: strategy, identity, motion, photography, and web, built to scale.",
   alternates: { canonical: "/page/creative-agency-for-startups" },
   openGraph: {
-    title: "Creative Agency for Startups: Anagram Studio",
+    title: "Creative agency for startups: Anagram studio",
     description: "Anagram is the creative agency for startups that build brands with long-term ambition: strategy, identity, motion, photography, and web, built to scale.",
     url: "/page/creative-agency-for-startups",
     images: ["/opengraph.webp"],
@@ -19,67 +19,67 @@ export default function CreativeAgencyForStartupsPage() {
   return (
     <AgencyPageTemplate
       idPrefix="creative-agency-for-startups"
-      title="Creative Agency for Startups That Build Brands With Long-Term Ambition"
+      title="Creative agency for startups that build brands with long-term ambition"
       verticalDividerDots={280}
       description="Anagram is a creative agency for startups, the studio that has spent five years building brands that work today and scale for what comes next. Founded in 2020 in Paris, we've built more than 50 brands across tech, fintech, and consumer, including companies that started at seed stage and are now category leaders. Startups need to move fast and spend wisely, but the brand decisions made at launch are the hardest to undo later. Anagram solves this tension by building it right the first time: strategy, identity, motion, and web, developed as one system from day one."
       services={{
         eyebrow: "Services",
-        heading: "Creative Services for Startups",
+        heading: "Creative services for startups",
         subtitle:
           "Every creative service a startup needs, produced by one team under one creative direction.",
         items: [
           {
             id: "brand-strategy",
-            name: "Brand Strategy",
+            name: "Brand strategy",
             tag: "Foundation",
             description:
               "Market positioning, competitive audit, brand architecture, messaging platform, and brand voice: the strategic layer that makes every creative decision intentional. A clear brand strategy means faster decision-making as the startup scales: less debate over whether something is on-brand, because the brief makes it obvious.",
           },
           {
             id: "brand-identity-visual-system",
-            name: "Brand Identity and Visual System",
+            name: "Brand identity and visual system",
             tag: "Core",
             description:
               "Logo, typography, color palette, iconography, and illustration across 2D, 3D, and AI, packaged into brand guidelines: a visual identity system that works at seed stage and still holds up at Series C. Not a logo for today, but a system built for the brand the startup is becoming.",
           },
           {
             id: "design-system",
-            name: "Design System",
+            name: "Design system",
             tag: "Scale",
             description:
               "Component libraries and usage documentation form the operational layer that lets a startup's internal team, and future agencies, execute the brand without the studio in the room. A design system is the highest-leverage brand asset a startup can have. It compounds in value every time someone uses it.",
           },
           {
             id: "illustration-visual-language",
-            name: "Illustration and Visual Language",
+            name: "Illustration and visual language",
             tag: "Distinctive",
             description:
               "Custom illustration, 2D, 3D, and AI-generated, adds a distinctive visual dimension that makes a startup's brand recognizable beyond the logo. It's often the fastest way to differentiate in a crowded category where everyone has a clean sans-serif logo and a blue color palette.",
           },
           {
             id: "product-design-ui",
-            name: "Product Design and UI",
+            name: "Product design and UI",
             tag: "Digital",
             description:
               "UI/UX and product design apply the brand identity directly to the digital product itself. The product is a startup's most important marketing channel, if it doesn't feel on-brand, no amount of marketing can fix the perception.",
           },
           {
             id: "motion-design-brand-assets",
-            name: "Motion Design and Brand Assets",
+            name: "Motion design and brand assets",
             tag: "Alive",
             description:
               "Animated brand identity, motion guidelines, social assets, and brand films: the moving layer that makes a startup's brand memorable on social and at events.",
           },
           {
             id: "photography-visual-direction",
-            name: "Photography and Visual Direction",
+            name: "Photography and visual direction",
             tag: "Visual",
             description:
               "Art direction, studio and lifestyle photography, casting, and styling: the human face of a startup brand. Photography is often deprioritized at early stages, but it's one of the highest-impact brand assets: the difference between a startup that looks real and one that doesn't.",
           },
           {
             id: "website-design-development",
-            name: "Website Design and Development",
+            name: "Website design and development",
             tag: "Platform",
             description:
               "Custom web design, front-end and back-end development: a website built to convert, built to reflect the brand, and built to grow with the startup.",
@@ -88,35 +88,35 @@ export default function CreativeAgencyForStartupsPage() {
       }}
       whyAnagram={{
         eyebrow: "Why Anagram",
-        heading: "Why Startups Work With Anagram",
+        heading: "Why startups work with Anagram",
         blocks: [
           {
             id: "built-for-startup-speed",
-            title: "Built for Startup Speed, Without Cutting Corners",
+            title: "Built for startup speed, without cutting corners",
             description:
               "Anagram's process is structured to deliver a core brand identity in 6 to 12 weeks, fast enough to ship before a launch or a funding round, rigorous enough to build something that lasts.",
           },
           {
             id: "brand-systems-built-to-scale",
-            title: "Brand Systems Built to Scale",
+            title: "Brand systems built to scale",
             description:
               "Every brand Anagram builds is conceived as a system, not a set of assets, a design system and guidelines the startup can execute independently as the team and the brand grow.",
           },
           {
             id: "measurable-impact-from-the-start",
-            title: "Measurable Impact From the Start",
+            title: "Measurable impact from the start",
             description:
               "Fortuneo: +45% subscription funnel entry, +27% prospects starting a project, +63% documents submitted after its rebrand. Planity: +50% appointment bookings per second. Creative quality is a growth lever. The brands that invest in it early outperform the ones that treat it as a nice-to-have.",
           },
           {
             id: "one-team-one-creative-vision",
-            title: "One Team, One Creative Vision",
+            title: "One team, one creative vision",
             description:
               "Strategy, identity, product design, motion, photography, and web development: all in-house. No handoffs between agencies, no translation loss, no version control hell.",
           },
           {
             id: "long-term-creative-partner",
-            title: "Long-Term Creative Partner",
+            title: "Long-term creative partner",
             description:
               "The best creative agencies for startups aren't project shops. They're partners that stay invested in the brand's success as the startup evolves. Anagram's three-year partnership with Planity built and refined the brand through every stage of its European expansion.",
           },
@@ -124,7 +124,7 @@ export default function CreativeAgencyForStartupsPage() {
       }}
       results={{
         eyebrow: "Work",
-        heading: "Startup Brands We Have Built",
+        heading: "Startup brands we have built",
         intro:
           "From seed-stage startups to category leaders, here's a closer look at two brands we've built, and the wider portfolio behind them.",
         stats: [],
@@ -163,7 +163,7 @@ export default function CreativeAgencyForStartupsPage() {
           },
         ],
         note: {
-          title: "50 Brands Built Across Every Stage",
+          title: "50 brands built across every stage",
           description:
             "From pre-launch startups with no brand to Series B companies preparing for international expansion, the full range of the startup lifecycle, represented in the Anagram portfolio.",
           columns: [
@@ -179,29 +179,29 @@ export default function CreativeAgencyForStartupsPage() {
       }}
       sectors={{
         eyebrow: "Sectors",
-        heading: "Industries We Serve",
+        heading: "Industries we serve",
         items: [
           {
             id: "tech-saas-startups",
-            name: "Tech and SaaS Startups",
+            name: "Tech and SaaS startups",
             description:
               "Making complex products feel clear, desirable, and human, the creative challenge that defines the SaaS category.",
           },
           {
             id: "fintech-startups",
-            name: "Fintech Startups",
+            name: "Fintech startups",
             description:
               "Brands that earn trust fast and feel modern without feeling reckless, the specific creative challenge of financial technology.",
           },
           {
             id: "consumer-d2c-startups",
-            name: "Consumer and D2C Startups",
+            name: "Consumer and D2C startups",
             description:
               "Brands that earn a place in culture: e-commerce, beauty, food, and lifestyle products that people want to be associated with.",
           },
           {
             id: "b2b-startups",
-            name: "B2B Startups",
+            name: "B2B startups",
             description:
               "Brands that earn the trust of enterprise buyers before the startup has a long track record, visual authority that signals expertise.",
           },
@@ -209,23 +209,23 @@ export default function CreativeAgencyForStartupsPage() {
       }}
       process={{
         eyebrow: "Process",
-        heading: "Our Creative Process for Startups",
+        heading: "Our creative process for startups",
         blocks: [
           {
             id: "discovery-positioning",
-            title: "Discovery and Positioning",
+            title: "Discovery and positioning",
             description:
               "Market research, competitive audit, positioning: building the strategic foundation before any pixel is touched. Typically 2 to 3 weeks.",
           },
           {
             id: "creative-direction-identity-design",
-            title: "Creative Direction and Identity Design",
+            title: "Creative direction and identity design",
             description:
               "Visual concept, logo design, typography, color palette, design system: iterative reviews, built in close collaboration with the founding team.",
           },
           {
             id: "build-launch",
-            title: "Build and Launch",
+            title: "Build and launch",
             description:
               "Motion, photography, web development, brand rollout: everything the startup needs to go to market, produced by one team in sequence.",
           },
@@ -239,8 +239,8 @@ export default function CreativeAgencyForStartupsPage() {
       }}
       faqCta={{
         faqTitle:
-          "Frequently Asked Questions About Creative Agency Services for Startups",
-        ctaHeading: "Build Your Startup Brand With Anagram",
+          "Frequently asked questions about creative agency services for startups",
+        ctaHeading: "Build your startup brand with Anagram",
         ctaDescription:
           "The startups that build great brands early move faster, raise more easily, and attract better teams, the brand is the startup's first product, whether it treats it that way or not. Brands that need no introduction.",
         ctaButtons: [

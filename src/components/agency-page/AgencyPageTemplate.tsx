@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import Footer from "@/components/Footer";
 import InfoBlocksSection from "./InfoBlocksSection";
 import ServicesPanel from "./ServicesPanel";
@@ -160,6 +161,7 @@ export default function AgencyPageTemplate({
       id={`${idPrefix}-page`}
       className="relative flex-1 pt-4 pr-4 pl-4 pb-4 max-[766px]:px-4 max-[766px]:pt-4 max-[992px]:mt-12 flex flex-col gap-16"
     >
+      <FaqJsonLd path={`/page/${idPrefix}`} items={faqCta.faqItems} />
       <section id={`${idPrefix}-hero`} className="flex flex-col gap-6">
         <div className="flex flex-col gap-4">
           <h1 className="text-[#0c0c0c] leading-[1.1] tracking-[-0.02em] text-[2.5rem] max-w-3xl">

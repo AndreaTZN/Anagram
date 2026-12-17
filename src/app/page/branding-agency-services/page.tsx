@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import AgencyPageTemplate from "@/components/agency-page/AgencyPageTemplate";
 
 export const metadata: Metadata = {
-  title: "Branding Agency Services: Anagram Studio ",
+  title: "Branding agency services: Anagram studio ",
   description:
     "Anagram offers end-to-end branding agency services: brand strategy, visual identity, design systems, motion, photography, and web development, all in-house.",
   alternates: { canonical: "/page/branding-agency-services" },
   openGraph: {
-    title: "Branding Agency Services: Anagram Studio ",
+    title: "Branding agency services: Anagram studio ",
     description: "Anagram offers end-to-end branding agency services: brand strategy, visual identity, design systems, motion, photography, and web development, all in-house.",
     url: "/page/branding-agency-services",
     images: ["/opengraph.webp"],
@@ -19,73 +19,73 @@ export default function BrandingAgencyServicesPage() {
   return (
     <AgencyPageTemplate
       idPrefix="branding-agency-services"
-      title="Branding Agency Services That Build Brands Worth Remembering"
+      title="Branding agency services that build brands worth remembering"
       description="Anagram is a full-service branding studio delivering branding agency services through one connected creative system. Strategy, identity, motion, photography, product design, and web development are all produced internally by the same multidisciplinary team. We believe branding services should never function as isolated deliverables. Every discipline strengthens the others. By connecting strategic thinking with creative execution under one direction, we build brands designed to remain coherent, scalable, and memorable across every touchpoint. Brands that need no introduction."
       vision={{
         eyebrow: "Integration",
-        heading: "How These Services Work Together",
+        heading: "How these services work together",
         intro:
           "Integrated branding services create stronger brands because every layer reinforces the next. When strategy, identity, motion, photography, product design, and web development come from the same team, the result feels coherent across every interaction. There is no disconnect between positioning and execution, no translation loss between agencies, and no fragmentation between product and communication. This integrated approach shaped both the Fortuneo and Planity projects, where branding systems extended consistently across digital products, campaigns, photography, motion, and web experiences.",
         blocks: [],
       }}
       services={{
         eyebrow: "Services",
-        heading: "The Full Scope of Anagram Branding Services",
+        heading: "The full scope of Anagram branding services",
         subtitle:
           "Eight branding services, all developed internally, all designed to operate together as one cohesive brand ecosystem.",
         items: [
           {
             id: "brand-strategy",
-            name: "Brand Strategy",
+            name: "Brand strategy",
             tag: "Foundation",
             description:
               "Market positioning, competitive analysis, messaging platforms, brand architecture, and tone of voice systems define how the company should be perceived within its market. The outcome is a strategic brand platform document, the foundation guiding every future creative and communication decision.",
           },
           {
             id: "brand-identity-design",
-            name: "Brand Identity Design",
+            name: "Brand identity design",
             tag: "Core",
             description:
               "Logo systems, typography, color palettes, iconography, and brand guidelines create the visual face of the company. Every identity is designed to scale, working equally well at launch stage and as the business grows into larger markets and more complex ecosystems.",
           },
           {
             id: "design-system-brand-guidelines",
-            name: "Design System and Brand Guidelines",
+            name: "Design system and brand guidelines",
             tag: "Scale",
             description:
               "Component libraries, responsive frameworks, usage documentation, and operational guidelines create consistency across products, campaigns, and teams. A strong design system allows internal stakeholders to deploy the brand correctly even when the studio is no longer directly involved.",
           },
           {
             id: "illustration-visual-language",
-            name: "Illustration and Visual Language",
+            name: "Illustration and visual language",
             tag: "Distinctive",
             description:
               "Custom illustration systems, including 2D, 3D, and AI-generated visuals, create a recognizable visual language extending beyond the logo itself. These systems help brands develop stronger memorability and a more distinctive creative presence.",
           },
           {
             id: "product-design-ui",
-            name: "Product Design and UI",
+            name: "Product design and UI",
             tag: "Digital",
             description:
               "UI/UX design, product interfaces, and design system integration bring the brand directly into the digital product experience. This is where brand identity and usability converge, creating products that feel strategically aligned from interface to interaction.",
           },
           {
             id: "motion-design",
-            name: "Motion Design",
+            name: "Motion design",
             tag: "Alive",
             description:
               "Animated identity systems, motion guidelines, social assets, brand films, and UI micro-interactions introduce rhythm and movement into the brand ecosystem. Motion transforms static branding into living digital experiences adapted for modern platforms and communication channels.",
           },
           {
             id: "photography-video-direction",
-            name: "Photography and Video Direction",
+            name: "Photography and video direction",
             tag: "Visual",
             description:
               "Art direction, studio and lifestyle photography, video production, casting, and styling shape the emotional and human dimension of the brand. Photography direction developed for Fortuneo and Planity demonstrates how imagery becomes part of the broader strategic positioning rather than decorative content.",
           },
           {
             id: "website-design-development",
-            name: "Website Design and Development",
+            name: "Website design and development",
             tag: "Platform",
             description:
               "Custom web design combined with front-end and back-end development creates digital platforms fully aligned with the brand identity. Every website is conceived as an extension of the brand itself, never as a template adapted afterward.",
@@ -93,24 +93,24 @@ export default function BrandingAgencyServicesPage() {
         ],
       }}
       whyAnagram={{
-        eyebrow: "At Every Stage",
-        heading: "Branding Services at Every Stage",
+        eyebrow: "At every stage",
+        heading: "Branding services at every stage",
         blocks: [
           {
             id: "early-stage-startups",
-            title: "Early-Stage Startups",
+            title: "Early-stage startups",
             description:
               "Early-stage companies generally require strategic positioning, a scalable identity, a design system, and a strong website foundation. The decisions made at launch become increasingly difficult to reverse later, which is why investing in the right foundations early matters.",
           },
           {
             id: "scale-ups-growth-companies",
-            title: "Scale-Ups and Growth Companies",
+            title: "Scale-ups and growth companies",
             description:
               "As companies scale, branding systems often need to evolve. Expanded design systems, motion assets, product alignment, and refreshed positioning help growth-stage companies prepare for new markets, larger audiences, and more complex operational needs.",
           },
           {
             id: "established-brands-seeking-reinvention",
-            title: "Established Brands Seeking Reinvention",
+            title: "Established brands seeking reinvention",
             description:
               "Rebranding is not about abandoning existing equity. It is about refining what still matters while removing what no longer reflects the business. Strategic repositioning, identity redesign, and full system rollouts allow established companies to evolve intentionally.",
           },
@@ -118,7 +118,7 @@ export default function BrandingAgencyServicesPage() {
       }}
       results={{
         eyebrow: "Impact",
-        heading: "Proof of Impact",
+        heading: "Proof of impact",
         stats: [],
         cases: [
           {
@@ -152,7 +152,7 @@ export default function BrandingAgencyServicesPage() {
       }}
       sectors={{
         eyebrow: "Sectors",
-        heading: "Industries We Serve",
+        heading: "Industries we serve",
         items: [
           {
             id: "technology-saas",
@@ -162,19 +162,19 @@ export default function BrandingAgencyServicesPage() {
           },
           {
             id: "fintech-financial-services",
-            name: "Fintech and Financial Services",
+            name: "Fintech and financial services",
             description:
               "Financial brands require trust, desirability, and clarity simultaneously. We create branding systems that make financial services feel premium, accessible, and credible at scale.",
           },
           {
             id: "consumer-lifestyle",
-            name: "Consumer and Lifestyle",
+            name: "Consumer and lifestyle",
             description:
               "From beauty and food to e-commerce and lifestyle products, we create brands designed to earn attention within culture and remain memorable across digital and physical environments.",
           },
           {
             id: "b2b-professional-services",
-            name: "B2B and Professional Services",
+            name: "B2B and professional services",
             description:
               "B2B brands need clarity, authority, and strategic communication systems capable of earning trust with enterprise buyers and professional audiences.",
           },
@@ -182,7 +182,7 @@ export default function BrandingAgencyServicesPage() {
       }}
       process={{
         eyebrow: "Process",
-        heading: "Our Process",
+        heading: "Our process",
         blocks: [
           {
             id: "discovery",
@@ -192,7 +192,7 @@ export default function BrandingAgencyServicesPage() {
           },
           {
             id: "creative-direction",
-            title: "Creative Direction",
+            title: "Creative direction",
             description:
               "Positioning systems, visual concepts, identity design, and iterative refinement are developed collaboratively with the client to create strategic and creative alignment throughout the process.",
           },
@@ -211,8 +211,8 @@ export default function BrandingAgencyServicesPage() {
         ],
       }}
       faqCta={{
-        faqTitle: "Frequently Asked Questions About Branding Agency Services",
-        ctaHeading: "Work With Anagram",
+        faqTitle: "Frequently asked questions about branding agency services",
+        ctaHeading: "Work with Anagram",
         ctaDescription:
           "Strategy, identity, motion, photography, product design, and web development: all branding agency services produced internally through one connected creative vision. Anagram builds brands designed for clarity, scalability, and long-term recognition. Brands that need no introduction.",
         ctaButtons: [

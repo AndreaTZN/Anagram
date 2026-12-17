@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import Video169 from "@/components/cases-frame/Video169";
@@ -13,7 +14,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_VIZZIA = "https://media.anagram.club/vizzia";
 
 export const metadata: Metadata = {
-  title: "Vizzia Branding | Brand Identity for Deeptech B2B | anagram",
+  title: "Vizzia branding | Brand identity for deeptech B2B | anagram",
   description:
     "anagram created the brand identity and website for Vizzia, a deeptech startup building legally robust mobile systems for ground-level action",
   alternates: { canonical: "/works/vizzia" },
@@ -93,9 +94,10 @@ export default function VizziaPage() {
         data={navData}
         image="/works/Vizzia/1.avif"
       />
+      <FaqJsonLd path="/works/vizzia" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-vizzia-seo-title" className="sr-only">
-        Vizzia Branding: brand identity for a deeptech startup making action
+        Vizzia branding: brand identity for a deeptech startup making action
         visible where it matters
       </h1>
       <div id="case-page" className="flex flex-col gap-10">

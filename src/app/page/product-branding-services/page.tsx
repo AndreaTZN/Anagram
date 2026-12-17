@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import AgencyPageTemplate from "@/components/agency-page/AgencyPageTemplate";
 
 export const metadata: Metadata = {
-  title: "Product Branding Services | anagram",
+  title: "Product branding services | anagram",
   description:
     "Anagram delivers product branding services bridging brand identity and product design: strategy, visual identity, UI/UX, and motion, all in-house.",
   alternates: { canonical: "/page/product-branding-services" },
   openGraph: {
-    title: "Product Branding Services | anagram",
+    title: "Product branding services | anagram",
     description: "Anagram delivers product branding services bridging brand identity and product design: strategy, visual identity, UI/UX, and motion, all in-house.",
     url: "/page/product-branding-services",
     images: ["/opengraph.webp"],
@@ -20,31 +20,31 @@ export default function ProductBrandingServicesPage() {
     <AgencyPageTemplate
       idPrefix="product-branding-services"
       verticalDividerDots={60}
-      title="Product Branding Services That Connect Identity to Experience"
+      title="Product branding services that connect identity to experience"
       description="Anagram delivers product branding services that bridge brand identity and product design into one coherent system. We believe a product brand should not only exist on a homepage or within marketing assets, but directly inside the user experience itself. Strategy, visual identity, product design, UI/UX, and motion are all developed internally by the same team, creating products that feel consistent across every interaction, from first impression to product usage."
       services={{
         eyebrow: "Services",
-        heading: "Product Branding Services at Anagram",
+        heading: "Product branding services at Anagram",
         subtitle:
           "Anagram combines brand systems and product experiences into one connected creative process designed to make products feel recognizable, intuitive, and memorable.",
         items: [
           {
             id: "visual-identity-for-your-product",
-            name: "Visual Identity for Your Product",
+            name: "Visual identity for your product",
             tag: "Identity",
             description:
               "Logo systems, typography, color palettes, iconography, and brand guidelines create a scalable identity designed to function consistently across packaging, digital products, marketing assets, and product ecosystems.",
           },
           {
             id: "product-design-ui",
-            name: "Product Design and UI",
+            name: "Product design and UI",
             tag: "Digital",
             description:
               "UI/UX design and product systems translate the brand identity directly into the product experience, creating interfaces that feel intuitive, coherent, and aligned with the broader positioning of the brand.",
           },
           {
             id: "motion-brand-assets",
-            name: "Motion and Brand Assets",
+            name: "Motion and brand assets",
             tag: "Alive",
             description:
               "Animated identities, motion systems, product demos, and social assets bring rhythm and movement into the product ecosystem, making the brand feel more dynamic and memorable across digital platforms.",
@@ -52,8 +52,8 @@ export default function ProductBrandingServicesPage() {
         ],
       }}
       faqCta={{
-        faqTitle: "Frequently Asked Questions About Product Branding",
-        ctaHeading: "Build a Product Brand That Lasts",
+        faqTitle: "Frequently asked questions about product branding",
+        ctaHeading: "Build a product brand that lasts",
         ctaDescription:
           "Products should feel as strong visually as they do functionally. Through strategy, identity, UI/UX, and motion, Anagram creates product brands designed to remain coherent, scalable, and memorable over time. Brands that need no introduction.",
         ctaButtons: [

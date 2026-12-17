@@ -34,5 +34,7 @@ next-env.d.ts
 /.sanity
 /dist
 
+/anagram-kit-seo
+
 # graphify
 /graphify-out

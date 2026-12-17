@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -17,7 +18,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_BEE = "https://media.anagram.club/bee";
 
 export const metadata: Metadata = {
-  title: "Bee Branding | Brand Identity for Wearable AI | anagram",
+  title: "Bee branding | Brand identity for wearable AI | anagram",
   description:
     "anagram created the brand identity for Bee, the wearable AI assistant that adapts to you. Logo, brand design and website for a hardware AI startup.",
   alternates: { canonical: "/works/bee" },
@@ -94,9 +95,10 @@ export default function BeeCasePage() {
   return (
     <main className="relative flex-1 pt-4 pr-4 pl-2 pb-4 max-[766px]:px-4 max-[766px]:pt-4">
       <CaseStudyJsonLd slug="bee" data={navData} image="/works/Bee/1.avif" />
+      <FaqJsonLd path="/works/bee" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-bee-seo-title" className="sr-only">
-        Bee Branding: brand identity for the wearable AI assistant that understands you
+        Bee branding: brand identity for the wearable AI assistant that understands you
       </h1>
       <div id="case-page" className="flex flex-col gap-4">
         <CaseTabContent

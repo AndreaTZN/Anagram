@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import AgencyPageTemplate from "@/components/agency-page/AgencyPageTemplate";
 
 export const metadata: Metadata = {
-  title: "Business Branding Agency: Anagram Studio",
+  title: "Business branding agency: Anagram studio",
   description:
     "Anagram is the business branding agency that turns ambitious companies into brands people remember: strategy, identity, motion, and web built to drive growth.",
   alternates: { canonical: "/page/business-branding-agency" },
   openGraph: {
-    title: "Business Branding Agency: Anagram Studio",
+    title: "Business branding agency: Anagram studio",
     description: "Anagram is the business branding agency that turns ambitious companies into brands people remember: strategy, identity, motion, and web built to drive growth.",
     url: "/page/business-branding-agency",
     images: ["/opengraph.webp"],
@@ -20,51 +20,51 @@ export default function BusinessBrandingAgencyPage() {
     <AgencyPageTemplate
       idPrefix="business-branding-agency"
       verticalDividerDots={350}
-      title="Business Branding Agency for Companies That Refuse to Blend In"
+      title="Business branding agency for companies that refuse to blend in"
       description="Anagram is a Paris-based business branding agency building brands designed to stand apart, not just through logos or color palettes, but through complete identity systems that work across every touchpoint. Founded in 2020, the studio has shaped more than 50 brands across technology, fintech, SaaS, and consumer industries, working with companies ranging from early-stage startups to established market leaders. Through strategy, identity, motion, photography, and web development, we create brands designed to grow with the businesses behind them."
       services={{
         eyebrow: "Services",
-        heading: "Business Branding Services",
+        heading: "Business branding services",
 
         items: [
           {
             id: "brand-strategy",
-            name: "Brand Strategy",
+            name: "Brand strategy",
             tag: "Foundation",
             description:
               "Market positioning, competitive audits, brand architecture, messaging platforms, and tone of voice systems define the strategic foundations of the brand before any visual execution begins.",
           },
           {
             id: "visual-identity",
-            name: "Visual Identity",
+            name: "Visual identity",
             tag: "Core",
             description:
               "Logo systems, typography, color palettes, iconography, and brand guidelines create distinctive visual identities designed for scalability, consistency, and long-term recognition across every platform.",
           },
           {
             id: "design-system",
-            name: "Design System",
+            name: "Design system",
             tag: "Scale",
             description:
               "Component libraries, responsive frameworks, usage documentation, and operational guidelines help internal teams deploy the brand consistently without losing coherence as the business scales.",
           },
           {
             id: "product-design-ui",
-            name: "Product Design and UI",
+            name: "Product design and UI",
             tag: "Digital",
             description:
               "UI/UX systems and digital product interfaces bring the brand identity directly into the user experience, ensuring the product feels as aligned as the website and communication ecosystem.",
           },
           {
             id: "motion-design-visual-content",
-            name: "Motion Design and Visual Content",
+            name: "Motion design and visual content",
             tag: "Alive",
             description:
               "Animated identity systems, motion assets, brand films, photography, and social content create dynamic brand experiences designed to feel memorable across modern digital environments.",
           },
           {
             id: "website-design-development",
-            name: "Website Design and Development",
+            name: "Website design and development",
             tag: "Platform",
             description:
               "Custom front-end and back-end development produces websites designed specifically around the brand itself, not templates retrofitted with a logo, but digital platforms built for conversion and scalability.",
@@ -73,29 +73,29 @@ export default function BusinessBrandingAgencyPage() {
       }}
       whyAnagram={{
         eyebrow: "Why Anagram",
-        heading: "Why Businesses Choose Anagram",
+        heading: "Why businesses choose Anagram",
         blocks: [
           {
             id: "full-service-under-one-roof",
-            title: "Full-Service Under One Roof",
+            title: "Full-service under one roof",
             description:
               "Strategy, identity, motion, photography, product design, and web development are all handled internally by the same multidisciplinary team. This creates stronger creative consistency and eliminates fragmentation between external vendors.",
           },
           {
             id: "results-that-justify-the-investment",
-            title: "Results That Justify the Investment",
+            title: "Results that justify the investment",
             description:
               "Strong branding creates measurable business impact. Following its rebrand, Fortuneo experienced a 45% increase in subscription funnel entry, a 27% increase in prospects starting a project, and a 63% increase in submitted documents. Planity achieved a 50% increase in appointment bookings per second after its brand evolution. Branding is not a cost center. It is a growth lever.",
           },
           {
             id: "long-term-creative-partnership",
-            title: "Long-Term Creative Partnership",
+            title: "Long-term creative partnership",
             description:
               "Our collaboration with Planity has evolved over more than three years, spanning product launches, campaign systems, photography, and expansion into new markets. A business branding agency should remain invested in the long-term evolution of the brand, not only the launch moment.",
           },
           {
             id: "boutique-studio-senior-talent",
-            title: "Boutique Studio, Senior Talent",
+            title: "Boutique studio, senior talent",
             description:
               "Our smaller structure allows every project to receive senior-level attention from strategy through execution. No junior handoffs, no black-box production, direct collaboration with the people building the work.",
           },
@@ -103,7 +103,7 @@ export default function BusinessBrandingAgencyPage() {
       }}
       results={{
         eyebrow: "Work",
-        heading: "Business Brands We Have Shaped",
+        heading: "Business brands we have shaped",
         stats: [],
         cases: [
           {
@@ -133,7 +133,7 @@ export default function BusinessBrandingAgencyPage() {
           },
         ],
         note: {
-          title: "50 Brands and Counting",
+          title: "50 brands and counting",
           description:
             "Qonto, Spendesk, Pennylane, Ringover, Nabla, Bonsai, Gorgias, and many more. From early-stage startups to category leaders, every brand Anagram shapes is designed to remain memorable as it grows.",
           columns: [
@@ -147,7 +147,7 @@ export default function BusinessBrandingAgencyPage() {
       }}
       sectors={{
         eyebrow: "Sectors",
-        heading: "Sectors We Work In",
+        heading: "Sectors we work in",
         items: [
           {
             id: "technology-saas",
@@ -157,25 +157,25 @@ export default function BusinessBrandingAgencyPage() {
           },
           {
             id: "fintech-financial-services",
-            name: "Fintech and Financial Services",
+            name: "Fintech and financial services",
             description:
               "We build financial brands that balance trust, credibility, and personality within one of the most demanding strategic categories.",
           },
           {
             id: "consumer-lifestyle",
-            name: "Consumer and Lifestyle",
+            name: "Consumer and lifestyle",
             description:
               "We create brands designed to live inside culture, brands that earn attention and emotional connection across physical and digital touchpoints.",
           },
           {
             id: "b2b-professional-services",
-            name: "B2B and Professional Services",
+            name: "B2B and professional services",
             description:
               "We develop identities that signal expertise, authority, and clarity to enterprise buyers and professional audiences.",
           },
           {
             id: "startups-scale-ups",
-            name: "Startups and Scale-Ups",
+            name: "Startups and scale-ups",
             description:
               "From zero-to-one brand systems to full-scale rebrands ahead of expansion, we help ambitious companies evolve through branding.",
           },
@@ -183,7 +183,7 @@ export default function BusinessBrandingAgencyPage() {
       }}
       process={{
         eyebrow: "Process",
-        heading: "Our Process",
+        heading: "Our process",
         blocks: [
           {
             id: "discovery",
@@ -193,7 +193,7 @@ export default function BusinessBrandingAgencyPage() {
           },
           {
             id: "creative-direction",
-            title: "Creative Direction",
+            title: "Creative direction",
             description:
               "Positioning systems, visual concepts, messaging frameworks, and identity design are developed collaboratively through structured review and refinement phases.",
           },
@@ -212,8 +212,8 @@ export default function BusinessBrandingAgencyPage() {
         ],
       }}
       faqCta={{
-        faqTitle: "Frequently Asked Questions About Business Branding",
-        ctaHeading: "Build the Brand Your Business Deserves",
+        faqTitle: "Frequently asked questions about business branding",
+        ctaHeading: "Build the brand your business deserves",
         ctaDescription:
           "The right branding agency is not necessarily the biggest. It is the one that remains invested in the success of the brand long after launch. Through strategy, identity, motion, photography, and web development, Anagram builds brands designed to stay relevant as businesses evolve. Brands that need no introduction.",
         ctaButtons: [

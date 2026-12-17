@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -12,7 +13,7 @@ import ProjectInfoFaq from "@/components/cases-frame/ProjectInfoFaq";
 import Faq from "@/components/cases-frame/Faq";
 
 export const metadata: Metadata = {
-  title: "Politico.eu Redesign | Design System & UX for Media",
+  title: "Politico.eu redesign | Design system & UX for media",
   description:
     "anagram redesigned the UX and design system for Politico.eu to support the .com/.eu merger. Result: improved UX, better discoverability, and significant traffic gains.",
   alternates: { canonical: "/works/politico" },
@@ -77,9 +78,10 @@ export default function PoliticoCasePage() {
         data={navData}
         image="/works/Politico/1.avif"
       />
+      <FaqJsonLd path="/works/politico" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-politico-seo-title" className="sr-only">
-        Politico Redesign: design system and UX redesign for the international editorial platform merger
+        Politico redesign: design system and UX redesign for the international editorial platform merger
       </h1>
       <div id="case-page" className="flex flex-col gap-4">
         <CaseTabContent

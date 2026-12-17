@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -15,7 +16,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_EVERYDAY = "https://media.anagram.club/everyday";
 
 export const metadata: Metadata = {
-  title: "Everyday Branding | Brand Identity for AI Game Studio",
+  title: "Everyday branding | Brand identity for AI game studio",
   description:
     "anagram created the brand identity for Everyday, an AI-powered mobile game studio. Brand strategy, sun logo, and design system for daily engagement gaming.",
   alternates: { canonical: "/works/everyday" },
@@ -159,9 +160,10 @@ export default function EverydayCasePage() {
         data={navData}
         image="/works/Everyday/release/1.webp"
       />
+      <FaqJsonLd path="/works/everyday" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-everyday-seo-title" className="sr-only">
-        Everyday Branding: brand identity and strategy for an AI game studio turning play into a daily ritual
+        Everyday branding: brand identity and strategy for an AI game studio turning play into a daily ritual
       </h1>
       <div id="case-page" className="flex flex-col gap-4">
         <CaseTabContent

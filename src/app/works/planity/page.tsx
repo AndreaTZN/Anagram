@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import CaseNavSetter from "@/components/CaseNavSetter";
 import CaseStudyJsonLd from "@/components/CaseStudyJsonLd";
+import FaqJsonLd from "@/components/FaqJsonLd";
 import CaseTabContent from "@/components/CaseTabContent";
 import Frame01 from "@/components/cases-frame/Frame01";
 import type { CaseNavData } from "@/contexts/CaseNavContext";
@@ -15,7 +16,7 @@ import Faq from "@/components/cases-frame/Faq";
 const R2_PLANITY = "https://media.anagram.club/planity";
 
 export const metadata: Metadata = {
-  title: "Planity Branding | Brand Identity & Product Design | anagram",
+  title: "Planity branding | Brand identity & product design | anagram",
   description:
     "How anagram redesigned Planity's brand for European expansion: brand strategy, design system, product design. +50% bookings per second.",
   alternates: { canonical: "/works/planity" },
@@ -54,7 +55,7 @@ const navData: CaseNavData = {
       },
       {
         id: "B2B Textures",
-        label: "B2B Textures",
+        label: "B2B textures",
         description:
           "We extended the same strategic approach to B2B touchpoints, crafting refined textures and visual systems designed to resonate with a premium audience, strengthen credibility, and support lead generation among decision-makers.",
       },
@@ -66,7 +67,7 @@ const navData: CaseNavData = {
       },
       {
         id: "B2C Textures",
-        label: "B2C Textures",
+        label: "B2C textures",
         description:
           "The goal was to stay close to the B2C audience while remaining consistent with the visual direction established for B2B photography and the more human side of the website.",
       },
@@ -133,9 +134,10 @@ export default function PlanityPage() {
         data={navData}
         image="/works/Planity/release/1.webp"
       />
+      <FaqJsonLd path="/works/planity" items={faqItems} />
       <CaseNavSetter data={navData} />
       <h1 id="case-planity-seo-title" className="sr-only">
-        Planity Branding: brand identity and product design for Europe&apos;s
+        Planity branding: brand identity and product design for Europe&apos;s
         number one beauty booking platform
       </h1>
       <div id="case-page" className="flex flex-col gap-10">
